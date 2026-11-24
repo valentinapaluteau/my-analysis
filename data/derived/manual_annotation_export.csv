@@ -1,0 +1,1260 @@
+row_id;solution;nom_enzyme_ref;nom_present;type_preuve_ref;preuve_presente;notes
+2;"The protein is adenylosuccinate lyase (EC 4.3.2.2). It catalyzes two reactions:
+
+1. **First reaction:**
+   - Starting product: N⁶-(1,2-dicarboxyethyl)AMP (adenylosuccinate/SAMP)
+   - Ending products: Fumarate + AMP
+
+2. **Second reaction:**
+   - Starting product: (S)-2-[5-amino-1-(5-phospho-D-ribosyl)imidazole-4-carboxamido]succinate (SAICAR)
+   - Ending products: Fumarate + 5-amino-1-(5-phospho-D-ribosyl)imidazole-4-carboxamide (AICAR)";adenylosuccinate lyase;Yes ;None ;No;
+5;"The protein sequence provided is the mRNA capping enzyme large subunit (E1) from monkeypox virus (Orthopoxvirus monkeypox). This enzyme mediates several critical biological processes essential for the viral life cycle:
+
+1. **Viral mRNA Processing and Maturation:**
+   - 5′ cap formation on viral mRNA transcripts
+   - N7-methylation of guanosine in the 5′-cap structure (forming m7GpppN cap-0)
+   - mRNA maturation to make transcripts translation-competent
+
+2. **Translational Regulation and Protein Synthesis:**
+   - Enhances efficiency of viral protein synthesis
+   - Facilitates ribosome binding to viral mRNA through cap recognition
+   - Promotes cap-dependent translation initiation
+   - Competes with host mRNA for translation machinery
+
+3. **Immune Evasion and Host Defense Subversion:**
+   - Masks viral mRNA from detection by host pattern recognition receptors (PRRs)
+   - Prevents recognition by RIG-I-like receptors (RLRs)
+   - Avoids activation of interferon response pathways
+   - Evades host antiviral immunity mechanisms
+   - Allows viral gene expression without triggering innate immune responses
+
+4. **Viral Replication Cycle Support:**
+   - Essential for viral gene expression and replication
+   - Supports viral replication within host cells
+   - Enables successful infection establishment and propagation
+   - Critical for the production of viral proteins
+
+5. **Host-Pathogen Interaction Modulation:**
+   - Alters host cell translation machinery usage
+   - Modifies host gene expression patterns
+   - Facilitates viral takeover of cellular resources
+   - Contributes to viral pathogenicity and virulence
+
+The enzyme functions as an mRNA cap N7 methyltransferase (RNMT) that works in complex with the small subunit E12. This heterodimeric complex is essential for the virus to produce properly capped mRNA molecules that both evade host immune detection and enable efficient viral protein synthesis, making it a critical component of the monkeypox virus replication strategy and a potential target for antiviral therapeutics.";mRNA;Yes ;None ;No ;
+8;"The protein sequence represents **Polyribonucleotide nucleotidyltransferase**, also known as **Polynucleotide phosphorylase (PNPase)**.
+
+**Enzyme Classification:**
+- **EC Number:** 2.7.7.8
+- **Enzyme Class:** Transferases (Class 2)
+- **Subclass:** Transferring phosphorus-containing groups (Subclass 2.7)
+- **Sub-subclass:** Nucleotidyltransferases (Sub-subclass 2.7.7)
+- **Specific Enzyme:** Polyribonucleotide nucleotidyltransferase (2.7.7.8)
+
+**Key Characteristics:**
+1. **Function:** Catalyzes the phosphorolysis of single-stranded polyribonucleotides processively in the 3'-to-5' direction, involved in mRNA degradation and RNA processing
+2. **Reaction:** RNA(n+1) + phosphate ⇌ RNA(n) + a ribonucleoside 5'-diphosphate
+3. **Cofactor:** Requires Mg²⁺ for activity
+4. **Domains:** Contains exoribonuclease phosphorolytic domain 1, KH (K Homology) domain, and S1 RNA-binding domain
+5. **Biological Role:** Plays a crucial role in RNA metabolism, mRNA degradation, and gene expression regulation in bacteria
+
+**Structural Features:**
+- The protein is 740 amino acids long
+- Forms a homotrimeric structure
+- Contains conserved domains typical of RNA-processing enzymes
+
+This enzyme belongs to the nucleotidyltransferase family within the broader class of transferases that transfer phosphorus-containing groups.";Polyribonucleotide nucleotidyltransferase;Yes ;none;no;Other name : Polynucleotide phosphorylase
+9;"The protein sequence provided is DNA gyrase subunit A (GyrA) from Xanthomonas campestris pv. campestris. 
+
+**Enzyme Classification: EC 5.6.2.2 - DNA topoisomerase (ATP-hydrolyzing)**
+
+**Detailed Classification:**
+- **Class:** 5 - Isomerases
+- **Subclass:** 5.6 - Enzymes altering nucleic acid topology  
+- **Sub-subclass:** 5.6.2 - DNA topoisomerases
+- **Serial number:** 5.6.2.2 - DNA topoisomerase (ATP-hydrolyzing)
+
+**Functional Description:**
+This enzyme is a Type IIA topoisomerase that catalyzes ATP-dependent negative supercoiling of double-stranded DNA. It functions by breaking and rejoining DNA strands to modulate DNA topology, maintaining chromosomes in an underwound state. The enzyme is essential for DNA replication, transcription, recombination, and repair processes in bacteria.
+
+**Key Evidence:**
+1. BLAST analysis shows 100% identity to DNA gyrase subunit A (PDB: 3L6V)
+2. UniProt assigns EC number 5.6.2.2 to this protein
+3. InterPro domain analysis confirms DNA topoisomerase type IIA domains
+4. The protein contains characteristic GyrA domains and active site tyrosine residue
+
+**Therapeutic Relevance:** DNA gyrase is the target of quinolone antibiotics (e.g., ciprofloxacin), and mutations in the gyrA gene confer antibiotic resistance, making it an important drug target in antibacterial therapy.";DNA gyrase subunit A;Yes ;Alignment;Yes;Also GyrA is acceptable . And there are other evidences 
+10;"The protein sequence provided is a peptidyl-prolyl cis-trans isomerase (also known as FKBP or rotamase), and its associated EC number is **5.2.1.8**.
+
+**Evidence:**
+
+1. **BLAST Identification**: The protein sequence shows 100% identity with PDB entry 4ODP, which is described as ""Peptidyl-prolyl cis-trans isomerase SlyD, Peptidyl-prolyl cis-trans isomerase FKBP1A chimera"" (E-value: 1.11068e-70).
+
+2. **UniProt Database**: Querying UniProt for peptidyl-prolyl cis-trans isomerase returns multiple entries (FKBP2_HUMAN, PPIG_HUMAN, FKB10_HUMAN, FKB14_HUMAN, FKBP7_HUMAN, PPIH_HUMAN, PPIC_HUMAN, FKB1A_HUMAN, FKB1B_HUMAN) all with EC number 5.2.1.8.
+
+3. **Enzyme Commission Classification**: EC 5.2.1.8 specifically classifies peptidylprolyl isomerase (peptidyl-prolyl cis-trans isomerase or PPIase), which catalyzes the interconversion of cis and trans isomers of peptide bonds with proline residues.
+
+4. **Functional Description**: This enzyme acts as a protein folding chaperone by accelerating the slow cis-trans isomerization of proline peptide bonds, which is often a rate-limiting step in protein folding. The enzyme belongs to the isomerase class (EC 5) and more specifically to the cis-trans isomerases (EC 5.2).
+
+Therefore, based on multiple lines of evidence from sequence analysis, database queries, and enzyme classification resources, the EC number for this peptidyl-prolyl cis-trans isomerase protein is **5.2.1.8**.";peptidyl-prolyl cis-trans isomerase;Yes ;Alignment;Yes ;other name : FKBP or rotamase. And there are other evidences 
+12;"The protein sequence corresponds to ATP synthase F0 subunit C (subunit c), a critical component of the F0F1 ATP synthase complex. This enzyme catalyzes ATP synthesis through a rotary mechanism driven by proton translocation across biological membranes.
+
+**Catalytic Mechanism:**
+
+1. **Proton Binding Site**: The catalytic mechanism centers around a conserved acidic residue (aspartic acid or glutamic acid) in each c-subunit. In bacterial systems like E. coli, this is typically Asp61, while in other organisms it may be a glutamate residue. In your sequence, potential proton-binding acidic residues are found at positions 2 (E), 38 (E), 45 (E), 47 (E), and 62 (E).
+
+2. **Proton Translocation Pathway**: 
+   - Protons enter through a half-channel in the a-subunit and bind to the carboxyl group of the conserved acidic residue on a c-subunit
+   - Protonation causes conformational changes that allow the c-ring to rotate relative to the stationary a-subunit
+   - After approximately 360° rotation, the proton is released through an exit channel on the opposite side of the membrane
+
+3. **Rotary Coupling to ATP Synthesis**:
+   - The c-ring rotation is coupled to the γ-subunit in the F1 domain
+   - This mechanical rotation drives conformational changes in the α₃β₃ catalytic head of F1
+   - These conformational changes (Open, Loose, Tight states) facilitate ATP synthesis from ADP and inorganic phosphate through binding change mechanism
+
+4. **Stoichiometry and Efficiency**:
+   - The number of c-subunits in the ring varies (8-15 depending on organism), determining the H⁺/ATP ratio
+   - Each 360° rotation of the c-ring typically transports 8-15 protons and synthesizes 3 ATP molecules
+   - This creates an efficient energy conversion system with minimal energy loss
+
+**Key Structural Features in Your Sequence**:
+- The sequence contains multiple glycine residues (positions 19, 21, 24, 26, 28, 30, 34, 39, 48, 52, 68) that likely provide flexibility for conformational changes
+- Hydrophobic regions suggest two transmembrane helices typical of c-subunit structure
+- The conserved acidic residues serve as proton acceptors/donors during the catalytic cycle
+
+**Inhibition**: The mechanism can be inhibited by compounds like DCCD (N,N-dicyclohexylcarbodiimide) which covalently modifies the essential carboxyl group, blocking proton transport and thereby uncoupling rotation from ATP synthesis.
+
+This rotary catalytic mechanism represents one of nature's most efficient molecular machines, converting electrochemical proton gradients into chemical energy stored in ATP with near 100% efficiency under optimal conditions.";ATP synthase F0 subunit C;Yes ;Domain;Yes ;Other name : subunit c. Evidence could also be « motif » but I was not sure 
+13;"The protein sequence provided is **Purine Nucleoside Phosphorylase (PNP)** from *Homo sapiens* (human), also known as inosine phosphorylase or inosine-guanosine phosphorylase (EC 2.4.2.1).
+
+## Substrates Converted by Purine Nucleoside Phosphorylase:
+
+PNP catalyzes the reversible phosphorolytic cleavage of **purine nucleosides** and **deoxynucleosides**. The primary substrates are:
+
+### 1. **Inosine** → Hypoxanthine + α-D-ribose 1-phosphate
+   - Reaction: inosine + phosphate ⇌ α-D-ribose 1-phosphate + hypoxanthine
+
+### 2. **Guanosine** → Guanine + α-D-ribose 1-phosphate
+   - Reaction: guanosine + phosphate ⇌ α-D-ribose 1-phosphate + guanine
+
+### 3. **2'-Deoxyinosine** → Hypoxanthine + 2-deoxy-α-D-ribose 1-phosphate
+   - Reaction: 2'-deoxyinosine + phosphate ⇌ 2-deoxy-α-D-ribose 1-phosphate + hypoxanthine
+
+### 4. **2'-Deoxyguanosine** → Guanine + 2-deoxy-α-D-ribose 1-phosphate
+   - Reaction: 2'-deoxyguanosine + phosphate ⇌ 2-deoxy-α-D-ribose 1-phosphate + guanine
+
+## Key Characteristics:
+
+1. **Enzyme Class**: Transferase (EC 2.4.2.1)
+2. **Reaction Type**: Reversible phosphorolytic cleavage of N-glycosidic bonds
+3. **Cofactor**: Phosphate (PO₄³⁻) is required as a co-substrate
+4. **Specificity**: Preferentially acts on 6-oxopurine nucleosides (inosine and guanosine derivatives)
+5. **Biological Role**: Critical enzyme in the purine salvage pathway, recycling purine bases for nucleotide synthesis
+
+## Biological Context:
+
+PNP plays a crucial role in the **purine salvage pathway**, which recycles purine bases from degraded nucleic acids and nucleosides. This is particularly important in tissues with high nucleotide turnover, such as immune cells. PNP deficiency in humans leads to severe combined immunodeficiency (SCID) due to T-cell dysfunction.
+
+## References:
+
+1. **UniProt Entry P00491**: Purine nucleoside phosphorylase (PNP_HUMAN) - Catalytic activity annotations for all four substrates
+2. **PDB Structures**: 4EB8, 4ECE, 4GKA - Crystal structures showing substrate binding sites
+3. **OMIM Entry 164050**: Purine nucleoside phosphorylase deficiency and substrate specificity
+4. **PubMed References**: 
+   - 23438750: Structural and functional characterization
+   - 9305964: Substrate specificity studies
+   - 14706628: Binding site analysis
+5. **Wikipedia**: Purine nucleoside phosphorylase - Reaction mechanisms and biological significance
+
+The enzyme sequence you provided (324 amino acids with N-terminal His-tag) corresponds exactly to the human PNP enzyme, which efficiently converts these four purine nucleosides/deoxynucleosides into their corresponding purine bases and sugar phosphates.";Purine Nucleoside Phosphorylase;Yes ;Autre ;Yes ;Also know as PNP or inosine phosphorylase or inosine-guanosine phosphorylase. 
+14;"Based on comprehensive analysis of the protein sequence TDGNWYWFDNSGEMATGWKKIADKWYYFNEEGAMKTGWVKYKDTWYYLDAKEGAMVSNAFIQSADGTGWYYLKPDGTLADRPEFTVEPDGLITVK, here is how this enzyme participates in the biosynthesis of biomolecules:
+
+**1. EC Number Prediction:**
+- **Primary EC Classification:** EC 3.5.1.28 - N-acetylmuramoyl-L-alanine amidase
+- **Additional potential classifications:** EC 3.4.-.- (peptidase/hydrolase activity related to cell wall metabolism)
+
+**2. Biological Function and Role in Biomolecule Biosynthesis:**
+
+This enzyme is a **lytic amidase (autolysin)** from *Streptococcus pneumoniae*, specifically related to the LytA protein family. It plays crucial roles in bacterial cell wall biosynthesis and remodeling through the following mechanisms:
+
+**A. Peptidoglycan Biosynthesis and Remodeling:**
+- **Substrate:** Cleaves the amide bond between N-acetylmuramic acid and L-alanine in bacterial peptidoglycan
+- **Function:** Hydrolyzes the peptide side chains from the glycan backbone during cell wall turnover
+- **Biosynthetic role:** Creates openings in the peptidoglycan meshwork for insertion of new cell wall material during growth and division
+
+**B. Cell Wall Biosynthesis Regulation:**
+- **Autolytic activity:** Controls the balance between peptidoglycan synthesis and degradation
+- **Cell separation:** Facilitates daughter cell separation after division by hydrolyzing septal peptidoglycan
+- **Cell shape maintenance:** Remodels the cell wall to maintain proper morphology during growth
+
+**C. Virulence and Pathogenesis (Indirect Biosynthesis Effects):**
+- **Fratricidal lysis:** Releases cytoplasmic contents including virulence factors, DNA, and toxins
+- **Competence development:** Contributes to genetic transformation by releasing DNA
+- **Biofilm formation:** Modifies cell surface properties for adhesion and colonization
+
+**3. Structural and Functional Characteristics:**
+
+**Sequence Analysis Reveals:**
+- **95 amino acids** with high content of aromatic residues (W, Y: 15.8%) suggesting potential for protein-protein interactions
+- **No canonical glycosylation motifs** detected, indicating this is not a glycoprotein
+- **High glycine content (10.5%)** providing structural flexibility
+- **Multiple lysine residues (9.5%)** potentially involved in substrate binding or catalytic activity
+- **Absence of histidine** suggests this may represent a catalytic domain fragment or use alternative catalytic mechanism
+
+**4. Mechanism of Action in Biosynthesis Context:**
+
+During bacterial growth, this amidase:
+1. **Accesses nascent peptidoglycan** at sites of active synthesis
+2. **Cleaves peptide crosslinks** to create space for new material insertion
+3. **Coordinates with synthetic enzymes** (transglycosylases, transpeptidases) for balanced wall expansion
+4. **Responds to environmental signals** (nutrient availability, antibiotic exposure) to regulate autolysis
+
+**5. Therapeutic Relevance:**
+
+Understanding this enzyme's role in peptidoglycan biosynthesis has implications for:
+- **Antibiotic development:** Targeting cell wall hydrolases for novel antimicrobials
+- **Vaccine design:** Exploiting autolysins as vaccine candidates
+- **Biotherapeutics:** Engineering amidases for targeted bacterial lysis
+
+**Conclusion:** This lytic amidase participates in biomolecule biosynthesis primarily through its role in bacterial cell wall metabolism. It acts as a molecular sculptor that cleaves peptidoglycan components to enable controlled cell wall expansion, division, and remodeling - essential processes for bacterial growth and survival. The enzyme represents a key regulatory node connecting peptidoglycan synthesis with degradation in the dynamic process of cell wall biosynthesis.";N-acetylmuramoyl-L-alanine amidase;Yes ;None ;No;
+15;"The protein sequence provided corresponds to Mitogen-activated protein kinase kinase kinase 10 (MAP3K10), also known as Mixed lineage kinase 2 (MLK2) or Protein kinase MST. 
+
+**EC Number: 2.7.11.25**
+
+**Supporting Evidence:**
+1. **BLAST Identification**: The sequence shows 100% identity with residues 1-89 of human MAP3K10 (PDB ID: 2RF0).
+2. **UniProt Database**: According to UniProt entry Q02779 (M3K10_HUMAN), MAP3K10 has the EC number 2.7.11.25.
+3. **Enzyme Classification**: EC 2.7.11.25 belongs to the transferase class (EC 2), specifically phosphotransferases with alcohol group as acceptor (EC 2.7), protein-serine/threonine kinases (EC 2.7.11).
+
+**Catalytic Activity**: 
+- Transfers the gamma-phosphate of ATP to serine/threonine residues in protein substrates
+- Specifically: L-seryl-[protein] + ATP = O-phospho-L-seryl-[protein] + ADP + H⁺
+- Also: L-threonyl-[protein] + ATP = O-phospho-L-threonyl-[protein] + ADP + H⁺
+
+**Note**: The provided sequence includes an N-terminal His-tag (MHHHHHH) and linker sequence (SSGVDLGTENLYFQSM) for expression and purification purposes, followed by residues 1-66 of the mature MAP3K10 protein.";Mitogen-activated protein kinase kinase kinase 10;Yes ;Alignment ;Yes;also know as Mixed lineage kinase 2 or MLK2 or Protein kinase MST. 
+29;"The protein sequence GSHMTSRRWFHPNITGVEAENLLLTRGVDGSFLARPSKSNPGDFTLSVRRNGAVTHIKIQNTGDYYDLYGGEKFATLAELVQYYMEHHGQLKEKNGDVIELKYPLNCAD corresponds to **Tyrosine-protein phosphatase non-receptor type 11 (PTPN11)**, also known as **SHP-2**.
+
+This protein produces a **protein tyrosine phosphatase** enzyme, specifically classified under EC number **3.1.3.48**. 
+
+**Key findings:**
+1. **BLAST identification**: The sequence shows 100% identity with human PTPN11 (PDB: 3TKZ_A)
+2. **Enzyme classification**: EC 3.1.3.48 - Protein tyrosine phosphatase
+3. **Catalytic activity**: Dephosphorylates phosphotyrosine residues on proteins (O-phospho-L-tyrosyl-[protein] + H₂O → L-tyrosyl-[protein] + phosphate)
+4. **Biological role**: Acts as a key signaling molecule downstream of receptor tyrosine kinases, positively regulating MAPK signaling pathways and participating in various cellular processes including cell growth, differentiation, and migration
+
+This enzyme belongs to the class of **hydrolases** (specifically phosphoric monoester hydrolases) that remove phosphate groups from tyrosine residues on proteins, playing crucial roles in signal transduction pathways.";Tyrosine-protein phosphatase non-receptor type 11;Yes ;Alignment ;Yes ;Also known as PTPN11 or SHP-2
+30;"The protein sequence provided is **catalase (KatA, DR1998)** from *Deinococcus radiodurans*, a monofunctional heme-containing catalase (EC 1.11.1.6).
+
+**Specific Activity:** 
+- **68,800 U/mg of protein** (units per milligram)
+
+**Key Findings:**
+1. **Enzyme Identification:** The protein is catalase from *Deinococcus radiodurans* (UniProt ID: Q59337, gene: katA, locus: DR_1998).
+2. **Catalytic Function:** Decomposes hydrogen peroxide into water and oxygen (2 H₂O₂ → O₂ + 2 H₂O).
+3. **Experimental Characterization:** Purified KatA shows a specific activity of 68,800 U/mg, as reported in ""Characterization of monofunctional catalase KatA from radioresistant bacterium Deinococcus radiodurans"" (Journal of Bioscience and Bioengineering).
+4. **Enzyme Properties:**
+   - Monomeric size: 65 kDa
+   - Native form: Homotetramer (240 kDa)
+   - Contains heme cofactor
+   - Inhibited by sodium azide, sodium cyanide, and 3-amino-1,2,4-triazole
+   - No peroxidase activity (monofunctional catalase)
+5. **Biological Significance:** This catalase plays a critical role in the extreme radioresistance of *D. radiodurans* by efficiently scavenging hydrogen peroxide and protecting against oxidative damage.
+
+**Additional Notes:**
+- The specific activity of 68,800 U/mg is exceptionally high, reflecting the efficiency of this enzyme in hydrogen peroxide decomposition.
+- *D. radiodurans* has three catalase genes, but only DR1998 (KatA) and DRA0259 show catalase activity, with KatA being the dominant and most efficient.
+- The enzyme's stability against H₂O₂ stress is superior to commercially available catalases from *Aspergillus niger* and bovine liver.
+
+**Reference:** Park, H. J., et al. (2006). ""Characterization of monofunctional catalase KatA from radioresistant bacterium Deinococcus radiodurans."" *Journal of Bioscience and Bioengineering*, 101(4), 315-318.";catalase (KatA, DR1998);Yes ;Autre ;Yes ;
+33;"The protein is FAM20C (extracellular serine/threonine protein kinase) with EC number **2.7.11.1**. This enzyme catalyzes a **phosphotransferase reaction**, specifically transferring a phosphate group from ATP to serine or threonine residues on target proteins:
+
+**ATP + L-seryl-[protein] → ADP + O-phospho-L-seryl-[protein] + H⁺**
+
+This reaction type is classified as:
+- **EC 2**: Transferases (transfer functional groups)
+- **EC 2.7**: Phosphotransferases (transfer phosphate groups) 
+- **EC 2.7.11**: Protein-serine/threonine kinases
+- **EC 2.7.11.1**: Non-specific serine/threonine protein kinase";FAM20C;Yes ;None ;No;
+35;"The protein sequence is identified as UDP-N-acetylglucosamine 1-carboxyvinyltransferase (also known as enolpyruvyl transferase, MurA). This enzyme catalyzes the first committed step in peptidoglycan biosynthesis, transferring an enolpyruvyl group from phosphoenolpyruvate to UDP-N-acetylglucosamine.
+
+**Predicted EC number:** 2.5.1.7
+
+**Enzyme class:** Transferase (class 2), specifically transferring alkyl or aryl groups other than methyl groups (subclass 2.5).
+
+**Function:** Catalyzes the reaction: phosphoenolpyruvate + UDP-N-acetyl-alpha-D-glucosamine → UDP-N-acetyl-3-O-(1-carboxyvinyl)-alpha-D-glucosamine + phosphate.
+
+**Biological role:** Essential for bacterial cell wall synthesis; target of the antibiotic fosfomycin.
+
+**Supporting evidence:**
+- BLASTp against nr database shows 99.8% identity (418/419) to UDP-N-acetylglucosamine 1-carboxyvinyltransferase from Enterobacter species (WP_013098931.1).
+- UniProt entry P33038 (MURA_ENTCC) confirms EC 2.5.1.7.
+- InterPro family IPR005750 (UDP-N-acetylglucosamine 1-carboxyvinyltransferase) and subfamily IPR050068 (MurA subfamily).
+- Catalytic activity and active site residues (e.g., Cys115) are conserved.
+
+Thus, the predicted function is UDP-N-acetylglucosamine 1-carboxyvinyltransferase activity (EC 2.5.1.7).";UDP-N-acetylglucosamine 1-carboxyvinyltransferase;Yes ;Alignment ;Yes ;Also known asenolpyruvyl transferase, MurA.
+40;"Based on the analysis of the protein sequence ""MHHHHHHSSGRENLYFQGMKRAAAKHLIERYYHQLTEGCGNEACTNEFCASCPTFLRMDNNAAAIKALELYKINAKLCDPHP"", here are the key findings:
+
+1. **Sequence Characteristics**:
+   - Total length: 82 amino acids (63 amino acids in the core protein after removing purification tags)
+   - Contains an N-terminal 6xHis tag (HHHHHH) and TEV protease cleavage site (ENLYFQG) - indicating recombinant expression
+   - Rich in cysteine (5 residues) and histidine (3 residues)
+   - Contains distinctive motifs: CGNE, CASCP, and a unique C-terminal LCDPHP motif
+
+2. **Enzymatic Activity Prediction**:
+   The protein appears to be a **cysteine protease** or **cysteine-dependent enzyme** based on:
+   - Multiple cysteine residues in close proximity to histidine and asparagine residues
+   - Cysteine-histidine-asparagine patterns characteristic of cysteine protease catalytic triads
+   - C-X2-C and C-X4-C patterns suggesting potential metal-binding or redox-active sites
+   - The cysteine-rich nature is typical of many hydrolytic enzymes
+
+3. **Additional Functional Features**:
+   - Potential metal-binding domain (Cys/His rich)
+   - Basic residue clusters suggesting possible nuclear localization
+   - The unique LCDPHP C-terminal motif may be specific to a particular enzyme family
+
+4. **Likely Protein Family**:
+   Given the small size (63 aa core), cysteine-rich nature, and catalytic residue patterns, this protein most likely belongs to one of these families:
+   - **Small cysteine proteases** (like papain-family proteases)
+   - **Metalloproteases** with cysteine coordination
+   - **Redox enzymes** like thioredoxin or glutaredoxin family members
+   - **Zinc finger-containing enzymes** with catalytic activity
+
+**Conclusion**: This protein sequence encodes a **cysteine-dependent hydrolytic enzyme**, most likely a **cysteine protease** or **metalloprotease** with redox-active properties. The exact identity requires experimental validation, but the sequence motifs strongly suggest proteolytic or redox enzymatic activity mediated by cysteine residues in coordination with histidine and/or asparagine residues.
+
+**Note**: The presence of purification tags (6xHis and TEV site) confirms this is a recombinant protein expressed for biochemical studies, likely to investigate its enzymatic function in vitro.";None ;No;Motif ;Yes ;also cysteine-dependent enzyme
+43;"The protein sequence provided is the **Geranyl Diphosphate Synthase Small Subunit (GPPS.SSU)** from *Antirrhinum majus* (snapdragon plant). Here's how this enzyme functions in a biochemical context:
+
+## **Enzyme Identification & Basic Properties**
+- **Name**: Geranyl diphosphate synthase small subunit (GPPS.SSU)
+- **Source**: *Antirrhinum majus* (snapdragon)
+- **Length**: 267 amino acids (273 with C-terminal His-tag)
+- **Structure**: Available in PDB as 3QKC
+
+## **Biochemical Function & Mechanism**
+
+### **1. Unique Regulatory Role**
+This enzyme is **non-catalytic** but **essential for catalysis**. It functions as a regulatory subunit that modifies the activity of its partner enzyme (the large subunit). Unlike typical enzymes that directly catalyze reactions, GPPS.SSU acts as a ""modifier"" that alters the product specificity of the catalytic subunit.
+
+### **2. Heterodimeric Complex Formation**
+GPPS.SSU forms a **heterodimeric complex** with a geranylgeranyl diphosphate synthase (GGPPS)-like large subunit. The small subunit binds to the large subunit and induces conformational changes in its active site.
+
+### **3. Product Chain Length Control**
+The key biochemical function is to **modify chain length specificity**:
+- **Without GPPS.SSU**: The large subunit (GGPPS) produces **geranylgeranyl diphosphate (GGPP, C20)**
+- **With GPPS.SSU bound**: The complex produces **geranyl diphosphate (GPP, C10)**
+
+This represents a unique regulatory mechanism where a non-catalytic subunit precisely controls product chain length in terpene biosynthesis.
+
+## **Catalytic Reaction**
+The heterodimeric complex catalyzes:
+```
+Dimethylallyl diphosphate (DMAPP, C5) + Isopentenyl diphosphate (IPP, C5) → Geranyl diphosphate (GPP, C10)
+```
+
+**Key features**:
+- **Location**: Plastids in plant cells
+- **Pathway**: Part of the methylerythritol phosphate (MEP) pathway for terpenoid biosynthesis
+- **Metal cofactors**: Likely requires Mg²⁺ ions (common in terpene synthases)
+
+## **Structural & Sequence Features**
+1. **DDXXD-like motif** at position 62 (DRSD): Common in terpene synthases for substrate binding
+2. **R[RK] motif** at position 205 (RR): Possibly involved in substrate recognition
+3. **Metal-binding residues**: 11 aspartate (D) and 28 glutamate (E) residues that may coordinate Mg²⁺ ions
+4. **Low sequence identity**: Shares little sequence similarity with other isoprenyl diphosphate synthases, reflecting its unique regulatory function
+
+## **Biological Context & Importance**
+
+### **Role in Terpenoid Biosynthesis**
+GPPS.SSU is crucial for **monoterpene (C10) production** in plants:
+- **GPP (product)** is the universal precursor for monoterpenes
+- **Monoterpenes include**: Limonene, pinene, menthol, camphor, and many plant volatiles
+- **Biological functions**: Plant defense against herbivores/pathogens, attraction of pollinators, fragrance production, and signaling molecules
+
+### **Evolutionary Significance**
+This heterodimeric arrangement represents an evolutionary innovation that allows plants to precisely control the production of different terpene chain lengths (C10 monoterpenes vs. C20 diterpenes) using similar enzymatic machinery.
+
+## **Summary of Biochemical Function**
+In summary, the geranyl diphosphate synthase small subunit functions as a **regulatory protein** that:
+1. **Binds to a catalytic large subunit** (GGPPS-like protein)
+2. **Alters the active site conformation** to restrict product chain length
+3. **Switches product specificity** from C20 (GGPP) to C10 (GPP)
+4. **Enables monoterpene biosynthesis** by providing the essential C10 precursor
+5. **Represents a unique regulatory mechanism** in prenyltransferase enzymes where a non-catalytic subunit controls product specificity through protein-protein interactions
+
+This enzyme illustrates how complex biochemical regulation can be achieved through heteromeric protein complexes, allowing plants to fine-tune their metabolic outputs for specific ecological and physiological needs.";Geranyl Diphosphate Synthase Small Subuni;Yes ;Motif ;Yes ;Also known as GPPS.SSU
+44;"The protein sequence provided corresponds to the cellulose-binding domain of Endoglucanase C (also known as Cellulase C) from *Cellulomonas fimi*. 
+
+**EC Number Classification: 3.2.1.4**
+
+**Detailed Classification:**
+- **Class:** Hydrolases (3)
+- **Subclass:** Glycosylases (3.2) 
+- **Sub-subclass:** Hydrolyzing O-glycosyl compounds (3.2.1)
+- **Enzyme Name:** Cellulase (Endo-1,4-β-glucanase)
+
+**Catalytic Activity:** Endohydrolysis of (1→4)-β-D-glucosidic linkages in cellulose, lichenin, and cereal β-D-glucans.
+
+**Confidence Level:** Very High (100% confidence)
+- **Sequence Identity:** 100% match to PDB structure 1CX1 (Endoglucanase C cellulose-binding domain)
+- **Database Evidence:** UniProt accession P14090 confirms EC 3.2.1.4
+- **Structural Evidence:** PDB 1CX1 structure validates the protein identity
+- **Literature Support:** Multiple publications confirm this classification
+
+**Additional Information:**
+- The enzyme belongs to Glycosyl Hydrolase Family 9 (GH9)
+- Full protein contains: two cellulose-binding modules, a catalytic domain, and two immunoglobulin-like domains
+- Important for cellulose degradation and biomass conversion applications";cellulose-binding domain of Endoglucanase C;Yes ;Alignement ;Yes ;Also know as Cellulase C
+64;"The protein sequence provided is classified as a **Low molecular weight phosphotyrosine protein phosphatase (LMW-PTP)**, also known as **Acid phosphatase 1, soluble (ACP1)**.
+
+**Enzyme Classification (EC numbers):**
+1. **EC 3.1.3.48** - Low molecular weight phosphotyrosine protein phosphatase
+2. **EC 3.1.3.2** - Acid phosphatase
+
+**Detailed Classification:**
+- **Class:** Hydrolases (EC 3)
+- **Subclass:** Acting on ester bonds (EC 3.1)
+- **Sub-subclass:** Phosphoric monoester hydrolases (EC 3.1.3)
+- **Enzyme:** 
+  - EC 3.1.3.48: Protein-tyrosine-phosphatase (low molecular weight)
+  - EC 3.1.3.2: Acid phosphatase
+
+**Catalytic Functions:**
+1. **Primary function:** Dephosphorylation of tyrosine-phosphorylated proteins (EC 3.1.3.48)
+2. **Secondary function:** Hydrolysis of phosphate monoesters (EC 3.1.3.2)
+
+**Key Characteristics:**
+- UniProt accession: P24666 (PPAC_HUMAN)
+- Gene name: ACP1
+- Protein name: Low molecular weight phosphotyrosine protein phosphatase
+- Also known as: Adipocyte acid phosphatase, Red cell acid phosphatase 1
+- Molecular weight: ~18 kDa
+- Cellular localization: Cytoplasm, cytosol, cytoplasmic side of plasma membrane
+
+**Biological Role:** This enzyme plays a crucial role in signal transduction by dephosphorylating tyrosine-phosphorylated proteins, thereby regulating various cellular processes including cell growth, differentiation, and metabolism. It exhibits dual specificity with activity toward both phosphotyrosine proteins and general acid phosphatase substrates.
+
+The protein sequence provided shows 100% identity with the human Low molecular weight phosphotyrosine protein phosphatase (isoform b), confirming its classification as a protein tyrosine phosphatase with acid phosphatase activity.";Low molecular weight phosphotyrosine protein phosphatase;Yes ;alignment ;yes ;Also know as LMW-PTP or Acid phosphatase 1, soluble (ACP1)
+66;"The protein sequence corresponds to Photosystem I subunit VII (also known as PsaC). This protein is a component of the Photosystem I complex, which has the EC number 1.97.1.12.
+
+**Enzyme Function:**
+Photosystem I is an integral membrane protein complex that functions in the light-dependent reactions of photosynthesis. Specifically, it catalyzes the light-driven electron transfer from plastocyanin (or cytochrome c6) to ferredoxin (or flavodoxin) across the thylakoid membrane.
+
+**Key Functional Characteristics of Photosystem I Subunit VII (PsaC):**
+1. **Iron-Sulfur Cluster Binding:** PsaC contains two [4Fe-4S] iron-sulfur clusters (designated FA and FB) that serve as electron carriers in the photosynthetic electron transport chain.
+2. **Ferredoxin Docking Site:** Along with subunits PsaD and PsaE, PsaC forms the docking site for ferredoxin, the soluble electron acceptor.
+3. **Electron Transfer Role:** The FA/FB clusters on PsaC are the terminal electron acceptors in Photosystem I, transferring electrons to ferredoxin for use in NADP+ reduction.
+
+**Sequence Analysis:**
+The provided 80-amino acid sequence contains 9 cysteine residues at positions 10, 13, 16, 20, 33, 47, 50, 53, and 57. These cysteines are characteristic of iron-sulfur cluster proteins and are responsible for coordinating the [4Fe-4S] clusters essential for electron transfer.
+
+**Complete EC Classification:**
+- **EC 1.97.1.12:** Photosystem I
+  - **Reaction:** Reduced plastocyanin + oxidized ferredoxin ⇌ oxidized plastocyanin + reduced ferredoxin
+  - **Systematic Name:** Plastocyanin:ferredoxin oxidoreductase
+  - **Other Names:** PSI, Photosystem I reaction center
+
+In summary, this enzyme functions as part of the photosynthetic electron transport chain, transferring electrons from plastocyanin to ferredoxin using light energy, with the specific subunit (PsaC) serving as the binding site for iron-sulfur clusters that facilitate this electron transfer.";Photosystem I subunit VII;Yes ;Motif ;yes ;also know as PsaC
+67;"The protein sequence provided corresponds to residues 1-109 of **WWP2** (WW domain-containing protein 2), a **HECT-family E3 ubiquitin ligase** in humans. This specific sequence represents the **C2 domain** of WWP2, which is involved in membrane localization and protein-protein interactions.
+
+## How WWP2 Influences Cellular Processes:
+
+### 1. **Ubiquitin-Mediated Protein Regulation**
+As an E3 ubiquitin ligase, WWP2 conjugates ubiquitin chains to target proteins, influencing:
+- **Proteasomal degradation** (K48-linked chains)
+- **Endosomal sorting and lysosomal degradation**
+- **Signal transduction** (K63-linked chains)
+- **Protein localization and activity**
+
+### 2. **Key Signaling Pathways Regulated**
+
+#### **TGF-β/BMP Signaling**
+- **Mechanism**: Ubiquitinates R-SMADs (SMAD1/5/8) for degradation
+- **Effect**: Controls intensity of TGF-β/BMP signaling
+- **Cellular impact**: Regulates cell differentiation, development, and EMT
+
+#### **Hippo Pathway**
+- **Mechanism**: Targets TAZ/YAP transcription factors
+- **Effect**: Promotes their degradation
+- **Cellular impact**: Controls organ size, cell proliferation, and stem cell maintenance
+
+#### **PTEN Regulation**
+- **Mechanism**: Ubiquitinates PTEN tumor suppressor
+- **Effect**: Modulates PTEN stability and activity
+- **Cellular impact**: Influences PI3K/AKT signaling, cell growth, and survival
+
+### 3. **Specific Cellular Processes Affected**
+
+#### **A. Development and Differentiation**
+- **Embryonic development**: Regulates BMP signaling intensity
+- **Stem cell maintenance**: Controls pluripotency factors
+- **Tissue patterning**: Modulates morphogen gradients
+
+#### **B. Cell Proliferation and Growth Control**
+- **Cell cycle regulation**: Targets cell cycle inhibitors
+- **Growth factor signaling**: Modulates receptor tyrosine kinase trafficking
+- **mTOR pathway**: Regulates nutrient sensing and growth
+
+#### **C. Cancer Biology**
+- **Tumor suppression**: Loss of WWP2 function promotes tumorigenesis
+- **Metastasis**: Regulates EMT through TGF-β signaling
+- **Therapeutic target**: Potential for cancer treatment strategies
+
+#### **D. Immune Regulation**
+- **Inflammatory responses**: Modulates TLR and NF-κB signaling
+- **Immune cell activation**: Controls signaling in lymphocytes
+- **Autoimmunity**: Dysregulation linked to immune disorders
+
+#### **E. Protein Homeostasis**
+- **Quality control**: Targets misfolded or damaged proteins
+- **Receptor trafficking**: Regulates endocytosis of surface receptors
+- **Organelle function**: Influences endosomal-lysosomal system
+
+### 4. **Molecular Mechanisms of Action**
+
+#### **Substrate Recognition**
+- **WW domains**: Bind PPxY motifs on target proteins
+- **C2 domain** (represented by your sequence): Mediates membrane association and calcium-dependent phospholipid binding
+- **HECT domain**: Catalyzes ubiquitin transfer
+
+#### **Regulatory Interactions**
+- **Primary partners**: PTEN, SMAD7, UBC, NDFIP1, ARRDC1
+- **E2 conjugating enzymes**: UBE2L3 and others
+- **Auto-regulation**: Undergoes auto-ubiquitination
+
+### 5. **Pathophysiological Implications**
+
+#### **Disease Associations**
+- **Cancer**: Downregulated in various malignancies
+- **Developmental disorders**: BMP/TGF-β signaling defects
+- **Fibrotic diseases**: Enhanced TGF-β signaling
+- **Immune disorders**: Altered inflammatory responses
+
+#### **Therapeutic Potential**
+- **Cancer therapy**: Modulating WWP2 expression or activity
+- **Fibrosis treatment**: Inhibiting pathological TGF-β effects
+- **Regenerative medicine**: Controlling stem cell differentiation
+
+## Summary
+
+The **C2 domain of WWP2** (represented by your sequence) serves as a critical regulatory module that:
+1. **Localizes** WWP2 to cellular membranes
+2. **Mediates calcium-dependent interactions** with phospholipids
+3. **Facilitates substrate recognition** and protein-protein interactions
+
+Through its E3 ubiquitin ligase activity, WWP2 functions as a **molecular rheostat** that fine-tunes multiple cellular processes by:
+- **Degrading key signaling proteins** (SMADs, PTEN, TAZ/YAP)
+- **Controlling receptor trafficking** and endocytosis
+- **Regulating protein homeostasis** and quality control
+- **Integrating signals** from growth factors, developmental cues, and stress responses
+
+This makes WWP2 a central regulator of cell fate decisions, tissue homeostasis, and disease progression, with particular importance in development, cancer, and immune regulation.";residues 1-109 of **WWP2**;Yes ;Domain;yes ;Aso WW domain-containing protein 2
+72;"The protein sequence corresponds to fructose-1,6-bisphosphate aldolase/phosphatase from Sulfurisphaera tokodaii (UniProt accession: F9VMT6). This enzyme has dual catalytic activities and therefore has two EC numbers:
+
+1. **EC 3.1.3.11** - Fructose-1,6-bisphosphatase activity
+   - Catalyzes: β-D-fructose 1,6-bisphosphate + H₂O = β-D-fructose 6-phosphate + phosphate
+   - This is the phosphatase activity that dephosphorylates fructose-1,6-bisphosphate to fructose-6-phosphate
+
+2. **EC 4.1.2.13** - Fructose-bisphosphate aldolase activity  
+   - Catalyzes: β-D-fructose 1,6-bisphosphate = D-glyceraldehyde 3-phosphate + dihydroxyacetone phosphate
+   - This is the aldolase activity that cleaves fructose-1,6-bisphosphate into two triose phosphates
+
+**Evidence:**
+- BLAST search against nr database showed 100% identity (362/362 residues) with fructose-1,6-bisphosphate aldolase/phosphatase from Sulfurisphaera species (accession: WP_052846263.1)
+- UniProt entry F9VMT6 confirms both EC numbers with experimental evidence from multiple publications
+- The enzyme is described as having dual functionality in gluconeogenesis, catalyzing two consecutive steps
+
+This bifunctional enzyme is characteristic of archaeal gluconeogenesis pathways, where it performs both the aldolase and phosphatase reactions in a single polypeptide chain.";fructose-1,6-bisphosphate aldolase/phosphatase;Yes ;Alignment ;Yes ;
+79;"Based on comprehensive analysis of the protein sequence and literature search, the enzyme identified is **tau-tubulin kinase 1 (TTBK1)**, a CNS-specific serine/threonine/tyrosine kinase belonging to the casein kinase 1 superfamily.
+
+**Known substrates of TTBK1:**
+
+1. **Tau protein (MAPT)** - Primary substrate
+   - Phosphorylation sites: Ser198, Ser199, Ser202, Ser422, and Tyr197
+   - In vitro confirmation: All above sites
+   - In vivo/cellular confirmation: Ser199, Ser202, Ser422
+   - Biological significance: Hyperphosphorylation contributes to Alzheimer's disease pathology
+
+2. **Tubulin** - Direct substrate
+   - Phosphorylates tubulin subunits
+   - Regulates microtubule dynamics and stability
+   - Named for this activity (tau-tubulin kinase)
+
+3. **TDP-43 (TAR DNA-binding protein 43)** - Reported substrate
+   - Implicated in phosphorylation by TTBK1
+   - Associated with ALS and frontotemporal dementia pathology
+
+4. **Various neuronal proteins** - Potential substrates identified in unbiased screens
+   - Proteomic studies have identified additional neuronal interactors and substrates
+   - Specific proteins not fully characterized in available literature
+
+**Key characteristics of TTBK1 substrate specificity:**
+- Prefers ""primed"" substrates (pre-phosphorylated proteins)
+- CNS-specific expression suggests neuronal substrate preference
+- Contains a kinase domain (positions 34-308 in the provided sequence) with ATP-binding and DFG motifs
+- Shares catalytic domain homology with TTBK2 but has distinct regulatory mechanisms
+
+**Biological relevance:** TTBK1-mediated phosphorylation, particularly of tau protein, is implicated in neurodegenerative diseases including Alzheimer's disease and frontotemporal dementia, making TTBK1 a potential therapeutic target for these conditions.";tau-tubulin kinase 1;Yes;Domain ;yes ;Also TTBK1
+81;"Based on the analysis of the alkaline protease sequence (EC 3.4.21.-), the following molecules donate groups in this enzyme's reactions:
+
+## Primary Group Donors:
+
+### 1. **Catalytic Triad Residues:**
+- **Serine (Ser) residue**: Donates its hydroxyl oxygen as a nucleophile to attack the carbonyl carbon of the peptide bond substrate.
+- **Histidine (His) residue**: Donates and accepts protons (acts as a general base/acid) during catalysis, facilitating the nucleophilic attack and subsequent steps.
+- **Aspartate (Asp) residue**: Donates hydrogen bonds and stabilizes the histidine residue in the correct orientation and protonation state.
+
+### 2. **Water Molecules:**
+- **Activated water**: Serves as the nucleophile in the deacylation step, donating its oxygen to attack the acyl-enzyme intermediate.
+- **Structural water molecules**: Donate hydrogen bonds to stabilize tetrahedral intermediates and maintain active site geometry.
+
+### 3. **Backbone Amide Groups:**
+- **Glycine and Serine backbone NH groups**: Form the oxyanion hole and donate hydrogen bonds to stabilize the negative charge on the carbonyl oxygen in tetrahedral transition states.
+
+## Detailed Mechanism of Group Donation:
+
+### Acylation Phase:
+1. **His** donates a proton to facilitate **Ser** deprotonation
+2. **Ser-O⁻** donates electrons to attack the substrate carbonyl carbon
+3. **Backbone NH groups** donate hydrogen bonds to stabilize the oxyanion intermediate
+
+### Deacylation Phase:
+1. **His** activates a water molecule by accepting a proton
+2. **Activated water (OH⁻)** donates electrons to attack the acyl-Ser intermediate
+3. **Backbone NH groups** again donate hydrogen bonds to stabilize the second tetrahedral intermediate
+
+## Special Considerations for Alkaline Proteases:
+- At alkaline pH (8-11), water molecules are more readily activated as nucleophiles
+- The catalytic triad operates with elevated pKa values, particularly for His, allowing it to function as an effective proton shuttle at high pH
+- The enzyme environment lowers the pKa of water from ~15.7 to ~10, enhancing its nucleophilic properties
+
+## Key Functional Groups Involved:
+- **Nucleophilic donors**: Ser-O⁻, activated water (OH⁻)
+- **Proton donors/acceptors**: His imidazole ring
+- **Hydrogen bond donors**: Asp carboxylate, backbone amide groups (Gly, Ser), structural water molecules
+- **Electrostatic stabilizers**: Asp negative charge, oxyanion hole NH groups
+
+These group donors work in concert to catalyze peptide bond hydrolysis through a two-step ping-pong mechanism involving formation and breakdown of covalent acyl-enzyme intermediates.";alkaline protease;yes ;None ;No;
+82;"The protein sequence corresponds to **Dual specificity protein kinase TTK (also known as MPS1)** from *Homo sapiens* (UniProt ID: P33981).
+
+**EC Number Classification: 2.7.12.1**
+
+**EC Number Breakdown:**
+- **Class 2**: Transferases (enzymes transferring functional groups)
+- **Subclass 2.7**: Transferring phosphorus-containing groups (phosphotransferases)
+- **Sub-subclass 2.7.12**: Dual-specificity protein kinases (those phosphorylating both serine/threonine and tyrosine residues)
+- **Serial number 2.7.12.1**: Specifically refers to TTK protein kinase
+
+**Supporting Evidence:**
+1. **BLAST Analysis**: 99.3% identity match to human TTK protein kinase (NP_001160163.1)
+2. **UniProt Database**: Confirms EC number 2.7.12.1 for TTK_HUMAN (P33981)
+3. **InterPro Domain Analysis**: Contains protein kinase domain (IPR000719) and serine/threonine-protein kinase active site (IPR008271)
+4. **Sequence Features**: The sequence contains characteristic kinase motifs and is 291 amino acids long without the purification tag (His-tag + TEV site)
+
+**Biological Function**: TTK is a dual-specificity kinase involved in cell cycle regulation, particularly in spindle assembly checkpoint during mitosis. It phosphorylates target proteins on both serine/threonine and tyrosine residues, playing a crucial role in chromosome alignment and segregation.";Dual specificity protein kinase TTK;Yes ;Alignment ;Yes ;Also know as MPS1
+91;"The protein sequence provided corresponds to an RNA-dependent RNA polymerase (RdRp) from Erve virus (UniProt accession: Q6UYD1). This enzyme mediates several critical biological processes essential for the viral life cycle:
+
+**Primary Biological Processes Mediated:**
+
+1. **Viral Genome Replication (GO:0019079):**
+   - Replicates the negative-sense RNA genome of Erve virus
+   - Synthesizes complementary RNA strands from viral RNA templates
+   - Essential for viral propagation and amplification of genomic material
+
+2. **Viral Transcription:**
+   - Transcribes viral genes from genomic RNA to produce viral mRNAs
+   - Generates messenger RNAs for translation of viral proteins
+   - Likely employs a cap-snatching mechanism common to bunyaviruses
+
+3. **RNA Synthesis and Processing:**
+   - Initiates de novo RNA synthesis
+   - Catalyzes RNA chain elongation (RNA-directed RNA polymerase activity, GO:0003968)
+   - May participate in RNA capping or other post-transcriptional modifications
+
+**Molecular Function:**
+- **RNA-directed RNA polymerase activity (GO:0003968):** Catalyzes the template-directed extension of RNA strands using ribonucleoside triphosphates as substrates.
+
+**Structural and Functional Context:**
+- Contains the conserved ""RNA-dependent RNA polymerase bunyaviral"" domain (Pfam: PF04196)
+- Belongs to the bunyavirus RdRp family within the order Bunyavirales
+- Functions as the core replication machinery for this negative-sense RNA virus
+- Likely interacts with viral nucleocapsid proteins and possibly host factors to form the replication-transcription complex
+
+**Significance:** As the central enzyme for viral RNA synthesis, this RdRp is essential for the entire viral replication cycle, making it a potential target for antiviral therapeutics against Erve virus and related bunyaviruses.";RNA-dependent RNA polymerase;Yes ;Autre ;Yes;Also RdRp
+105;"Based on my analysis of the alpha-galactosidase/sucrose kinase (AgaSK) enzyme from Mediterraneibacter gnavus (formerly Ruminococcus gnavus), here's how this enzyme influences protein-protein interactions:
+
+## 1. **Structural Basis for Interactions**
+- **Oligomeric State**: The crystal structure (PDB: 2YFN, 2YFO) reveals that AgaSK exists in an oligomeric state that is necessary for efficient substrate binding and suggests cross-talk between the galactosidase and kinase domains.
+- **Domain Architecture**: AgaSK is a bifunctional enzyme with two distinct domains:
+  - An α-galactosidase domain (GH36 family) that hydrolyzes α-galactosides like melibiose and raffinose
+  - A kinase domain that specifically phosphorylates sucrose at the C6 position of glucose using ATP
+
+## 2. **Protein-Protein Interaction Motifs**
+The sequence analysis revealed several conserved motifs that facilitate protein-protein interactions:
+- **SH3-binding motif**: PxxP motif at position 702-705 (PLPP) that can interact with SH3 domains
+- **PDZ-binding motif**: C-terminal TEL sequence (positions 718-720) that can bind PDZ domains
+- **WW-binding motif**: PPF at positions 704-706 that interacts with WW domains
+- **Multiple LIR motifs**: 16 LC3-interacting region motifs throughout the sequence, suggesting potential autophagy-related interactions
+
+## 3. **Regulatory Mechanisms**
+- **Phosphorylation Sites**: The enzyme contains 46 serine, 41 threonine, and 43 tyrosine residues that are potential phosphorylation sites. Phosphorylation can dynamically regulate protein-protein interactions by creating or disrupting binding interfaces.
+- **Allosteric Regulation**: The bifunctional nature suggests intramolecular domain-domain interactions that could be modulated by substrate binding or post-translational modifications.
+
+## 4. **Functional Implications for Protein-Protein Interactions**
+- **Metabolic Channeling**: By coupling galactosidase and kinase activities, AgaSK likely forms complexes with other metabolic enzymes to facilitate efficient substrate channeling in the raffinose degradation pathway.
+- **Oligomerization Interface**: The structural data indicates that oligomerization creates interfaces that could serve as platforms for recruiting additional protein partners.
+- **Cross-talk Between Domains**: The literature suggests communication between the galactosidase and kinase domains, which may involve conformational changes that expose or hide interaction surfaces.
+
+## 5. **Biological Context**
+As a gut microbiome enzyme, AgaSK likely:
+- Interacts with other bacterial enzymes in carbohydrate metabolism pathways
+- May form complexes with membrane transporters or regulatory proteins
+- Could interact with host proteins in the gut environment, though specific partners for this bacterial enzyme haven't been documented in available databases
+
+## 6. **Unique Features**
+- **Novel Metabolic Pathway**: AgaSK enables a previously undescribed glycolytic pathway by producing sucrose-6-P directly from raffinose, suggesting it may interact with downstream enzymes in this pathway.
+- **Bifunctionality**: The dual enzymatic activities within a single polypeptide chain create intrinsic protein-protein interaction surfaces between the domains themselves.
+
+In summary, AgaSK influences protein-protein interactions through its oligomeric structure, conserved interaction motifs, potential phosphorylation regulation, and bifunctional domain architecture that facilitates intramolecular and intermolecular interactions critical for its role in gut microbiome carbohydrate metabolism.";alpha-galactosidase/sucrose kinase;yes ;Domain ;yes ;Also AgaSK
+106;"The provided protein sequence is the beta subunit of ATP synthase (F1-ATPase), a key component of the mitochondrial ATP synthase complex. This enzyme catalyzes ATP synthesis through a sophisticated **rotary binding-change mechanism**, which represents one of nature's most elegant molecular machines.
+
+## **Catalytic Mechanism: Rotary Binding-Change Model**
+
+### **Core Principle**
+The beta subunit operates as part of a trimeric catalytic unit (α₃β₃ hexamer) where three beta subunits work cooperatively through conformational changes driven by mechanical rotation.
+
+### **Three-State Catalytic Cycle**
+Each beta subunit cycles through three distinct conformational states:
+
+1. **OPEN (O) State**: 
+   - Low affinity for nucleotides
+   - Binds ADP and inorganic phosphate (Pi)
+   - Product release site
+
+2. **LOOSE (L) State**:
+   - Moderate affinity
+   - Weakly binds ADP + Pi
+   - Substrate entry and positioning
+
+3. **TIGHT (T) State**:
+   - High affinity binding
+   - Catalyzes ATP formation from ADP + Pi
+   - Closed conformation with optimal catalytic geometry
+
+### **Rotary-Driven Conformational Changes**
+- Proton motive force drives rotation of the membrane-embedded Fo rotor (c-ring)
+- Central stalk (γ subunit) rotates within the stationary α₃β₃ hexamer
+- Each 120° rotation sequentially advances all three beta subunits through O→L→T→O states
+- Continuous rotation ensures at least one subunit is always in the T-state catalyzing ATP synthesis
+
+### **Key Catalytic Residues and Motifs**
+In your sequence (509 residues), critical catalytic elements include:
+
+1. **Walker A/P-loop motif** (positions 188-195: `GGAGVGKT`):
+   - Binds phosphate groups of ATP/ADP
+   - Coordinates Mg²⁺ ion essential for catalysis
+   - Conserved in nucleotide-binding proteins
+
+2. **Additional catalytic residues** (based on homologous structures):
+   - Conserved aspartate/glutamate: Mg²⁺ coordination
+   - Histidine/arginine: Transition state stabilization
+   - Aromatic residues: Adenine ring stacking
+
+### **Mechanistic Steps**
+1. **Substrate Binding**: ADP + Pi enter O-state site
+2. **Rotation to L-state**: Weak binding with proper orientation
+3. **Rotation to T-state**: 
+   - Active site closes around substrates
+   - Catalytic residues align optimally
+   - Phosphoryl transfer occurs (ADP + Pi → ATP)
+   - Binding energy makes reaction thermodynamically favorable
+4. **Rotation to O-state**: ATP released, site resets
+
+### **Thermodynamic Innovation**
+- Direct ATP synthesis is energetically unfavorable (ΔG°' ≈ +7.3 kcal/mol)
+- The binding-change mechanism circumvents this by:
+  - Using conformational energy from rotation to drive catalysis
+  - Creating tight binding in T-state that stabilizes ATP
+  - Allowing entropy-driven release in O-state
+
+### **Proton Coupling Efficiency**
+- Approximately 3-4 protons flow through Fo per ATP synthesized
+- Protonation/deprotonation of c-ring aspartate residues generates rotational torque
+- Mechanical rotation is directly coupled to chemical catalysis without intermediate high-energy compounds
+
+### **Biological Significance**
+This mechanism allows ATP synthase to:
+- Reversibly function as ATP synthase or ATPase
+- Achieve near-100% thermodynamic efficiency
+- Respond rapidly to cellular energy demands
+- Operate across diverse organisms from bacteria to humans
+
+The rotary binding-change mechanism exemplifies how biological systems convert electrochemical gradients into chemical energy through precise mechanical coupling, making ATP synthase one of the most efficient molecular machines in nature.";beta subunit of ATP synthase;Yes ;Motif ;yes ;Also F1-ATPase
+123;"The protein sequence corresponds to NADH dehydrogenase subunit 2 (also known as NADH-ubiquinone oxidoreductase chain 2) from Sus scrofa (pig), with UniProt accession O79875.
+
+Based on the Enzyme Commission (EC) classification system, this protein has the EC number **7.1.1.2**.
+
+**EC Classification Breakdown:**
+
+1. **Class (First digit: 7)**: **Translocases**
+   - Enzymes that catalyze the movement of ions or molecules across membranes or their separation within membranes.
+
+2. **Subclass (Second digit: 1)**: **Catalysing the translocation of hydrons (protons)**
+   - Specifically involved in proton translocation across membranes.
+
+3. **Subsubclass (Third digit: 1)**: **Linked to oxidoreductase reactions**
+   - Proton translocation that is coupled to oxidoreductase (electron transfer) reactions.
+
+4. **Serial number (Fourth digit: 2)**: **NADH:ubiquinone reductase (H+-translocating)**
+   - The specific enzyme: NADH:ubiquinone oxidoreductase (Complex I), which transfers electrons from NADH to ubiquinone while pumping protons across the mitochondrial inner membrane.
+
+**Complete EC Classification:**
+- **Class**: 7 - Translocases
+- **Subclass**: 7.1 - Catalysing the translocation of hydrons
+- **Subsubclass**: 7.1.1 - Linked to oxidoreductase reactions
+- **Specific enzyme**: 7.1.1.2 - NADH:ubiquinone reductase (H+-translocating)
+
+**Enzyme Function:**
+This enzyme is a core subunit of mitochondrial respiratory chain Complex I (NADH:ubiquinone oxidoreductase). It catalyzes the transfer of electrons from NADH to ubiquinone in the electron transport chain, coupled with the translocation of protons across the mitochondrial inner membrane, contributing to the proton motive force used for ATP synthesis.";NADH dehydrogenase subunit 2;Yes ;Autre ;Yes ;also known as NADH-ubiquinone oxidoreductase chain 2
+127;"The protein sequence provided is Escherichia coli thiol peroxidase (Tpx, UniProt ID: P0A862), a 168-amino acid enzyme that functions as a peroxiredoxin to detoxify reactive oxygen species. Here's how it facilitates its enzymatic function:
+
+## Catalytic Mechanism
+
+### 1. **Active Site Architecture**
+- **Catalytic triad**: Cys61 (peroxidatic), Cys95 (resolving), and Cys82 (regulatory)
+- **Unique feature**: Forms an intrasubunit disulfide bond between Cys61 and Cys95, unlike typical 2-Cys peroxiredoxins that use intersubunit disulfides
+- **Homodimeric structure**: Functions as a dimer in solution
+
+### 2. **Three-Step Catalytic Cycle**
+
+#### **Step 1: Peroxide Reduction (Oxidation Phase)**
+- **Cys61** attacks the peroxide substrate (ROOH) with its thiol group (-SH)
+- Forms a cysteine sulfenic acid intermediate (Cys61-SOH)
+- Releases reduced alcohol product (ROH)
+- Reaction: ROOH + Cys61-SH → ROH + Cys61-SOH
+
+#### **Step 2: Disulfide Formation (Intermediate Phase)**
+- Cys61-SOH reacts with **Cys95**
+- Forms an intrasubunit disulfide bond (Cys61-S-S-Cys95)
+- **Cys82** modulates this process, affecting reaction kinetics
+
+#### **Step 3: Reduction (Regeneration Phase)**
+- Thioredoxin (Trx1) reduces the disulfide bond
+- Uses reducing equivalents from thioredoxin reductase/NADPH system
+- Regenerates active enzyme with reduced cysteines
+- Reaction: Cys61-S-S-Cys95 + Trx1-(SH)₂ → Cys61-SH + Cys95-SH + Trx1-S₂
+
+### 3. **Substrate Specificity & Kinetics**
+- **Preference**: Alkyl hydroperoxides > H₂O₂
+- **High affinity for organic peroxides**: Km ~9.0 μM for cumene hydroperoxide
+- **Lower affinity for H₂O₂**: Km >1.7 mM
+- **Catalytic efficiency**: 3.0 × 10⁶ M⁻¹s⁻¹ with thioredoxin
+- **Specialized function**: Acts as a lipid peroxidase to protect bacterial membranes from oxidation
+
+### 4. **Structural Features Enabling Function**
+- **Conserved catalytic motif**: The region around Cys61 (positions 56-66: DTGVCAASVRK) provides the reactive environment
+- **Flexible active site**: Allows accommodation of various alkyl hydroperoxide substrates
+- **Dimeric interface**: Stabilizes the active conformation
+- **Redox-sensitive cysteines**: Positioned for efficient electron transfer
+
+### 5. **Biological Role & Regulation**
+- **Oxidative stress defense**: Detoxifies peroxides generated during metabolism
+- **Anaerobic growth essential**: Particularly important when E. coli lacks other antioxidant systems
+- **Redox homeostasis**: Maintains cellular redox balance
+- **Susceptibility to overoxidation**: Cys61 can be overoxidized to sulfinic/sulfonic acids with alkyl hydroperoxides, providing a regulatory mechanism
+
+### 6. **Sequence Evidence in Provided Protein**
+The sequence contains all three critical cysteines at expected positions:
+- **Cys60** (Cys61 in full sequence): Catalytic peroxidatic cysteine
+- **Cys81** (Cys82 in full sequence): Regulatory cysteine  
+- **Cys94** (Cys95 in full sequence): Resolving cysteine
+
+The conserved sequence contexts around these residues match known thiol peroxidase motifs, confirming the enzyme's identity and mechanistic capabilities.
+
+### 7. **Evolutionary Adaptation**
+- **Bacterial-specific mechanism**: Intrasubunit disulfide differs from eukaryotic peroxiredoxins
+- **Substrate specialization**: Evolved to handle lipid-derived peroxides important for membrane protection
+- **Integration with thioredoxin system**: Efficient coupling to E. coli's primary redox system
+
+In summary, this thiol peroxidase facilitates its enzymatic function through a precisely orchestrated redox cycle involving three strategically positioned cysteine residues, specialized substrate recognition for alkyl hydroperoxides, and efficient coupling to the thioredoxin reduction system, making it a key component of E. coli's antioxidant defense network.";Escherichia coli thiol peroxidase;Yes;Autre ;yes ;
+146;"The protein sequence provided encodes a **protein tyrosine phosphatase (PTP)**, a crucial regulatory enzyme that controls cellular signaling through reversible tyrosine dephosphorylation. Here's how it contributes to protein regulation:
+
+## Key Identification Features
+- **Catalytic domain**: Contains the conserved PTP motif `IVVHCSAGIGRT` (positions 235-246)
+- **WPD loop**: Found at position 203-205 (`WPD`) for substrate binding
+- **Catalytic cysteine**: C239 is essential for phosphatase activity
+- **Sequence length**: 309 amino acids (303 after His-tag removal)
+
+## Regulatory Mechanisms
+
+### 1. **Reversible Tyrosine Dephosphorylation**
+- Removes phosphate groups from tyrosine residues on target proteins
+- Counterbalances kinase activity to maintain phosphorylation homeostasis
+- The catalytic cysteine (C239) acts as a nucleophile in the dephosphorylation reaction
+
+### 2. **Signaling Pathway Modulation**
+- **Signal termination**: Turns off activated receptor tyrosine kinase (RTK) pathways
+- **Feedback regulation**: Creates negative feedback loops in growth factor signaling
+- **Cross-talk integration**: Connects multiple signaling pathways (MAPK, PI3K/AKT, JAK-STAT)
+- **Substrate specificity**: Recognizes phosphotyrosine in specific sequence contexts
+
+### 3. **Cellular Processes Regulated**
+- **Cell growth & proliferation**: Through RTK and growth factor receptor regulation
+- **Cell adhesion & migration**: Via focal adhesion kinase (FAK) and SRC family kinases
+- **Immune responses**: Modulates cytokine receptor and T-cell receptor signaling
+- **Cell cycle control**: Regulates cyclin-dependent kinases and checkpoint proteins
+- **Metabolic regulation**: Influences insulin signaling and glucose metabolism
+
+### 4. **Molecular Interactions**
+- The **WPD loop** (W203-P204-D205) positions substrates for catalysis
+- **Arginine 244** stabilizes the transition state during dephosphorylation
+- Potential **phosphorylation sites** allow regulation by upstream kinases
+- May contain **protein interaction domains** for complex formation
+
+## Disease Relevance
+- **Cancer**: PTPs act as tumor suppressors or promoters depending on context
+- **Diabetes**: Regulates insulin signaling and glucose homeostasis
+- **Autoimmune diseases**: Modulates immune cell activation thresholds
+- **Therapeutic potential**: Drug target for various pathological conditions
+
+## Experimental Validation Suggestions
+1. **Activity assays**: pNPP or DiFMUP phosphatase assays
+2. **Substrate identification**: Phosphoproteomics approaches
+3. **Cellular localization**: Likely cytoplasmic/nuclear based on sequence
+4. **Pathway analysis**: Effects on MAPK, PI3K, JAK-STAT signaling
+5. **Functional studies**: Knockdown/overexpression in relevant cell models
+
+## Specific PTP Classification
+Based on catalytic domain similarity, this enzyme closely resembles:
+- **PTP1B** (10/10 similarity): Key regulator of insulin and leptin signaling
+- **PTPN4** (10/10 similarity): Non-receptor PTP involved in neuronal function
+
+The presence of both the catalytic HC motif and WPD loop indicates this is a **classical protein tyrosine phosphatase** with precise substrate recognition and tightly regulated activity, positioning it as a critical node in cellular signaling networks that maintains protein function through dynamic tyrosine phosphorylation-dephosphorylation cycles.";protein tyrosine phosphatase;Yes;Motif ;yes ;Also PTP
+150;"The protein sequence provided is a **cadmium-specific carbonic anhydrase** from the diatom *Conticribra weissflogii* (PDB ID: 3UK8). This enzyme is a metalloenzyme variant where cadmium (Cd²⁺) replaces the typical zinc (Zn²⁺) cofactor found in most carbonic anhydrases.
+
+## Reaction Catalyzed
+Carbonic anhydrases catalyze the reversible hydration of carbon dioxide:
+
+**Reaction:** CO₂ + H₂O ⇌ HCO₃⁻ + H⁺
+
+## Substrates
+1. **Carbon dioxide (CO₂)** - The gaseous substrate
+2. **Water (H₂O)** - Provides the hydroxyl group for hydration
+
+## Products
+1. **Bicarbonate ion (HCO₃⁻)** - The hydrated form of CO₂
+2. **Hydrogen ion (H⁺)** - A proton released during the reaction
+
+## Key Features of This Specific Enzyme
+- **Metal cofactor**: Contains cadmium (Cd²⁺) instead of the typical zinc (Zn²⁺)
+- **Source**: Marine diatom *Conticribra weissflogii*
+- **Function**: Catalyzes the same reaction as typical carbonic anhydrases but with cadmium as the active site metal
+- **Biological role**: Likely involved in carbon concentration mechanisms for photosynthesis in diatoms, helping convert CO₂ to bicarbonate for carbon fixation
+
+## Reaction Mechanism
+The catalytic mechanism involves:
+1. Deprotonation of a water molecule coordinated to the cadmium ion
+2. Nucleophilic attack of the resulting hydroxide on CO₂
+3. Formation of bicarbonate bound to the metal
+4. Displacement by water to release bicarbonate
+
+This cadmium-specific variant represents an evolutionary adaptation in diatoms to environments where cadmium is more available than zinc, demonstrating the flexibility of carbonic anhydrase active sites to accommodate different metal cofactors while maintaining catalytic function.";cadmium-specific carbonic anhydrase;Yes;Autre ;yes ;
+157;"The protein is Superoxide dismutase [Cu-Zn] (SOD1, EC 1.15.1.1). This enzyme requires two metal cofactors for its catalytic activity:
+
+1. **Copper (Cu²⁺)** - The redox-active cofactor that directly participates in the electron transfer during the dismutation of superoxide radicals (O₂⁻) to hydrogen peroxide (H₂O₂) and molecular oxygen (O₂).
+
+2. **Zinc (Zn²⁺)** - A structural cofactor that stabilizes the enzyme's active site conformation and contributes to the proper folding and stability of the protein.
+
+Each subunit of the homodimeric enzyme binds one copper ion and one zinc ion. The copper ion is essential for the catalytic mechanism, cycling between Cu(I) and Cu(II) oxidation states during the reaction, while the zinc ion maintains the structural integrity of the active site.";Superoxide dismutase;Yes ;None ;No ;
+165;"The protein sequence provided corresponds to Serine/threonine-protein kinase MARK2 (Microtubule Affinity-Regulating Kinase 2) from Homo sapiens. This enzyme is a protein kinase that transfers phosphate groups.
+
+**Chemical Groups Transferred:**
+- **Phosphate groups (PO₄³⁻)** from ATP to specific amino acid residues on target proteins
+
+**Detailed Mechanism:**
+1. **Donor molecule:** ATP (adenosine triphosphate)
+2. **Acceptor groups:** Hydroxyl (-OH) groups on specific amino acid side chains
+3. **Primary targets:** Serine and threonine residues
+4. **Reaction:** ATP + Protein-Ser/Thr-OH → ADP + Protein-Ser/Thr-OPO₃²⁻ + H⁺
+
+**Key Features:**
+- **Enzyme Classification:** EC 2.7.11.1 (Protein serine/threonine kinase)
+- **Cofactor requirement:** Mg²⁺ or Mn²⁺ ions are essential for catalytic activity
+- **Catalytic motifs identified in the sequence:**
+  - HRD motif (position 155-157): Part of the catalytic loop
+  - DFG motif (position 175-177): Part of the activation loop
+- **Family:** AMPK-related kinase family
+
+**Biological Context:**
+MARK2 phosphorylates microtubule-associated proteins (including tau protein) and plays crucial roles in:
+- Microtubule dynamics regulation
+- Cell polarity establishment
+- Neuronal development and axon formation
+- Cellular energy sensing through AMPK pathways
+
+The phosphorylation catalyzed by MARK2 is reversible through the action of protein phosphatases, allowing dynamic regulation of cellular processes.";Serine/threonine-protein kinase MARK2;Yes ;Motif ;yes ;also Microtubule Affinity-Regulating Kinase 2
+170;"The protein sequence provided is **Dihydrofolate Reductase (DHFR)** from *Mycolicibacterium smegmatis* (formerly *Mycobacterium smegmatis*).
+
+**Enzyme Classification:**
+- **EC Number:** 1.5.1.3
+- **Systematic Name:** (6S)-5,6,7,8-tetrahydrofolate:NADP⁺ oxidoreductase
+- **Common Name:** Dihydrofolate reductase
+
+**Enzyme Type and Class:**
+This enzyme belongs to the **oxidoreductase** class (EC 1.-.-.-), specifically:
+- **Class 1:** Oxidoreductases
+- **Subclass 1.5:** Acting on CH-NH group of donors
+- **Sub-subclass 1.5.1:** With NAD⁺ or NADP⁺ as acceptor
+- **Serial number 1.5.1.3:** Dihydrofolate reductase
+
+**Catalytic Function:**
+DHFR catalyzes the reduction of 7,8-dihydrofolate to 5,6,7,8-tetrahydrofolate using NADPH as a cofactor:
+(6S)-5,6,7,8-tetrahydrofolate + NADP⁺ ⇌ 7,8-dihydrofolate + NADPH + H⁺
+
+**Biological Role:**
+- Key enzyme in folate metabolism
+- Essential for de novo synthesis of glycine, purines, and thymidylate (DNA precursor)
+- Target for several antibacterial and anticancer drugs (e.g., methotrexate, trimethoprim)
+
+**Sequence Characteristics:**
+- Length: 164 amino acids (including N-terminal His-tag for purification)
+- Core enzyme: 156 amino acids (without His-tag)
+- Contains characteristic DHFR domain (residues 2-156)
+- Binds NADP⁺ as cofactor
+
+**Structural Information:**
+- The protein corresponds to PDB entry 6CXM (Chain A)
+- Belongs to the dihydrofolate reductase family (Pfam: PF00186)
+
+**Key Features Identified:**
+1. Perfect match (156/156 identities) with dihydrofolate reductase from *Mycolicibacterium smegmatis*
+2. EC number 1.5.1.3 confirmed through UniProt database
+3. Contains DHFR domain (InterPro: IPR001796)
+4. NADP-binding motif present
+5. Essential for one-carbon metabolism and nucleotide biosynthesis
+
+This enzyme is a well-characterized oxidoreductase that plays a critical role in cellular metabolism and is an important drug target in both antibacterial and anticancer therapies.";Dihydrofolate Reductase;Yes ;None ;No;also DHFR
+175;"Based on comprehensive analysis of the protein sequence and structural data, the active site of this methyl-coenzyme M reductase gamma subunit (coenzyme-B sulfoethylthiotransferase subunit gamma) is located in two key regions:
+
+**Primary Active Site Regions:**
+
+1. **Residues 120-123**: LEU120, SER121, GLY122, ARG123
+2. **Residues 156-163**: GLY156, ALA157, THR158, VAL159, HIS160, GLY161, HIS162, SER163
+
+**Key Active Site Residues:**
+
+- **HIS160 and HIS162**: These histidine residues are particularly important as they are positioned near the nickel-containing cofactor F430 and may participate in substrate binding or catalytic activity.
+
+- **SER121 and SER163**: Serine residues that could be involved in hydrogen bonding with substrates.
+
+- **ARG123**: Arginine residue that may participate in electrostatic interactions with negatively charged substrates.
+
+**Structural Context:**
+- The protein is the gamma subunit of methyl-coenzyme M reductase (PDB ID: 5N1Q), a key enzyme in methanogenesis.
+- The active site contains the nickel-containing cofactor F430, which is essential for the catalytic reduction of methyl-coenzyme M.
+- The gamma subunit contributes to the active site architecture, helping to position substrates and stabilize the cofactor.
+
+**Sequence Context:**
+```
+Positions 115-130: ...DTGSLSGRQVIEMRE...
+                    ^^^^ ^^^^
+                    119-123: SLSGR (active site region 1)
+
+Positions 151-170: RIGMRGATVHGHSLRLDENG
+                   ^ ^^^^^^^^^^
+                   156-163: GATVHGHS (active site region 2)
+```
+
+**Functional Significance:**
+These residues form part of the binding pocket for the F430 cofactor and likely participate in substrate recognition and catalysis in the final step of methanogenesis, where methyl-coenzyme M is reduced to methane.
+
+The active site is thus located in two clusters: one around position 120-123 and another around position 156-163, with histidines 160 and 162 being particularly important for potential metal coordination or substrate interaction.";methyl-coenzyme M reductase gamma subunit;yes ;Site actif ;yes ;also coenzyme-B sulfoethylthiotransferase subunit gamma
+183;"The protein sequence corresponds to aspartate carbamoyltransferase (also known as aspartate transcarbamylase or ATCase) from Trypanosoma cruzi. Based on multiple database searches and sequence analysis, the enzyme classification is:
+
+**EC Number:** 2.1.3.2
+
+**Detailed Classification:**
+- **Class:** EC 2 - Transferases (enzymes that catalyze group transfer reactions)
+- **Subclass:** EC 2.1 - Transferases transferring one-carbon groups (methyl, hydroxymethyl, formyl, or carbamoyl groups)
+- **Subsubclass:** EC 2.1.3 - Transferases transferring aldehyde or ketone groups (specifically carbamoyltransferases)
+- **Serial number:** EC 2.1.3.2 - Aspartate carbamoyltransferase
+
+**Enzyme Function:** This enzyme catalyzes the first committed step in pyrimidine biosynthesis: Carbamoyl phosphate + L-aspartate → Carbamoyl-L-aspartate + Phosphate. It is a classic allosterically regulated enzyme that plays a key role in nucleotide metabolism.
+
+**Confidence:** High confidence based on 100% sequence identity to known aspartate carbamoyltransferase (PDB: 4IV5) and consistent EC number annotation across multiple databases (UniProt, BLAST, PDB).";aspartate carbamoyltransferase;yes ;Alignment ;Yes ;also known as aspartate transcarbamylase or ATCase
+186;"The protein sequence GAMVSCPICMDGYSEIVQNGRLIVSTECGHVFCSQCLRDSLKNANTCPTCRKKINHKRYHPIYI corresponds to RING FINGER PROTEIN 4 (Homo sapiens, PDB: 2XEU), an E3 ubiquitin ligase. The donors and acceptors involved in its reactions are:
+
+**PRIMARY DONORS (44 functional groups):**
+1. **Zinc coordination ligands:**
+   - Cysteine thiolates (Cys-S⁻): 7 residues at positions 6, 9, 28, 33, 36, 47, 50 (donors to Zn²⁺)
+   - Histidine imidazoles (His-N): 3 residues at positions 30, 56, 60 (donors to Zn²⁺)
+
+2. **Hydrogen bond donors:**
+   - Thiol groups (SG): 7 (from Cys)
+   - Hydroxyl groups (OG/OG1/OH): 11 (from 5 Ser, 3 Thr, 3 Tyr)
+   - Amino groups (NZ): 4 (from Lys)
+   - Guanidinium groups (NH1/NH2): 8 (from Arg)
+   - Imidazole nitrogens (ND1/NE2): 8 (from His)
+   - Amide groups (ND2/NE2): 9 (from Asn and Gln)
+
+**PRIMARY ACCEPTORS (51 functional groups):**
+1. **Metal coordination acceptors:**
+   - Cysteine sulfur atoms (accept Zn²⁺ coordination)
+   - Histidine nitrogen atoms (accept Zn²⁺ coordination)
+
+2. **Hydrogen bond acceptors:**
+   - Carbonyl oxygens (OD1/OE1): 10 (from Asp, Glu, Asn, Gln)
+   - Carboxylate oxygens (OD1/OD2/OE1/OE2): 10 (from Asp, Glu)
+   - Hydroxyl oxygens (OG/OG1/OH): 11
+   - Thiol sulfurs (SG): 7
+   - Imidazole nitrogens (ND1/NE2): 6
+
+**REACTION-SPECIFIC DONORS/ACCEPTORS:**
+1. **Ubiquitination reaction:**
+   - Potential catalytic cysteine for thioester intermediate formation
+   - Residues positioning E2~Ub conjugate (hydrogen bond donors/acceptors)
+   - Substrate recognition interface (multiple donor/acceptor pairs)
+
+2. **Regulatory modifications:**
+   - Phosphorylation sites: 5 Ser, 3 Thr, 3 Tyr (can switch between donor/acceptor roles upon phosphorylation)
+   - Acid/base catalysis: Asp (2), Glu (2), His (3), Lys (4), Arg (4)
+
+**KEY INSIGHTS:**
+- The 7 cysteines and 3 histidines form the RING finger domain that coordinates 2 zinc ions, creating a structural scaffold.
+- As an E3 ubiquitin ligase, this protein facilitates ubiquitin transfer to target proteins via a complex network of hydrogen bonds and specific residue interactions.
+- The high density of cysteine residues is characteristic of RING domains and essential for both structural integrity (zinc coordination) and potential catalytic activity.";RING FINGER PROTEIN 4;yes ;None ;No;
+194;"The protein sequence provided corresponds to a fusion protein containing two distinct enzymatic domains: TNNI3K (EC 2.7.11.1) and FPGT (EC 2.7.7.30). This fusion protein therefore facilitates two different types of chemical reactions:
+
+## 1. **Serine/Threonine Protein Kinase Activity (TNNI3K domain - EC 2.7.11.1)**
+
+**Chemical Reaction:**
+```
+ATP + Protein-Ser/Thr-OH → ADP + Protein-Ser/Thr-OPO₃²⁻ + H⁺
+```
+
+**More formally:**
+Adenosine 5'-triphosphate + Protein L-serine/L-threonine → Adenosine 5'-diphosphate + O-phospho-L-serine/O-phospho-L-threonine + H⁺
+
+**Key Details:**
+- **Mechanism:** Nucleophilic attack by the hydroxyl group of serine/threonine residues on the γ-phosphorus of ATP
+- **Cofactor requirement:** Mg²⁺ or Mn²⁺ (essential for catalysis)
+- **Substrates:** ATP (phosphate donor) and proteins containing serine or threonine residues
+- **Products:** Phosphorylated proteins (phosphoserine or phosphothreonine) and ADP
+- **Biological function:** Regulates cardiac muscle contraction, heart rate, and cardiac conduction through phosphorylation of target proteins
+
+## 2. **Fucose-1-phosphate Guanylyltransferase Activity (FPGT domain - EC 2.7.7.30)**
+
+**Chemical Reaction:**
+```
+L-Fucose 1-phosphate + GTP ⇌ GDP-L-fucose + Pyrophosphate (PPi)
+```
+
+**More completely:**
+L-Fucose-1-PO₄ + GTP → GDP-L-Fucose + PPi
+
+**Key Details:**
+- **Mechanism:** Nucleotidyl transfer reaction
+- **Cofactor requirement:** Mg²⁺ (required for catalysis)
+- **Substrates:** L-Fucose-1-phosphate and GTP
+- **Products:** GDP-L-fucose (activated fucose donor) and pyrophosphate
+- **Biological function:** Catalyzes the activation of fucose for glycoprotein and glycolipid synthesis in the fucose salvage pathway
+- **Reversibility:** The reaction is reversible under physiological conditions but proceeds mainly forward due to subsequent pyrophosphatase activity
+
+## **Summary of the Fusion Protein's Catalytic Activities:**
+
+This FPGT-TNNI3K fusion protein is a bifunctional enzyme that:
+1. **Phosphorylates** serine and threonine residues in target proteins using ATP as phosphate donor (kinase activity)
+2. **Activates fucose** by converting L-fucose-1-phosphate and GTP into GDP-L-fucose for glycosylation reactions (nucleotidyltransferase activity)
+
+The fusion likely represents a genetic rearrangement that combines these two distinct enzymatic functions into a single polypeptide chain, potentially allowing coordinated regulation of protein phosphorylation and fucose metabolism in specific cellular contexts, particularly in cardiac tissue where TNNI3K is highly expressed.";TNNI3K and FPGT;yes ;None ;No;It’s a fusion 
+200;"The protein sequence provided corresponds to an **Endo-1,3-beta-glucanase** from *Streptomyces sioyaensis* (PDB ID: 3DGT_A, UniProt: Q9L816). This enzyme belongs to glycoside hydrolase family 64 (GH64).
+
+**Chemical Groups Transferred:**
+
+This enzyme transfers **glycosyl groups** during the hydrolysis of β-1,3-glucan bonds. More specifically:
+
+1. **Primary Chemical Group Transferred**: **Glycosyl groups** (specifically β-D-glucopyranosyl units) from β-1,3-glucan polymers to water molecules.
+
+2. **Catalytic Mechanism Details**:
+   - GH64 enzymes operate via an **inverting single-displacement mechanism**
+   - The reaction involves transfer of the glycosyl group from the β-1,3-glucan polymer to a water molecule
+   - This results in **net inversion of anomeric configuration** at the cleavage site (from β to α configuration in the product)
+
+3. **Key Functional Groups Involved**:
+   - **Water (H₂O)** acts as the nucleophile that attacks the glycosidic bond
+   - **General base (typically Asp or Glu residue)** activates the water molecule by deprotonation
+   - **General acid (typically Glu residue)** protonates the departing glycosidic oxygen
+   - In the specific GH64 enzyme from *Streptomyces matensis*, Glu154 serves as the general acid and Asp170 as the general base
+
+4. **Substrate Specificity**:
+   - The enzyme specifically cleaves β-1,3-glycosidic bonds in glucan polymers
+   - It predominantly produces laminaripentaose (G5) as the main product from β-1,3-glucan hydrolysis
+
+**Evidence**:
+- BLAST analysis identified the sequence as 100% identical to Endo-1,3-beta-glucanase from *Streptomyces sioyaensis* (PDB: 3DGT_A)
+- Literature search confirms GH64 enzymes follow an inverting mechanism (CAZypedia)
+- Catalytic residues (general acid/base) have been identified through site-directed mutagenesis studies
+- The enzyme belongs to glycoside hydrolase family 64, which is characterized by endo-β-1,3-glucanase activity
+
+In summary, this Endo-1,3-beta-glucanase transfers **glycosyl groups** (specifically β-D-glucopyranosyl units) from β-1,3-glucan polymers to water molecules through an inverting hydrolytic mechanism.";Endo-1,3-beta-glucanase;yes ;Alignment ;Yes ;
+210;"The protein sequence corresponds to Tyrosine-protein kinase JAK2 (Janus kinase 2) with EC number 2.7.10.2. This is a protein-tyrosine kinase that catalyzes the following reaction:
+
+**ATP + L-tyrosyl-[protein] → ADP + O-phospho-L-tyrosyl-[protein] + H⁺**
+
+**Molecules that receive phosphate groups in JAK2's reactions:**
+
+1. **Primary recipients: Tyrosine residues on protein substrates**
+   - Specifically, the hydroxyl group (-OH) on the phenolic ring of L-tyrosine residues in target proteins receives the γ-phosphate group from ATP.
+
+2. **Specific biological substrates include:**
+   - Cytokine receptors (erythropoietin receptor EPOR, thrombopoietin receptor MPL, growth hormone receptor GHR, etc.)
+   - Signal transducer and activator of transcription (STAT) proteins
+   - Histone H3 (at Tyr-41)
+   - Various other signaling proteins involved in immune response, hematopoiesis, and cell growth
+
+3. **Chemical specificity:**
+   - The phosphate group is transferred specifically to tyrosine residues, not serine or threonine residues
+   - JAK2 has sequence preferences around the target tyrosine, though it is classified as a ""non-specific"" protein-tyrosine kinase
+
+4. **Reaction mechanism:**
+   - The γ-phosphate from ATP is transferred to the hydroxyl oxygen of tyrosine
+   - Mg²⁺ serves as an essential cofactor for the reaction
+   - The reaction occurs in the kinase domain cleft between the small lobe (ATP-binding) and large lobe (substrate-binding)
+
+In summary, JAK2 phosphorylates tyrosine residues on various protein substrates, primarily cytokine receptors and signaling proteins, by transferring phosphate groups from ATP to their tyrosine hydroxyl groups.";Tyrosine-protein kinase JAK2;yes ;None ;No;
+211;"The protein sequence provided corresponds to **Penicillin-binding protein 4 (PBP4)**, also known as **D-alanyl-D-alanine carboxypeptidase DacB**, from *Escherichia coli* (UniProt accession: P24228).
+
+**Enzyme Classification:**
+- **EC Number:** 3.4.16.4 (Serine-type D-Ala-D-Ala carboxypeptidase)
+- **Alternative EC Number:** 3.4.21.- (D-alanyl-D-alanine endopeptidase)
+
+**Key Characteristics:**
+
+1. **Enzyme Type:** This is a **serine protease** belonging to the **penicillin-binding protein (PBP)** family, specifically a low-molecular-weight PBP (class 1C).
+
+2. **Catalytic Function:**
+   - Primary activity: **DD-carboxypeptidase** - cleaves the terminal D-alanine from pentapeptide side chains of peptidoglycan precursors
+   - Secondary activity: **DD-endopeptidase** - can cleave cross-links in peptidoglycan
+   - Binds to β-lactam antibiotics (penicillins) through covalent modification of its active site serine
+
+3. **Structural Classification:**
+   - **InterPro Family:** IPR000667 - Peptidase S13, D-Ala-D-Ala carboxypeptidase C
+   - **Superfamily:** IPR012338 - Beta-lactamase/transpeptidase-like
+   - Contains the characteristic serine-active site motif of penicillin-binding proteins
+
+4. **Biological Role:**
+   - Involved in **peptidoglycan remodeling** during bacterial cell wall synthesis and cell division
+   - Plays a role in **cell shape determination** and **cell wall biogenesis**
+   - Located in the **periplasmic space** and associated with the **plasma membrane**
+   - Participates in the final stages of peptidoglycan cross-linking
+
+5. **Clinical Relevance:**
+   - Target of β-lactam antibiotics (penicillins, cephalosporins)
+   - Involved in antibiotic resistance mechanisms
+   - Important for bacterial cell wall integrity and division
+
+6. **Sequence Features:**
+   - Length: 477 amino acids
+   - Molecular weight: ~51.8 kDa
+   - Contains a signal peptide (residues 1-18) for periplasmic localization
+   - The active site contains the conserved serine nucleophile characteristic of PBPs
+
+**Conclusion:** This protein is a **serine-type DD-carboxypeptidase/endopeptidase** that functions as a **penicillin-binding protein** involved in bacterial cell wall biosynthesis and remodeling. It belongs to the larger family of β-lactamase/transpeptidase-like enzymes and plays crucial roles in maintaining cell wall integrity, cell division, and responding to β-lactam antibiotics in *E. coli* and related bacteria.";Penicillin-binding protein 4;yes ;Autre ;yes ;also known as PBP4 or D-alanyl-D-alanine carboxypeptidase DacB*

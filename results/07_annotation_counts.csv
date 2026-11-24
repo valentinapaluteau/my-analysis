@@ -1,0 +1,16 @@
+variable,value,n,n_avec,n_sans
+total,all,40,23,17
+alias_explicite,lignes_avec_alias,30,18,12
+alias_explicite,total_alias,46,,
+correction,appliquée,3,0,3
+nom_present,non,1,0,1
+nom_present,oui,39,23,16
+type_preuve_ref,alignement,11,10,1
+type_preuve_ref,aucune,11,8,3
+type_preuve_ref,autre,7,4,3
+type_preuve_ref,domaine,4,0,4
+type_preuve_ref,motif,6,1,5
+type_preuve_ref,site_actif,1,0,1
+preuve_presente,non,11,8,3
+preuve_presente,oui,29,15,14
+flag,fusion,1,,

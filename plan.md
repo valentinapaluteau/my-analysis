@@ -1,0 +1,480 @@
+# Question, theory, and test
+
+## Question
+
+Quand un modèle extrait des faits de textes scientifiques (code EC, classe enzymatique,
+nom de l'enzyme, type de preuve) pour en faire un tableau, à quel point l'extraction
+est-elle fiable, et quelles caractéristiques du texte expliquent les erreurs ?
+
+## Théorie
+
+Le modèle extrait bien ce qui est écrit explicitement et se trompe quand l'information
+est implicite ou ambiguë. Ses erreurs ne sont donc pas aléatoires ; elles dépendent de
+la façon dont le texte exprime l'information. Plus précisément :
+
+1. Le code EC est bien extrait quand il est écrit tel quel dans le texte, et beaucoup
+   moins bien quand le texte ne nomme que la classe en toutes lettres.
+2. Les cas multi-label et les textes longs ou ambigus produisent plus d'erreurs.
+3. Les colonnes « copier » (code EC) sont plus fiables que les colonnes « interpréter »
+   (type de preuve, nom de l'enzyme).
+
+## Ce qui me contredirait
+
+1. **Pas de différence selon l'explicitation.** L'exactitude est à peu près la même
+   (écart inférieur à 5 points de pourcentage, ou non significatif) avec ou sans code EC
+   explicite dans le texte. L'erreur ne dépendrait alors pas de la forme du texte.
+2. **Erreurs sans structure.** Une régression de l'erreur (oui/non) sur la longueur, le
+   multi-label, la présence du code et la classe n'explique presque rien. Les erreurs
+   seraient alors du bruit.
+3. **Interpréter aussi bien que copier.** Les colonnes « interpréter » sont aussi fiables
+   que les colonnes « copier ».
+4. **Le modèle dépasse le plafond.** Il retrouve le bon code dans les cas où il n'est pas
+   écrit dans le texte. Ce ne serait plus de l'extraction, mais le modèle qui utilise ses
+   connaissances externes ou une fuite d'information, et il faudrait le signaler.
+
+## Données
+
+- Source : `data/raw/FunctionEC_212.json` (lecture seule, jamais modifié).
+- 212 enregistrements ; un enregistrement = une séquence protéique + un texte
+  d'explication (`solution`) + un `label` (code(s) EC) + des `rubrics`.
+- **L'extraction se fait uniquement depuis `solution`.** `label` n'est utilisé qu'à
+  l'étape de comparaison. Les variables dérivées de `label` (classe réelle, multi-label)
+  ne sont créées qu'après l'extraction.
+
+## Tâche d'extraction (le tableau à produire)
+
+Pour chaque enregistrement, produire une ligne avec les colonnes suivantes :
+
+| Colonne | Type | Définition |
+|---|---|---|
+| `code_ec` | chaîne ou vide | Code EC à 4 niveaux (ex. `2.7.11.1`) s'il est présent dans le texte ; sinon `non trouvé`. Si plusieurs codes, prendre le premier et lever le drapeau `multi_label_detecte`. |
+| `classe_ec` | entier 1–7 ou vide | Premier chiffre du code EC extrait ; vide si `non trouvé`. |
+| `nom_enzyme` | chaîne ou vide | Nom principal de l'enzyme tel qu'écrit dans le texte ; `non trouvé` si absent. |
+| `type_preuve` | catégorie ou vide | **Définition stricte** (voir `codebook.md` §8) : passage qui relie explicitement un fait sur la séquence à la conclusion enzyme/EC. Catégories : `alignement`, `domaine`, `motif`, `site_actif`, `autre`, `aucune`. Si plusieurs preuves, retenir la **première citée**. |
+
+Contraintes :
+- Modèle : **Google AI Studio**, offre gratuite, famille **Flash-Lite**. Le **nom exact**
+  du modèle (copié depuis AI Studio) et la **date** de l'exécution sont écrits dans la
+  section « Modèle d'extraction » ci-dessous **avant toute extraction**.
+- **1 seul passage**, température **0**, **seed** fixé si l'API le permet (consigner
+  `seed=42` si accepté, sinon « seed non disponible »).
+- Prompt identique pour tous les enregistrements, consigné intégralement.
+- Le prompt interdit explicitement d'utiliser des connaissances externes : le modèle
+  doit recopier ce qui est écrit dans `solution`.
+- Le modèle est autorisé à répondre **« non trouvé »** quand l'information n'est pas
+  présente dans le texte. Cette réponse est conservée telle quelle, sans la transformer
+  en valeur inventée.
+- **Chaque appel est journalisé** : prompt, sortie brute, nom du modèle, date/heure UTC,
+  paramètres (température, seed), tentative, latence et éventuel `modelVersion` renvoyé
+  par l'API.
+- La clé API est lue **uniquement** via la variable d'environnement `GEMINI_API_KEY`.
+  Le fichier `.env` n'est **jamais** ouvert, lu, affiché ni copié par l'agent ou le
+  script.
+- Le script gère les **limites de débit** de l'offre gratuite (pauses, reprise après
+  interruption) et n'envoie que `solution` : ni `label`, ni donnée personnelle.
+- Sortie brute + sortie parsée conservées dans `data/derived/`.
+
+### Modèle d'extraction et journalisation
+
+| Élément | Valeur |
+|---|---|
+| Fournisseur | Google AI Studio (offre gratuite) |
+| Modèle | **à compléter avant extraction** (nom exact copié depuis AI Studio) |
+| Date de l'exécution | **à compléter avant extraction** (UTC) |
+| Température | 0 |
+| Seed | 42 si l'API l'accepte ; sinon consigner « non disponible » |
+| Passes | 1 |
+| Clé API | `GEMINI_API_KEY` (le fichier `.env` n'est jamais lu) |
+
+- Le nom exact et la date sont **obligatoirement** renseignés ici avant le lancement.
+- Si AI Studio redirige vers une version plus récente, le nom demandé, la date et le
+  `modelVersion` réellement renvoyé sont journalisés ; `plan.md` est mis à jour après
+  l'exécution.
+- Fichiers : `data/derived/extractions_raw.jsonl` (une ligne par appel, append-only) et
+  `data/derived/extractions.csv` (tableau parsé).
+- **Reprise** : au redémarrage, les `row_id` déjà présents dans le JSONL sont sautés.
+- **Limites de débit** : pause entre appels, backoff exponentiel sur 429/5xx, respect de
+  `Retry-After` si fourni, arrêt propre et reprise possible.
+
+### Traitement des réponses « non trouvé »
+
+- Les réponses « non trouvé » sont **conservées comme telles** (aucune valeur inventée,
+  aucune imputation).
+- **Code EC** : le `label` existe pour les 212 enregistrements ; une réponse
+  « non trouvé » est donc comptée comme **erreur d'extraction**.
+- **`nom_enzyme` et `type_preuve`** : jugées sur les **40** textes annotés. « non trouvé » est
+  **correct** si le fait est réellement absent du texte (à noter dans la feuille
+  d'annotation), **incorrect** sinon.
+- **Équivalence pour `type_preuve`** : la réponse modèle « non trouvé » est considérée
+  **correcte** si l'annotation vaut `aucune` (aucune preuve au sens strict).
+- Le **taux de « non trouvé »** est rapporté séparément — c'est une information en soi.
+
+## Variables explicatives (caractéristiques du texte)
+
+Calculées **dans un script séparé, après** l'extraction (sauf mention contraire) :
+
+| Variable | Définition proposée |
+|---|---|
+| `code_explicite` | Le code EC exact du `label` apparaît comme sous-chaîne dans `solution`. |
+| `classe_en_mots` | `solution` contient un mot de classe (oxidoreductase/transferase/hydrolase/lyase/isomerase/ligase/translocase). |
+| `longueur_texte` | Nombre de caractères de `solution` (utiliser le log dans la régression). |
+| `multi_label` | `label` contient plusieurs codes (règle du projet : premier code + drapeau). |
+| `ambiguite` | **Approximation** : le texte mentionne ≥ 2 codes EC distincts, ou ≥ 2 classes différentes. Ce n'est qu'un indicateur indirect de l'ambiguïté réelle du texte. |
+| `classe_reelle` | Premier chiffre de `label`. |
+
+## Analyses prévues
+
+1. **`01_load.py`** — charger, valider (212 lignes, 6 champs, types), vérifier qu'aucune
+   valeur manquante inattendue ; produire `results/01_overview.csv` (comptages, valeurs
+   manquantes). Afficher le nombre de lignes et la raison à chaque filtre.
+2. **`02_extract.py`** — exécuter le modèle **Google AI Studio Flash-Lite** (nom exact et
+   date renseignés dans `plan.md` avant lancement ; 1 passage, température 0, seed 42 si
+   disponible) sur les 212 `solution`. Journaliser **prompt, sortie brute, modèle, date,
+   paramètres, tentative et latence** dans `data/derived/extractions_raw.jsonl` ;
+   écrire `data/derived/extractions.csv`. Gérer les limites de débit (pauses, reprise
+   après interruption) ; ne jamais lire `.env` (clé via `GEMINI_API_KEY`).
+   **Ne pas lancer sans accord explicite.**
+3. **`03_score.py`** — comparer à `label` : exactitude globale avec intervalle de
+   confiance, par classe EC, et par groupe `code_explicite` (oui/non).
+   Signaler tout groupe de moins de 10 enregistrements. Écrire `results/03_accuracy.csv`.
+4. **`04_errors.py`** — régression logistique de l'erreur (oui/non) sur `code_explicite`,
+   `log(longueur)`, `multi_label`, `classe_reelle` ; rapporter coefficients, IC, AUC,
+   pseudo-R², et le nombre d'erreurs (événements). Écrire `results/04_model.csv`.
+5. **`05_sample.py`** — tirer l'échantillon **stratifié de 40 textes** pour la notation
+   manuelle (graine fixée) : **les 17 sans code explicite** + **23 tirés parmi les 195**
+   avec code explicite. **Six row_id sont forcés** dans l'échantillon car déjà réservés à
+   l'annotation : **2, 5, 8, 9, 10, 12** (4 dans la strate avec code, 2 dans celle sans
+   code). Écrire la feuille d'annotation
+   `data/derived/manual_annotation.csv` (valeurs de référence à remplir à la main pour
+   `nom_enzyme` et `type_preuve`). Écrire `results/05_sample.csv` (composition de
+   l'échantillon). **Première étape du tirage** : le complément de 160 est tiré par
+   `08_sample_160.py`.
+6. **`06_reader.py`** — générer `annotation_reader.html` : une carte par texte de
+   l'échantillon (`row_id` + `solution` intégral). **Sans `label`, sans sortie de
+   modèle** ; lit uniquement `data/derived/manual_annotation.csv`.
+7. **`07_import_annotations.py`** — importer l'export CSV des annotations manuelles
+   (Numbers), normaliser les valeurs (`yes`/`oui`, `None`/`aucune`, `alignment`/
+   `alignement`, `site actif`/`site_actif`…), reprendre `solution` du JSON brut et
+   vérifier la cohérence (40 `row_id` identiques à `05_sample.csv`, `preuve_presente`
+   cohérent avec `type_preuve`, etc.). Appliquer les **corrections validées**
+   (`data/derived/manual_annotation_corrections.csv`, après vérification de l'ancienne
+   valeur) et charger les **alias explicites** (`data/derived/name_aliases.csv`).
+   Écrire `data/derived/manual_annotation.csv` (feuille normalisée),
+   `results/07_annotation_audit.csv` (valeurs brutes, normalisées, alias, corrections
+   et drapeaux) et `results/07_annotation_counts.csv` (comptages par valeur et par
+   strate). Les incohérences non corrigées sont **signalées, jamais corrigées en
+   silence**.
+8. **`08_sample_160.py`** — tirer les **160 textes supplémentaires** pour atteindre
+   **200 annotations**, comme l'exige le brief (page 3 : « 200 items you labelled
+   yourself before seeing any model labels »). Composition : les **17 sans code** sont
+   déjà tous annotés (strate épuisée) ; on tire **160 des 172** enregistrements avec
+   code non encore annotés (graine 42) ; **12 restent hors échantillon**. Écrire
+   `data/derived/manual_annotation_160.csv` (feuille à remplir, sans aucune information
+   dérivée du `label`) et `results/08_sample_160.csv` (composition).
+9. **`09_reader_160.py`** — générer `annotation_reader_160.html` : une carte par texte
+   du complément (`row_id` + `solution` intégral), plus le rappel des règles. **Sans
+   `label`, sans sortie de modèle**.
+10. **`10_merge_annotations.py`** *(à écrire après la saisie des 160)* — fusionner les
+    **40** (`manual_annotation.csv`) et les **160** (`manual_annotation_160.csv`) en
+    **200** lignes, vérifier l'absence de doublon, l'unicité des `row_id` et la
+    complétude des colonnes, puis appliquer les mêmes contrôles que
+    `07_import_annotations.py` (normalisation, corrections validées, alias explicites).
+    Écrire `data/derived/manual_annotation_200.csv`, `results/10_annotation_audit.csv`
+    et `results/10_annotation_counts.csv`.
+11. **`11_interpreting.py`** — comparer l'exactitude des colonnes « copier » vs
+    « interpréter » **sur les 200 textes annotés**, avec IC. L'échantillon étant
+    stratifié, le taux global est **repondéré** selon la formule ci-dessous (jamais de
+    moyenne simple sur les 200). Analyser `type_preuve` avec les **6 catégories** puis,
+    en **sensibilité**, avec `motif` + `site_actif` fusionnés (5 catégories). Écrire
+    `results/11_columns.csv`.
+12. **`12_ceiling.py`** — parmi les enregistrements sans code explicite, compter combien
+    de codes corrects ont été extraits (test du point 4 de « ce qui me contredirait »).
+    Écrire `results/12_ceiling.csv`.
+13. **`13_figures.py`** — figures : exactitude par groupe avec IC, distribution des
+    erreurs par classe, relation longueur ↔ erreur. Écrire dans `results/`.
+
+### Repondération de l'échantillon stratifié (calcul explicite)
+
+Cette repondération concerne **uniquement** les colonnes mesurées sur les 200 textes
+(`nom_enzyme`, `type_preuve`). Le code EC est mesuré sur les 212 enregistrements : il
+n'est **pas** repondéré.
+
+Notations :
+
+- `p_avec` = exactitude observée sur les 183 textes **avec** code explicite ;
+- `p_sans` = exactitude observée sur les 17 textes **sans** code explicite ;
+- `N_avec` = nombre réel d'enregistrements avec code dans le dataset ;
+- `N_sans` = nombre réel d'enregistrements sans code ;
+- `N = N_avec + N_sans`.
+
+Valeurs attendues : `N_avec = 195`, `N_sans = 17`, `N = 212`. **À revérifier par
+`01_load.py`** et à consigner ; si les comptes diffèrent, utiliser les comptes réels.
+
+**Couverture** : l'échantillon de 200 couvre **17/17** des cas sans code et **183/195**
+des cas avec code (93,8 %). La repondération reste donc nécessaire, mais son effet est
+faible ; elle est conservée par principe et pour rester valable si des textes sont
+écartés.
+
+**Formule du taux global repondéré :**
+
+```
+taux_repondere = (N_avec / N) × p_avec + (N_sans / N) × p_sans
+```
+
+soit, avec les valeurs attendues :
+
+```
+taux_repondere = (195/212) × p_avec + (17/212) × p_sans
+               ≈ 0,9198 × p_avec + 0,0802 × p_sans
+```
+
+**Interdiction explicite** : ne pas calculer de moyenne simple sur les 200
+(`(183×p_avec + 17×p_sans)/200`), qui sur-pondère les cas sans code et fausse le taux.
+
+**Intervalle de confiance** : bootstrap **stratifié** — 1000 rééchantillonnages avec
+remise **à l'intérieur de chaque strate**, poids `N_avec/N` et `N_sans/N` maintenus
+fixes, graine 42.
+
+**Report** : le taux non repondéré peut être affiché, mais toujours étiqueté
+« échantillon stratifié, non représentatif du dataset ».
+
+### Sensibilité : `motif` + `site_actif`
+
+L'annotatrice a signalé qu'elle a **hésité entre `motif` et `site_actif`** à chaque
+fois qu'elle a utilisé l'une de ces deux catégories. Pour ne pas faire dépendre le
+résultat de cette frontière, `08_interpreting.py` produit **deux analyses** :
+
+1. **Analyse principale** : les 6 catégories (`alignement`, `domaine`, `motif`,
+   `site_actif`, `autre`, `aucune`), telles qu'annotées.
+2. **Analyse de sensibilité** : `motif` et `site_actif` fusionnés en une catégorie
+   `motif_ou_site_actif` (5 catégories). Si la conclusion change entre les deux, elle
+   est déclarée **fragile** et les deux versions sont rapportées.
+
+## Critères de contradiction (opérationnalisés)
+
+- **Point 1** : différence d'exactitude entre `code_explicite=oui` et `non`, avec IC à
+  95 %. Contradiction si l'écart < 5 points **ou** si l'IC de la différence contient 0.
+- **Point 2** : AUC de la régression ≤ 0,60 et aucun prédicteur significatif.
+- **Point 3** : écart < 5 points entre colonnes « copier » et « interpréter » (avec IC).
+- **Point 4** : au moins un code correct extrait alors qu'il est absent du texte.
+
+## Puissance et limites (à lire avant d'interpréter)
+
+- Le groupe « sans code explicite » est **petit** (environ 17 enregistrements sur 212,
+  à revérifier par `01_load.py`). Une absence de différence significative dans ce groupe
+  peut donc venir du manque de puissance, pas d'une vraie absence d'effet. Ce point doit
+  être dit explicitement dans le compte-rendu.
+- Si l'exactitude est très élevée, le nombre d'erreurs sera faible : la régression
+  logistique peut être instable (peu d'événements par variable). Dans ce cas, compléter
+  par des taux descriptifs avec IC et des tests exacts (Fisher).
+- **`nom_enzyme` et `type_preuve`** : pas de vérité terrain directe dans le fichier →
+  **notation manuelle de 200 textes** (17 sans code + 183 avec code). Les résultats
+  ne porteront que sur cet échantillon et ne seront pas généralisés sans réserve.
+- L'échantillon de 200 est **stratifié et donc non représentatif** du dataset (les cas
+  sans code y sont sur-représentés). Tout taux global calculé sur cet échantillon doit
+  être repondéré aux proportions réelles (195 avec code / 17 sans) ou présenté comme
+  propre à l'échantillon.
+- Le groupe « avec code » compte **183 textes** : les IC sont acceptables, mais les
+  **sous-groupes par classe EC** restent petits ; tout groupe de moins de 10
+  enregistrements doit être signalé comme tel.
+- **Biais d'annotatrice (déclaré et accepté).** `nom_enzyme` et `type_preuve` sont jugés
+  par **une seule personne, non experte en enzymologie**, sans second annotateur : la
+  vérité terrain est donc **subjective**. Les cas douteux sont signalés dans la colonne
+  `notes` de `manual_annotation.csv`. Ce biais est accepté pour tester les règles du
+  projet, mais il interdit de présenter ces deux colonnes comme une vérité objective.
+  Aucun coefficient d'accord inter-annotateurs (kappa) ne peut être calculé.
+- **Modèle servi par API (Google AI Studio).** Le nom du modèle peut être **redirigé vers
+  une version plus récente** par le fournisseur. Le nom demandé, la date et le
+  `modelVersion` renvoyé sont journalisés à chaque exécution ; la reproductibilité exacte
+  n'est donc pas garantie, même à température 0 et avec un seed fixe.
+- **Offre gratuite et quotas.** Les limites de débit (requêtes/minute et/ou jour) peuvent
+  ralentir l'extraction ou l'interrompre. Le script doit pouvoir reprendre ; le nombre
+  d'appels, les pauses et les reprises sont consignés.
+- **Dépendance externe et confidentialité.** Les textes `solution` sont envoyés à Google.
+  Ils ne contiennent pas de donnée personnelle, mais ce transfert doit être mentionné
+  dans le compte-rendu.
+- **Vérification externe possible.** L'annotatrice a indiqué avoir parfois vérifié des
+  cas avec un modèle externe (Claude). C'est consigné comme limite : l'indépendance de
+  la vérité terrain n'est **pas totale** pour ces cas, et il n'est pas possible de savoir
+  lesquels. Les résultats sur `nom_enzyme` et `type_preuve` sont donc **exploratoires**.
+- **Ambiguïté `motif` / `site_actif`** : frontière instable (l'annotatrice a hésité dans
+  les deux sens). Une analyse de sensibilité fusionne les deux catégories ; si les
+  conclusions divergent, elles sont déclarées fragiles.
+- **Corrections et alias (2026-11-23)** : 3 corrections validées (rows 5, 43, 67)
+  appliquées via `data/derived/manual_annotation_corrections.csv` ; row 40 confirmé
+  (nom hypothétique → pas de nom). **46 alias explicites** sur **30 lignes** recensés
+  dans `data/derived/name_aliases.csv`, tous retrouvés dans le texte. Toute nouvelle
+  incohérence signalée par l'audit devra être tranchée avant l'analyse.
+- `ambiguite` est une **approximation** (≥ 2 codes EC ou ≥ 2 classes citées) : elle peut
+  manquer des ambiguïtés sans codes multiples et signaler à tort des textes clairs qui
+  citent plusieurs codes. Les résultats la concernant seront présentés comme indicatifs.
+- 13 enregistrements sont multi-label (à revérifier) : groupes petits, résultats à
+  interpréter avec prudence.
+- Aucune affirmation causale : on décrit des associations entre forme du texte et erreurs.
+
+## Décisions actées (bloquantes)
+
+1. **Quel modèle fait l'extraction ?** — **DÉCIDÉ (2026-11-23) : Google AI Studio,
+   offre gratuite, modèle Flash-Lite**, 1 seul passage, température 0, seed 42 si l'API
+   l'accepte. **Le nom exact du modèle et la date seront écrits dans la section
+   « Modèle d'extraction » avant toute extraction** (l'utilisatrice les fournira).
+   **Pourquoi ce changement** (par rapport à `gpt-oss:20b` via Ollama) : `gpt-oss:20b`
+   occupe ≈ 14 Go de disque et tourne lentement sur une machine à 16 Go de RAM ;
+   Google AI Studio n'occupe aucun espace disque, est plus rapide, et le brief l'autorise
+   (page 5). **Aucune extraction n'a été lancée.**
+2. **Vérité terrain des colonnes « interpréter »** (`nom_enzyme`, `type_preuve`) —
+   **DÉCIDÉ : notation manuelle de 200 textes** (brief page 3 ; décision du
+   2026-11-23), échantillon **stratifié** tiré avec une graine fixée : **les 17 sans
+   code explicite + 183 parmi les 195 avec code explicite**, dont **6 row_id forcés**
+   (2, 5, 8, 9, 10, 12). Tirage en deux temps : 40 par `05_sample.py` (17 sans code +
+   23 avec code), puis 160 par `08_sample_160.py` (parmi les 172 avec code restants ;
+   12 restent hors échantillon). Échantillon encore non représentatif ; repondération
+   nécessaire pour tout taux global.
+   **Règle de comparaison des noms d'enzymes** : voir la section dédiée ci-dessous.
+3. **Définition de `ambiguite`** — **DÉCIDÉ et accepté** : ≥ 2 codes EC distincts ou
+   ≥ 2 classes citées. **C'est une approximation** : l'ambiguïté réelle d'un texte peut
+   exister sans plusieurs codes (formulations vagues, négations, incertitudes), et
+   plusieurs codes peuvent être cités sans que le texte soit ambigu. À traiter comme un
+   indicateur imparfait, pas comme une mesure exacte.
+
+## Taille de l'échantillon annoté — 200 (décision du 2026-11-23)
+
+Le brief (page 3) demande **200 items annotés à la main** avant de voir la moindre
+sortie de modèle : « If a model labels text: `codebook.md` with your categories and
+examples, and 200 items you labelled yourself before seeing any model labels. »
+
+**Composition retenue : 200 = 17 + 183.**
+
+| Étape | Strate sans code | Strate avec code | Total |
+|---|---|---|---|
+| `05_sample.py` (déjà annoté) | 17 | 23 | 40 |
+| `08_sample_160.py` (à annoter) | 0 (strate épuisée) | 160 | 160 |
+| **Total** | **17 / 17** | **183 / 195** | **200** |
+
+- La strate « sans code » ne compte que **17** enregistrements : elle est donc
+  **entièrement** incluse, et aucun texte ne peut y être ajouté.
+- Il reste **12** enregistrements avec code hors échantillon (195 − 183).
+- L'échantillon reste **stratifié** (cas sans code sur-représentés : 8,5 % de
+  l'échantillon contre 8,0 % du dataset) : la repondération reste appliquée.
+- Les mentions antérieures de « 67 textes » puis de « 40 textes » étaient des étapes
+  intermédiaires ; **le plan retient 200**.
+
+## Règle de comparaison des noms d'enzymes
+
+Un nom extrait est jugé **correct** si, après normalisation, il désigne le même enzyme.
+Seules ces différences sont tolérées :
+
+1. **Casse** : première lettre ou mot entier en majuscules/minuscules — sans importance.
+2. **Tirets** : un tiret en plus ou en moins est toléré.
+3. **Mot `protein` / `protéine`** : sa présence ou son absence ne change rien
+   (ex. `histidine kinase` ≡ `histidine protein kinase`).
+4. **Article initial `The`** : `The Kinase` ≡ `Kinase`. Les articles `the` / `a` / `an`
+   en tête de nom sont ignorés (confirmé : « The » ne change rien).
+5. **Nom complet + acronyme / alias explicite** : si le texte écrit
+   `tau-tubulin kinase 1 (TTBK1)`, alors `tau-tubulin kinase 1`, `TTBK1` et
+   `tau-tubulin kinase 1 (TTBK1)` sont **tous corrects**. Même règle pour plusieurs
+   alias : `catalase (KatA, DR1998)` accepte `catalase`, `KatA` ou `DR1998`. Sont
+   aussi acceptés les alias **explicitement introduits** par le texte (`also known as`,
+   `also called`, `a.k.a.`, `other name`, `X is acceptable`, `formerly`).
+   L'équivalence doit être **établie par le texte** (ou par les `notes` qui le
+   recopient), pas par une connaissance externe. L'annotation retient le **premier
+   terme** ; les alias sont recensés dans `data/derived/name_aliases.csv`. Si la
+   référence contient `(…)`, la forme **sans la parenthèse** est aussi acceptée
+   (`mRNA capping enzyme large subunit (E1)` ≡ `mRNA capping enzyme large subunit`
+   ≡ `E1`).
+6. **Fusion de protéines** : l'annotation doit contenir **toute la fusion**. Les
+   séparateurs `,` / `and` / `And` / `AND` / `-` / `/` sont équivalents ; **tous les
+   composants sont requis**. Ex. `TNNI3K and FPGT` ≡ `TNNI3K, FPGT` ≡ `TNNI3K-FPGT` ;
+   `TNNI3K` seul est **incorrect**. L'ordre des composants n'est pas pénalisé
+   (confirmé).
+7. **Nom hypothétique** : si le nom n'est pas affirmé mais **proposé comme hypothèse**
+   (`may be`, `might be`, `could be`, `appears to be`, `suggests`, `possibly`, `likely`,
+   `we hypothesize`), alors il n'y a **pas de nom** : `nom_present = non`,
+   `nom_enzyme_ref = non trouvé`. Exception : `putative X` est traité comme le nom `X`
+   (usage standard), avec mention dans `notes`.
+
+Est **incorrect** :
+
+- un **mot manquant** (nom trop vague : `kinase` seul n'est pas `histidine kinase`) —
+  à l'exception du mot `protein`/`protéine`, des articles en tête et des formes
+  équivalentes listées ci-dessus ;
+- un enzyme différent, un nom inventé, ou une simple classe enzymatique ;
+- un seul composant d'une fusion.
+
+Toute autre différence (synonymes non explicitement donnés par le texte, abréviations
+non introduites, orthographe) n'est **pas** acceptée automatiquement : le cas est
+signalé pour décision humaine. Les alias explicitement donnés par le texte sont, eux,
+acceptés via `data/derived/name_aliases.csv` ; la référence reste le **premier terme**.
+
+Implémentation prévue : minuscules → suppression des articles en tête → tirets
+remplacés par des espaces → suppression des jetons `protein`/`protéine` → comparaison
+des suites de mots restantes ; pour un nom, comparaison à la référence **et** aux alias
+explicites de la ligne ; pour les fusions, comparaison de l'**ensemble** des composants.
+
+## Choix d'analyse actés
+
+1. Extraction depuis `solution` uniquement ; `label` caché jusqu'à la comparaison.
+2. Une ligne par enregistrement ; multi-label = premier code + drapeau.
+3. Exactitude globale et par classe avec IC à 95 % ; groupes < 10 signalés.
+4. Régression logistique avec `code_explicite`, `log(longueur)`, `multi_label`,
+   `classe_reelle`.
+5. `ambiguite` définie comme ≥ 2 codes EC distincts ou ≥ 2 classes citées — **approximation
+   assumée**, pas une mesure exacte de l'ambiguïté textuelle.
+6. Codes non extraits traités comme des erreurs (pas comme des valeurs manquantes).
+7. Les 17 cas sans code explicite sont conservés (aucune suppression).
+8. Vérité terrain de `nom_enzyme` et `type_preuve` : notation manuelle de **200 textes**
+   (17 sans code explicite + 183 avec code), tirage en deux temps par `05_sample.py`
+   puis `08_sample_160.py` (graine 42), avec **6 row_id forcés** (2, 5, 8, 9, 10, 12).
+9. Comparaison des noms d'enzymes : normalisation casse + tirets + suppression de
+   `protein`/`protéine`, article `The` ignoré, alias explicites acceptés, fusions
+   complètes (ordre libre) ; tout autre écart = incorrect (voir section dédiée).
+10. Modèle d'extraction : **Google AI Studio Flash-Lite**, nom exact et date renseignés
+    dans `plan.md` avant lancement ; 1 passage, température 0, seed 42 si disponible ;
+    réponses « non trouvé » conservées et traitées selon la règle dédiée. Chaque appel
+    est journalisé (prompt, sortie, modèle, date, paramètres). Clé via `GEMINI_API_KEY`
+    uniquement — `.env` jamais lu.
+11. Échantillon d'annotation : graine 42, **17 sans code + 183 avec code = 200**
+    (`05_sample.py` puis `08_sample_160.py`), dont 6 row_id forcés ; feuilles
+    `data/derived/manual_annotation.csv` (40) et `manual_annotation_160.csv` (160),
+    fusionnées en `manual_annotation_200.csv`, sans aucune information dérivée du
+    `label`.
+12. Repondération des colonnes mesurées sur les 200 textes : formule
+    `(N_avec/N) × p_avec + (N_sans/N) × p_sans` ; IC par bootstrap stratifié
+    (1000 tirages, graine 42). Aucune moyenne simple sur les 200.
+13. Le code EC n'est pas repondéré (mesuré sur les 212).
+14. Les lecteurs d'annotation (`annotation_reader.html` pour les 40,
+    `annotation_reader_160.html` pour les 160) sont générés depuis les feuilles
+    correspondantes et ne contiennent que `row_id` + `solution` : ni `label`, ni sortie
+    de modèle.
+15. `type_preuve` suit la **définition stricte** du `codebook.md` §8 (fait sur la
+    séquence relié explicitement à la conclusion enzyme/EC ; 3 questions de contrôle).
+    Si plusieurs preuves : **première citée** retenue, les autres dans `notes`.
+16. Pour `type_preuve`, l'annotation n'utilise pas `non trouvé` : `aucune` signifie
+    « aucune preuve au sens strict ». La réponse modèle « non trouvé » est correcte
+    si l'annotation vaut `aucune`.
+17. **Noms — formes équivalentes** : nom complet + acronyme / alias **explicite**
+    (toutes les formes acceptées, annotation = premier terme), article initial `The`
+    ignoré, fusion = tous les composants avec séparateurs équivalents (ordre non
+    pénalisé), nom hypothétique = pas de nom. Détail dans la section « Règle de
+    comparaison des noms d'enzymes ».
+18. **Annotation manuelle par une seule personne** : biais d'annotatrice déclaré et
+    accepté pour tester les règles ; pas de kappa inter-annotateurs ; résultats sur
+    `nom_enzyme` et `type_preuve` présentés comme **exploratoires**.
+19. **Sensibilité `motif` / `site_actif`** : analyse principale à 6 catégories +
+    analyse fusionnée à 5 catégories ; toute divergence est signalée.
+20. **Import des annotations** : les valeurs sont normalisées ; les **corrections
+    validées** sont appliquées via `manual_annotation_corrections.csv` (avec contrôle
+    de l'ancienne valeur) ; les autres incohérences sont **signalées** dans
+    `results/07_annotation_audit.csv`, jamais corrigées en silence. `solution` est
+    reprise du JSON brut, pas de l'export Numbers.
+21. **Alias explicites** : les alias introduits par le texte (parenthèses, « also known
+    as », « X is acceptable »…) sont **acceptés** comme réponses du modèle ; ils sont
+    recensés dans `data/derived/name_aliases.csv`. La référence garde toujours le
+    **premier terme**.
+22. **Numérotation** : `07_import_annotations.py` inséré ; les scripts suivants sont
+    renumérotés `08_interpreting.py`, `09_ceiling.py`, `10_figures.py`, avec les
+    fichiers de résultats correspondants (`08_columns.csv`, `09_ceiling.csv`).
+23. **Corrections d'annotation** : les corrections validées (rows 5, 43, 67) sont dans
+    `data/derived/manual_annotation_corrections.csv` et appliquées par
+    `07_import_annotations.py` après vérification de l'ancienne valeur. La row 40 est
+    confirmée : nom hypothétique → pas de nom, preuve `motif` conservée.

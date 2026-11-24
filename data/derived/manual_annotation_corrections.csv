@@ -1,0 +1,4 @@
+row_id,column,old_value,new_value,reason
+5,nom_enzyme_ref,mRNA,mRNA capping enzyme large subunit (E1),"Nom trop vague : le texte nomme la sous-unité large (E1) de l'enzyme de coiffage de l'ARNm."
+43,nom_enzyme_ref,Geranyl Diphosphate Synthase Small Subuni,Geranyl Diphosphate Synthase Small Subunit,Mot tronqué dans la saisie.
+67,nom_enzyme_ref,residues 1-109 of **WWP2**,WWP2,Nom descriptif ; le nom de la protéine est WWP2 (le domaine C2 est décrit ensuite).

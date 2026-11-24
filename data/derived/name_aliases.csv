@@ -1,0 +1,47 @@
+row_id,alias,source
+5,E1,texte (parenthèses)
+8,PNPase,texte (parenthèses)
+8,Polynucleotide phosphorylase,notes
+9,GyrA,notes + texte (parenthèses)
+10,FKBP,notes + texte
+10,rotamase,notes + texte
+10,PPIase,texte (parenthèses)
+12,subunit c,notes + texte (parenthèses)
+13,PNP,notes + texte (parenthèses)
+13,inosine phosphorylase,notes
+13,inosine-guanosine phosphorylase,notes
+15,MAP3K10,texte (parenthèses)
+15,MLK2,notes + texte (parenthèses)
+15,Mixed lineage kinase 2,notes
+15,Protein kinase MST,notes
+29,PTPN11,notes + texte (parenthèses)
+29,SHP-2,notes
+30,KatA,texte (parenthèses)
+30,DR1998,texte (parenthèses)
+35,enolpyruvyl transferase,notes + texte
+35,MurA,notes + texte
+43,GPPS.SSU,notes + texte (parenthèses)
+44,Cellulase C,notes + texte
+64,LMW-PTP,notes + texte (parenthèses)
+64,ACP1,notes + texte (parenthèses)
+64,"Acid phosphatase 1, soluble",notes
+66,PsaC,notes + texte (parenthèses)
+67,WW domain-containing protein 2,texte (parenthèses)
+79,TTBK1,notes + texte (parenthèses)
+82,MPS1,notes + texte
+91,RdRp,notes + texte (parenthèses)
+105,AgaSK,notes + texte (parenthèses)
+106,F1-ATPase,notes + texte (parenthèses)
+123,NADH-ubiquinone oxidoreductase chain 2,notes + texte
+127,Tpx,texte (parenthèses)
+146,PTP,notes + texte (parenthèses)
+157,SOD1,texte (parenthèses)
+165,Microtubule Affinity-Regulating Kinase 2,notes + texte (parenthèses)
+170,DHFR,notes + texte (parenthèses)
+175,coenzyme-B sulfoethylthiotransferase subunit gamma,notes + texte (parenthèses)
+183,aspartate transcarbamylase,notes + texte
+183,ATCase,notes + texte (parenthèses)
+210,Janus kinase 2,texte (parenthèses)
+211,PBP4,notes + texte (parenthèses)
+211,D-alanyl-D-alanine carboxypeptidase DacB,notes + texte
+211,DacB,notes + texte
