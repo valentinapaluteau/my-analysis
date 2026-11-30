@@ -120,10 +120,18 @@ cette feuille qui sert de référence pour l'analyse :
 Détail par ligne (valeurs brutes et normalisées, alias, corrections, drapeaux) dans
 `results/10_annotation_audit.csv` ; comptages dans `results/10_annotation_counts.csv`.
 
-## Données absentes (pas encore produites)
+## Sorties du modèle (extraction)
 
-- `data/derived/extractions_raw.jsonl` : journal append-only des appels au modèle local
-  `gpt-oss:20b` via Ollama (prompt, sortie brute, modèle, digest, date, paramètres,
-  tentative, latence).
-- `data/derived/extractions.csv` : sorties parsées du modèle (à produire par
-  `src/02_extract.py`, après accord explicite et renseignement du digest dans `plan.md`).
+- `data/derived/extractions_raw.jsonl` : journal **append-only** des appels au modèle
+  local `gpt-oss:20b` via Ollama. Une ligne **par tentative**, avec : horodatage UTC,
+  `row_id`, tentative, statut (`ok` / `parse_error` / `http_error`), modèle, digest,
+  version d'Ollama, paramètres, `prompt_template_sha256`, `prompt_sha256`, prompt
+  complet, sortie brute, objet parsé, drapeaux, latence et métadonnées de réponse.
+  Ne jamais réécrire ce fichier : la reprise s'appuie dessus.
+- `data/derived/extractions.csv` : sorties **parsées**, une ligne par `row_id` réussi
+  (`code_ec`, `classe_ec`, `nom_enzyme`, `type_preuve`, `multi_label_detecte`,
+  `parse_ok`, `parse_flags`, tentative, latence, date, modèle, digest, version, hash du
+  template). Réécrit de façon atomique par `src/02_extract.py`.
+- **État au 2026-11-30** : essai de validation sur **3 textes** (rows 1–3), 3/3 exact ;
+  le reste n'est pas encore extrait. Le script reprend automatiquement là où il s'est
+  arrêté.

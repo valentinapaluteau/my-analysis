@@ -126,6 +126,40 @@ Contraintes :
   16 Go de RAM). Lancer la nuit, capot ouvert, sur secteur, avec `caffeinate -i` et
   `nohup` pour survivre à la fermeture de la session. Arrêt propre et reprise possible.
 
+### Procédure de lancement et de contrôle
+
+- **Garde-fou** : `src/02_extract.py` tourne en **simulation** par défaut et n'appelle le
+  modèle qu'avec `--execute`. Options : `--limit N`, `--rows 10,14,40`, `--timeout`.
+- **Avant tout appel**, le script lit `GET /api/tags` et `GET /api/version` et compare au
+  digest et à la version consignés ci-dessus. Écart de **digest** = arrêt immédiat, aucun
+  appel, aucune option pour le contourner. Écart de **version** = arrêt, sauf
+  `--allow-version-mismatch` (l'écart est alors journalisé ligne par ligne).
+- **Prompt figé**, hash du template :
+  `7e97e2721f159f80a9ac4ffab4c1f8aba24a9440a841b4861c69b27ae9ec9138`. Chaque ligne du
+  JSONL porte ce hash ; le script refuse de mélanger deux prompts ou deux digests dans le
+  même fichier (il faut déplacer l'ancien JSONL, jamais l'écraser).
+- **Journal** : une ligne **par tentative**, avec prompt complet, sortie brute, modèle,
+  digest, version d'Ollama, date UTC, paramètres, tentative, latence, méta de réponse,
+  statut et erreur. `flush` + `fsync` après chaque ligne.
+- **Reprise** : un `row_id` réussi (même template, même digest) est sauté ; un `row_id`
+  seulement échoué est retenté.
+- **Robustesse** : 3 tentatives par texte, pauses 5 s puis 15 s ; sortie contrainte en
+  JSON (`format = "json"`) ; `keep_alive = "30m"` ; timeout 900 s par appel.
+- **Séquence de validation** (décidée le 2026-11-30) :
+  1. **3 textes** (rows 1–3) — faits le 2026-11-30 : 3/3 exact sur les quatre colonnes,
+     aucun raisonnement parasite, JSON propre. Détails dans `journal.md`.
+  2. **2 textes** (rows 4 et 5), dont **row 5, sans code EC explicite** : c'est le cas où
+     le modèle pourrait inventer un code. **Critère d'arrêt** : si le code extrait n'est
+     pas écrit dans le texte, arrêt et révision du prompt avant tout lancement complet.
+  3. **207 textes restants**, la nuit, avec `caffeinate -i` et `nohup`.
+- **Débit observé** : ≈ 3 jetons/s, 31–39 s par texte une fois le modèle chargé (49 s de
+  chargement initial) → **2 h à 2 h 30** pour les 207 restants.
+- **Commande de lancement complet** :
+  `nohup caffeinate -i uv run python src/02_extract.py --execute > data/derived/extraction_run.log 2>&1 &`
+- **Date** : le lancement complet doit avoir lieu le **2026-11-30 (UTC)** ; les horodatages
+  par appel font foi dans le JSONL. Si le lancement glisse après minuit UTC, mettre à jour
+  la ligne « Date de l'exécution » **avant** de lancer.
+
 ### Traitement des réponses « non trouvé »
 
 - Les réponses « non trouvé » sont **conservées comme telles** (aucune valeur inventée,
@@ -157,10 +191,11 @@ Calculées **dans un script séparé, après** l'extraction (sauf mention contra
 1. **`01_load.py`** — charger, valider (212 lignes, 6 champs, types), vérifier qu'aucune
    valeur manquante inattendue ; produire `results/01_overview.csv` (comptages, valeurs
    manquantes). Afficher le nombre de lignes et la raison à chaque filtre.
-2. **`02_extract.py`** — exécuter **`gpt-oss:20b` via Ollama, en local** (digest et date
-   renseignés dans `plan.md` avant lancement ; 1 passage, température 0, seed 42) sur les
-   212 `solution`. Journaliser **prompt, sortie brute, modèle, digest, date, paramètres,
-   tentative et latence** dans `data/derived/extractions_raw.jsonl` ; écrire
+2. **`02_extract.py`** — **écrit le 2026-11-30** (procédure détaillée dans « Procédure de
+   lancement et de contrôle »). Exécuter **`gpt-oss:20b` via Ollama, en local** (digest et
+   date renseignés dans `plan.md` avant lancement ; 1 passage, température 0, seed 42) sur
+   les 212 `solution`. Journaliser **prompt, sortie brute, modèle, digest, date,
+   paramètres, tentative et latence** dans `data/derived/extractions_raw.jsonl` ; écrire
    `data/derived/extractions.csv`. Gérer l'interruption et la reprise ; aucune clé API.
    **Ne pas lancer sans accord explicite.**
 3. **`03_score.py`** — comparer à `label` : exactitude globale avec intervalle de

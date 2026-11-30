@@ -642,3 +642,37 @@ pas de raisonnement parasite, pas de JSON invalide, pas d'invention visible.
 
 Prochain contrôle proposé avant les 207 restants : 2 textes de plus, dont **row 5**, qui
 est **sans code explicite** — c'est le cas où le modèle pourrait inventer un code.
+
+## 2026-11-30 (suite) — Procédure de validation consignée dans le plan
+
+Aucun nouvel appel au modèle dans cette étape : uniquement de la documentation.
+
+- **`plan.md`, nouvelle sous-section « Procédure de lancement et de contrôle »** (après
+  « Modèle d'extraction et journalisation ») :
+  - garde-fou : `02_extract.py` tourne en **simulation** par défaut, `--execute` requis ;
+  - vérification du **digest** et de la **version** avant tout appel ; écart de digest =
+    arrêt sans contournement possible ;
+  - **hash du prompt** consigné :
+    `7e97e2721f159f80a9ac4ffab4c1f8aba24a9440a841b4861c69b27ae9ec9138`, présent sur
+    chaque ligne du JSONL ; refus de mélanger deux prompts ou deux digests ;
+  - contenu du journal (une ligne par tentative), `flush` + `fsync`, reprise ;
+  - robustesse : 3 tentatives, pauses 5 s puis 15 s, `format = "json"`,
+    `keep_alive = "30m"`, timeout 900 s ;
+  - **séquence de validation** : 3 textes faits → 2 textes (rows 4 et 5, dont row 5
+    **sans code explicite**) → 207 restants ;
+  - **critère d'arrêt explicite** : si le code extrait sur row 5 n'est **pas écrit dans le
+    texte**, arrêt et révision du prompt avant tout lancement complet ;
+  - débit observé ≈ 3 jetons/s, 31–39 s par texte après chargement → **2 h à 2 h 30**
+    pour les 207 restants ;
+  - commande de lancement complet (`nohup` + `caffeinate -i`, log dans
+    `data/derived/extraction_run.log`) ;
+  - règle de date : lancement le **2026-11-30 UTC**, horodatages par appel faisant foi ;
+    si le lancement glisse après minuit UTC, mettre à jour la ligne avant de lancer.
+- **`plan.md`, étape 2 des « Analyses prévues »** : indique que `02_extract.py` est écrit
+  le 2026-11-30 et renvoie à la nouvelle sous-section.
+- **`data/README.md`** : la section « Données absentes » devient « Sorties du modèle
+  (extraction) » et décrit les colonnes du JSONL et de `extractions.csv`, avec l'état au
+  2026-11-30 (3 textes extraits, reprise automatique).
+- **Séquence validée par l'annotatrice** : elle lance les 2 textes supplémentaires
+  (rows 4 et 5) ; si row 5 ne fabrique pas de code, le lancement des 207 restants suit.
+- **Aucune extraction supplémentaire lancée par l'agent.** `data/raw/` intact.
