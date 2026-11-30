@@ -1,0 +1,120 @@
+row_id,batch,nom_enzyme_ref,introduiteur,alias_propose,verdict,raison,notes
+6,160,bifunctional enzyme FolD,Also know as,methylenetetrahydrofolate dehydrogenase,accepter,"alias explicitement introduit, non spéculatif, non spécifique d'une espèce",Also know as methylenetetrahydrofolate dehydrogenase/methenyltetrahydrofolate cyclohydrolase
+6,160,bifunctional enzyme FolD,Also know as,methenyltetrahydrofolate cyclohydrolase,accepter,"alias explicitement introduit, non spéculatif, non spécifique d'une espèce",Also know as methylenetetrahydrofolate dehydrogenase/methenyltetrahydrofolate cyclohydrolase
+8,40,Polyribonucleotide nucleotidyltransferase,Other name,Polynucleotide phosphorylase,déjà_recensé,déjà dans name_aliases.csv,Other name : Polynucleotide phosphorylase
+9,40,DNA gyrase subunit A,Also,GyrA,déjà_recensé,déjà dans name_aliases.csv,Also GyrA is acceptable . And there are other evidences
+10,40,peptidyl-prolyl cis-trans isomerase,other name,FKBP,déjà_recensé,déjà dans name_aliases.csv,other name : FKBP or rotamase. And there are other evidences
+10,40,peptidyl-prolyl cis-trans isomerase,other name,rotamase,déjà_recensé,déjà dans name_aliases.csv,other name : FKBP or rotamase. And there are other evidences
+12,40,ATP synthase F0 subunit C,Other name,subunit c,déjà_recensé,déjà dans name_aliases.csv,Other name : subunit c. Evidence could also be « motif » but I was not sure
+12,40,ATP synthase F0 subunit C,could also be,« motif » but I was not sure,rejeter,"commentaire d'annotation (doute), pas un alias",Other name : subunit c. Evidence could also be « motif » but I was not sure
+13,40,Purine Nucleoside Phosphorylase,Also know as,PNP,déjà_recensé,déjà dans name_aliases.csv,Also know as PNP or inosine phosphorylase or inosine-guanosine phosphorylase.
+13,40,Purine Nucleoside Phosphorylase,Also know as,inosine phosphorylase,déjà_recensé,déjà dans name_aliases.csv,Also know as PNP or inosine phosphorylase or inosine-guanosine phosphorylase.
+13,40,Purine Nucleoside Phosphorylase,Also know as,inosine-guanosine phosphorylase,déjà_recensé,déjà dans name_aliases.csv,Also know as PNP or inosine phosphorylase or inosine-guanosine phosphorylase.
+15,40,Mitogen-activated protein kinase kinase kinase 10,also know as,Mixed lineage kinase 2,déjà_recensé,déjà dans name_aliases.csv,also know as Mixed lineage kinase 2 or MLK2 or Protein kinase MST.
+15,40,Mitogen-activated protein kinase kinase kinase 10,also know as,MLK2,déjà_recensé,déjà dans name_aliases.csv,also know as Mixed lineage kinase 2 or MLK2 or Protein kinase MST.
+15,40,Mitogen-activated protein kinase kinase kinase 10,also know as,Protein kinase MST,déjà_recensé,déjà dans name_aliases.csv,also know as Mixed lineage kinase 2 or MLK2 or Protein kinase MST.
+16,160,adenylosuccinate synthetase,also known as,adenylosuccinate synthase,accepter,"alias explicitement introduit, non spéculatif, non spécifique d'une espèce",also known as adenylosuccinate synthase or IMP--aspartate ligase
+16,160,adenylosuccinate synthetase,also known as,IMP--aspartate ligase,accepter,"alias explicitement introduit, non spéculatif, non spécifique d'une espèce",also known as adenylosuccinate synthase or IMP--aspartate ligase
+20,160,holo-[acyl-carrier-protein] synthase,also known as,4'-phosphopantetheinyl transferase AcpS,accepter,"alias explicitement introduit, non spéculatif, non spécifique d'une espèce",also known as 4'-phosphopantetheinyl transferase AcpS
+22,160,"endo-1,4-beta-xylanase",also known as,xylanase,a_trancher,plus vague que la référence (nom potentiellement trop vague),"also known as xylanase, beta-1,4-xylanase, or 1,4-beta-D-xylan xylanohydrolase"
+22,160,"endo-1,4-beta-xylanase",also known as,"beta-1,4-xylanase",accepter,"alias explicitement introduit, non spéculatif, non spécifique d'une espèce","also known as xylanase, beta-1,4-xylanase, or 1,4-beta-D-xylan xylanohydrolase"
+22,160,"endo-1,4-beta-xylanase",also known as,"1,4-beta-D-xylan xylanohydrolase",accepter,"alias explicitement introduit, non spéculatif, non spécifique d'une espèce","also known as xylanase, beta-1,4-xylanase, or 1,4-beta-D-xylan xylanohydrolase"
+23,160,CTP synthase,also known as,cytidine triphosphate synthetase,accepter,"alias explicitement introduit, non spéculatif, non spécifique d'une espèce",also known as cytidine triphosphate synthetase
+26,160,Sporulation-specific N-acetylmuramoyl-L-alanine amidase,also known as,autolysin CwlC,accepter,"alias explicitement introduit, non spéculatif, non spécifique d'une espèce",also known as autolysin CwlC
+29,40,Tyrosine-protein phosphatase non-receptor type 11,Also known as,PTPN11,déjà_recensé,déjà dans name_aliases.csv,Also known as PTPN11 or SHP-2
+29,40,Tyrosine-protein phosphatase non-receptor type 11,Also known as,SHP-2,déjà_recensé,déjà dans name_aliases.csv,Also known as PTPN11 or SHP-2
+35,40,UDP-N-acetylglucosamine 1-carboxyvinyltransferase,Also,known asenolpyruvyl transferase,contrôle_lot40,lot 40 déjà recensé à la main : candidat non retrouvé (artefact de découpage ou alias manquant),"Also known asenolpyruvyl transferase, MurA."
+35,40,UDP-N-acetylglucosamine 1-carboxyvinyltransferase,Also,MurA,déjà_recensé,déjà dans name_aliases.csv,"Also known asenolpyruvyl transferase, MurA."
+38,160,N-lysine methyltransferase KMT5A,also known as,SETD8,accepter,"alias explicitement introduit, non spéculatif, non spécifique d'une espèce",also known as SETD8 or PR-SET7
+38,160,N-lysine methyltransferase KMT5A,also known as,PR-SET7,accepter,"alias explicitement introduit, non spéculatif, non spécifique d'une espèce",also known as SETD8 or PR-SET7
+40,40,non trouvé,also,cysteine-dependent enzyme,rejeter,aucun nom retenu pour cette ligne (nom hypothétique ou absent),also cysteine-dependent enzyme
+43,40,Geranyl Diphosphate Synthase Small Subunit,Also known as,GPPS.SSU,déjà_recensé,déjà dans name_aliases.csv,Also known as GPPS.SSU
+44,40,cellulose-binding domain of Endoglucanase C,Also know as,Cellulase C,déjà_recensé,déjà dans name_aliases.csv,Also know as Cellulase C
+50,160,Ornithine transcarbamylase,also known as,Ornithine carbamoyltransferase,accepter,"alias explicitement introduit, non spéculatif, non spécifique d'une espèce",also known as Ornithine carbamoyltransferase
+53,160,Aspartate carbamoyltransferase,also known as,Aspartate transcarbamylase,accepter,"alias explicitement introduit, non spéculatif, non spécifique d'une espèce",also known as Aspartate transcarbamylase or ATCase
+53,160,Aspartate carbamoyltransferase,also known as,ATCase,accepter,"alias explicitement introduit, non spéculatif, non spécifique d'une espèce",also known as Aspartate transcarbamylase or ATCase
+54,160,pantetheine-phosphate adenylyltransferase,also known as,phosphopantetheine adenylyltransferase,accepter,"alias explicitement introduit, non spéculatif, non spécifique d'une espèce",also known as **phosphopantetheine adenylyltransferase** or **dephospho-CoA pyrophosphorylase**
+54,160,pantetheine-phosphate adenylyltransferase,also known as,dephospho-CoA pyrophosphorylase,accepter,"alias explicitement introduit, non spéculatif, non spécifique d'une espèce",also known as **phosphopantetheine adenylyltransferase** or **dephospho-CoA pyrophosphorylase**
+55,160,"dTDP-4-dehydrorhamnose 3,5-epimerase",also known as,"thymidine diphospho-4-keto-rhamnose 3,5-epimerase",accepter,"alias explicitement introduit, non spéculatif, non spécifique d'une espèce","also known as thymidine diphospho-4-keto-rhamnose 3,5-epimerase"
+56,160,T4 lysozyme,also,endolysin,accepter,"alias explicitement introduit, non spéculatif, non spécifique d'une espèce",also endolysin
+60,160,D-alanine--D-alanine ligase,also known as,D-alanylalanine synthetase,accepter,"alias explicitement introduit, non spéculatif, non spécifique d'une espèce",also known as D-alanylalanine synthetase
+64,40,Low molecular weight phosphotyrosine protein phosphatase,Also know as,LMW-PTP,déjà_recensé,déjà dans name_aliases.csv,"Also know as LMW-PTP or Acid phosphatase 1, soluble (ACP1)"
+64,40,Low molecular weight phosphotyrosine protein phosphatase,Also know as,Acid phosphatase 1,contrôle_lot40,lot 40 déjà recensé à la main : candidat non retrouvé (artefact de découpage ou alias manquant),"Also know as LMW-PTP or Acid phosphatase 1, soluble (ACP1)"
+64,40,Low molecular weight phosphotyrosine protein phosphatase,Also know as,soluble (ACP1),contrôle_lot40,lot 40 déjà recensé à la main : candidat non retrouvé (artefact de découpage ou alias manquant),"Also know as LMW-PTP or Acid phosphatase 1, soluble (ACP1)"
+64,40,Low molecular weight phosphotyrosine protein phosphatase,Also know as,soluble,contrôle_lot40,lot 40 déjà recensé à la main : candidat non retrouvé (artefact de découpage ou alias manquant),"Also know as LMW-PTP or Acid phosphatase 1, soluble (ACP1)"
+64,40,Low molecular weight phosphotyrosine protein phosphatase,Also know as,ACP1,déjà_recensé,déjà dans name_aliases.csv,"Also know as LMW-PTP or Acid phosphatase 1, soluble (ACP1)"
+66,40,Photosystem I subunit VII,also know as,PsaC,déjà_recensé,déjà dans name_aliases.csv,also know as PsaC
+68,160,DNA topoisomerase 1,also known as,type I DNA topoisomerase,accepter,"alias explicitement introduit, non spéculatif, non spécifique d'une espèce",also known as type I DNA topoisomerase
+69,160,Focal Adhesion Kinase 1,also known as,Protein Tyrosine Kinase 2 (PTK2),accepter,"alias explicitement introduit, non spéculatif, non spécifique d'une espèce",also known as Protein Tyrosine Kinase 2 (PTK2)
+69,160,Focal Adhesion Kinase 1,also known as,Protein Tyrosine Kinase 2,accepter,"alias explicitement introduit, non spéculatif, non spécifique d'une espèce",also known as Protein Tyrosine Kinase 2 (PTK2)
+69,160,Focal Adhesion Kinase 1,also known as,PTK2,accepter,"alias explicitement introduit, non spéculatif, non spécifique d'une espèce",also known as Protein Tyrosine Kinase 2 (PTK2)
+70,160,Calmodulin-sensitive adenylate cyclase from Bacillus anthracis,also known as,Edema Factor (EF),accepter,"alias explicitement introduit, non spéculatif, non spécifique d'une espèce","also known as **Edema Factor (EF)**,"
+70,160,Calmodulin-sensitive adenylate cyclase from Bacillus anthracis,also known as,Edema Factor,accepter,"alias explicitement introduit, non spéculatif, non spécifique d'une espèce","also known as **Edema Factor (EF)**,"
+70,160,Calmodulin-sensitive adenylate cyclase from Bacillus anthracis,also known as,EF,accepter,"alias explicitement introduit, non spéculatif, non spécifique d'une espèce","also known as **Edema Factor (EF)**,"
+74,160,Peptidyl-prolyl cis-trans isomerase,Could also be,a cyclophilin A enzyme,rejeter,"spéculation sur l'identité de l'enzyme (plan.md, règle des noms, point 7)",Could also be a **cyclophilin A** enzyme
+76,160,Dual specificity protein phosphatase 10,also known as,MAP kinase phosphatase 5 (MKP-5),accepter,"alias explicitement introduit, non spéculatif, non spécifique d'une espèce",also known as **MAP kinase phosphatase 5 (MKP-5)
+76,160,Dual specificity protein phosphatase 10,also known as,MAP kinase phosphatase 5,accepter,"alias explicitement introduit, non spéculatif, non spécifique d'une espèce",also known as **MAP kinase phosphatase 5 (MKP-5)
+76,160,Dual specificity protein phosphatase 10,also known as,MKP-5,accepter,"alias explicitement introduit, non spéculatif, non spécifique d'une espèce",also known as **MAP kinase phosphatase 5 (MKP-5)
+79,40,tau-tubulin kinase 1,Also,TTBK1,déjà_recensé,déjà dans name_aliases.csv,Also TTBK1
+82,40,Dual specificity protein kinase TTK,Also know as,MPS1,déjà_recensé,déjà dans name_aliases.csv,Also know as MPS1
+83,160,DNA-directed RNA polymerase subunit beta,also known as,RNA polymerase subunit beta,a_trancher,plus vague que la référence (nom potentiellement trop vague),also known as RNA polymerase subunit beta or RpoB
+83,160,DNA-directed RNA polymerase subunit beta,also known as,RpoB,accepter,"alias explicitement introduit, non spéculatif, non spécifique d'une espèce",also known as RNA polymerase subunit beta or RpoB
+84,160,Alcohol dehydrogenase 1C,also known as,Class I alcohol dehydrogenase gamma subunit,accepter,"alias explicitement introduit, non spéculatif, non spécifique d'une espèce",also known as Class I alcohol dehydrogenase gamma subunit
+86,160,leucyl aminopeptidase,also known as,cytosol aminopeptidase,accepter,"alias explicitement introduit, non spéculatif, non spécifique d'une espèce",also known as cytosol aminopeptidase
+87,160,UTP-glucose-1-phosphate uridylyltransferase,also known as,UDP-glucose pyrophosphorylase,accepter,"alias explicitement introduit, non spéculatif, non spécifique d'une espèce",also known as UDP-glucose pyrophosphorylase
+91,40,RNA-dependent RNA polymerase,Also,RdRp,déjà_recensé,déjà dans name_aliases.csv,Also RdRp
+94,160,Dual specificity protein phosphatase 7,also known as,PYST2,accepter,"alias explicitement introduit, non spéculatif, non spécifique d'une espèce",also known as PYST2
+96,160,Adenylyl-sulfate kinase,also known as,APS kinase,accepter,"alias explicitement introduit, non spéculatif, non spécifique d'une espèce",also known as APS kinase
+100,160,mouse RAG1,Also name could be,Recombination-activating gene 1,accepter,"alias explicitement introduit, non spéculatif, non spécifique d'une espèce",Also name could be Recombination-activating gene 1
+101,160,Superoxide dismutase [Cu-Zn],also known as,SOD1 (Superoxide dismutase 1),accepter,"alias explicitement introduit, non spéculatif, non spécifique d'une espèce",also known as **SOD1** (Superoxide dismutase 1)
+101,160,Superoxide dismutase [Cu-Zn],also known as,SOD1,accepter,"alias explicitement introduit, non spéculatif, non spécifique d'une espèce",also known as **SOD1** (Superoxide dismutase 1)
+101,160,Superoxide dismutase [Cu-Zn],also known as,Superoxide dismutase 1,accepter,"alias explicitement introduit, non spéculatif, non spécifique d'une espèce",also known as **SOD1** (Superoxide dismutase 1)
+102,160,UDP-N-acetylglucosamine 1-carboxyvinyltransferase,also known as,MurA,accepter,"alias explicitement introduit, non spéculatif, non spécifique d'une espèce",also known as MurA
+105,40,alpha-galactosidase/sucrose kinase,Also,AgaSK,déjà_recensé,déjà dans name_aliases.csv,Also AgaSK
+106,40,beta subunit of ATP synthase,Also,F1-ATPase,déjà_recensé,déjà dans name_aliases.csv,Also F1-ATPase
+109,160,threonyl-tRNA synthetase,also known as,threonine--tRNA ligase,accepter,"alias explicitement introduit, non spéculatif, non spécifique d'une espèce",also known as threonine--tRNA ligase
+115,160,N-acetylmuramoyl-L-alanine amidase,also known as,autolysin,accepter,"alias explicitement introduit, non spéculatif, non spécifique d'une espèce",also known as autolysin or cell wall hydrolase
+115,160,N-acetylmuramoyl-L-alanine amidase,also known as,cell wall hydrolase,accepter,"alias explicitement introduit, non spéculatif, non spécifique d'une espèce",also known as autolysin or cell wall hydrolase
+123,40,NADH dehydrogenase subunit 2,also known as,NADH-ubiquinone oxidoreductase chain 2,déjà_recensé,déjà dans name_aliases.csv,also known as NADH-ubiquinone oxidoreductase chain 2
+131,160,Enoyl-[acyl-carrier-protein] reductase [NADH],also known as,FabI,accepter,"alias explicitement introduit, non spéculatif, non spécifique d'une espèce",also known as FabI or enoyl-ACP reductase
+131,160,Enoyl-[acyl-carrier-protein] reductase [NADH],also known as,enoyl-ACP reductase,accepter,"alias explicitement introduit, non spéculatif, non spécifique d'une espèce",also known as FabI or enoyl-ACP reductase
+134,160,MTH1 (MutT homolog 1),also known as,NUDT1,accepter,"alias explicitement introduit, non spéculatif, non spécifique d'une espèce",also known as **NUDT1** or **oxidized purine nucleoside triphosphate hydrolase**
+134,160,MTH1 (MutT homolog 1),also known as,oxidized purine nucleoside triphosphate hydrolase,accepter,"alias explicitement introduit, non spéculatif, non spécifique d'une espèce",also known as **NUDT1** or **oxidized purine nucleoside triphosphate hydrolase**
+135,160,bifunctional penicillin-binding protein 1B,also known as,murein polymerase,accepter,"alias explicitement introduit, non spéculatif, non spécifique d'une espèce",also known as murein polymerase
+138,160,lipase,also known as,triacylglycerol lipase,accepter,"alias explicitement introduit, plus complet que la référence",also known as triacylglycerol lipase
+142,160,Baculoviral IAP repeat-containing protein 2,also known as,cellular inhibitor of apoptosis protein 1,accepter,"alias explicitement introduit, non spéculatif, non spécifique d'une espèce",also known as cellular inhibitor of apoptosis protein 1
+143,160,tyrosine--tRNA ligase,also known as,tyrosyl-tRNA synthetase,accepter,"alias explicitement introduit, non spéculatif, non spécifique d'une espèce",also known as **tyrosyl-tRNA synthetase**
+146,40,protein tyrosine phosphatase,Also,PTP,déjà_recensé,déjà dans name_aliases.csv,Also PTP
+147,160,Uridylate kinase,also known as,UMP kinase,accepter,"alias explicitement introduit, non spéculatif, non spécifique d'une espèce",also known as UMP kinase or Uridine monophosphate kinase
+147,160,Uridylate kinase,also known as,Uridine monophosphate kinase,accepter,"alias explicitement introduit, non spéculatif, non spécifique d'une espèce",also known as UMP kinase or Uridine monophosphate kinase
+148,160,BIRC3,Also name ok,Baculoviral IAP repeat-containing protein 3,accepter,"alias explicitement introduit, non spéculatif, non spécifique d'une espèce",Also name ok : Baculoviral IAP repeat-containing protein 3
+158,160,Pectate lyase A,also known as,Pectobacterium chrysanthemi,rejeter,"binôme latin : nom d'espèce, pas un alias de l'enzyme",also known as *Pectobacterium chrysanthemi
+159,160,ATP sulfurylase,also known as,sulfate adenylyltransferase,accepter,"alias explicitement introduit, non spéculatif, non spécifique d'une espèce",also known as sulfate adenylyltransferase
+160,160,INPP5D (Inositol polyphosphate-5-phosphatase D),also known as,SHIP1 (SH2 domain-containing inositol phosphatase 1),accepter,"alias explicitement introduit, non spéculatif, non spécifique d'une espèce",also known as **SHIP1 (SH2 domain-containing inositol phosphatase 1)
+160,160,INPP5D (Inositol polyphosphate-5-phosphatase D),also known as,SHIP1,accepter,"alias explicitement introduit, non spéculatif, non spécifique d'une espèce",also known as **SHIP1 (SH2 domain-containing inositol phosphatase 1)
+160,160,INPP5D (Inositol polyphosphate-5-phosphatase D),also known as,SH2 domain-containing inositol phosphatase 1,accepter,"alias explicitement introduit, non spéculatif, non spécifique d'une espèce",also known as **SHIP1 (SH2 domain-containing inositol phosphatase 1)
+163,160,Sulfhydryl oxidase 1,also known as,Quiescin Q6,accepter,"alias explicitement introduit, non spéculatif, non spécifique d'une espèce",also known as Quiescin Q6 or QSOX1
+163,160,Sulfhydryl oxidase 1,also known as,QSOX1,accepter,"alias explicitement introduit, non spéculatif, non spécifique d'une espèce",also known as Quiescin Q6 or QSOX1
+165,40,Serine/threonine-protein kinase MARK2,also,Microtubule Affinity-Regulating Kinase 2,déjà_recensé,déjà dans name_aliases.csv,also Microtubule Affinity-Regulating Kinase 2
+166,160,1-(5-phosphoribosyl)-5-[(5-phosphoribosylamino)methylideneamino] imidazole-4-carboxamide isomerase,also known as,HIS4,accepter,"alias explicitement introduit, non spéculatif, non spécifique d'une espèce",also known as HIS4 or HIS6 in yeas
+166,160,1-(5-phosphoribosyl)-5-[(5-phosphoribosylamino)methylideneamino] imidazole-4-carboxamide isomerase,also known as,HIS6 in yeas,a_trancher,qualifié par un organisme : à vérifier,also known as HIS4 or HIS6 in yeas
+168,160,"family-10 endo-beta-1,4-xylanase",Also ok name,glycoside hydrolase family 10,a_trancher,"désigne une famille ou une superfamille, pas un nom d'enzyme",Also ok name : glycoside hydrolase family 10
+170,40,Dihydrofolate Reductase,also,DHFR,déjà_recensé,déjà dans name_aliases.csv,also DHFR
+175,40,methyl-coenzyme M reductase gamma subunit,also,coenzyme-B sulfoethylthiotransferase subunit gamma,déjà_recensé,déjà dans name_aliases.csv,also coenzyme-B sulfoethylthiotransferase subunit gamma
+178,160,FKBP-type peptidyl-prolyl cis-trans isomerase,also known as,rotamase,accepter,"alias explicitement introduit, non spéculatif, non spécifique d'une espèce",also known as **rotamase** or **PPIase**
+178,160,FKBP-type peptidyl-prolyl cis-trans isomerase,also known as,PPIase,accepter,"alias explicitement introduit, non spéculatif, non spécifique d'une espèce",also known as **rotamase** or **PPIase**
+180,160,Pantothenate kinase,Name can also be,Pantothenate kinase,ignorer,identique à la référence,Name can also be just Pantothenate kinase
+183,40,aspartate carbamoyltransferase,also known as,aspartate transcarbamylase,déjà_recensé,déjà dans name_aliases.csv,also known as aspartate transcarbamylase or ATCase
+183,40,aspartate carbamoyltransferase,also known as,ATCase,déjà_recensé,déjà dans name_aliases.csv,also known as aspartate transcarbamylase or ATCase
+185,160,Alanine--tRNA ligase,also known as,Alanyl-tRNA synthetase,accepter,"alias explicitement introduit, non spéculatif, non spécifique d'une espèce",also known as **Alanyl-tRNA synthetase
+192,160,Tryptophanyl-tRNA synthetase,also known as,Tryptophan--tRNA ligase,accepter,"alias explicitement introduit, non spéculatif, non spécifique d'une espèce",also known as Tryptophan--tRNA ligase
+193,160,ADP-ribosyl cyclase/cyclic ADP-ribose hydrolase 2,also known as,BST1,accepter,"alias explicitement introduit, non spéculatif, non spécifique d'une espèce",also known as **BST1** or **CD157**
+193,160,ADP-ribosyl cyclase/cyclic ADP-ribose hydrolase 2,also known as,CD157,accepter,"alias explicitement introduit, non spéculatif, non spécifique d'une espèce",also known as **BST1** or **CD157**
+198,160,Na(+)-translocating NADH-quinone reductase subunit E,also known as,NQR complex subunit E,accepter,"alias explicitement introduit, non spéculatif, non spécifique d'une espèce",also known as NQR complex subunit E
+205,160,Baculoviral IAP repeat-containing protein 2,also known as,cellular inhibitor of apoptosis 1,accepter,"alias explicitement introduit, non spéculatif, non spécifique d'une espèce",also known as cellular inhibitor of apoptosis 1
+206,160,Chlorella dUTPase,also name ok,deoxyuridine triphosphatase,accepter,"alias explicitement introduit, non spéculatif, non spécifique d'une espèce",also name ok : deoxyuridine triphosphatase
+207,160,Serine--tRNA ligase,also known as,seryl-tRNA synthetase,accepter,"alias explicitement introduit, non spéculatif, non spécifique d'une espèce",also known as seryl-tRNA synthetase
+211,40,Penicillin-binding protein 4,also known as,PBP4,déjà_recensé,déjà dans name_aliases.csv,also known as PBP4 or D-alanyl-D-alanine carboxypeptidase DacB*
+211,40,Penicillin-binding protein 4,also known as,D-alanyl-D-alanine carboxypeptidase DacB,déjà_recensé,déjà dans name_aliases.csv,also known as PBP4 or D-alanyl-D-alanine carboxypeptidase DacB*
+212,160,AtFKBP42,Complete name with,TWISTED DWARF1,accepter,"alias explicitement introduit, non spéculatif, non spécifique d'une espèce",Complete name with (TWISTED DWARF1/TWD1)
+212,160,AtFKBP42,Complete name with,TWD1,accepter,"alias explicitement introduit, non spéculatif, non spécifique d'une espèce",Complete name with (TWISTED DWARF1/TWD1)

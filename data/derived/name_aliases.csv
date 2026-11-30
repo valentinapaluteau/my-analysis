@@ -1,47 +1,124 @@
-row_id,alias,source
+﻿row_id,alias,source
 5,E1,texte (parenthèses)
+6,methenyltetrahydrofolate cyclohydrolase,notes
+6,methylenetetrahydrofolate dehydrogenase,notes
 8,PNPase,texte (parenthèses)
 8,Polynucleotide phosphorylase,notes
 9,GyrA,notes + texte (parenthèses)
 10,FKBP,notes + texte
-10,rotamase,notes + texte
 10,PPIase,texte (parenthèses)
+10,rotamase,notes + texte
 12,subunit c,notes + texte (parenthèses)
-13,PNP,notes + texte (parenthèses)
-13,inosine phosphorylase,notes
 13,inosine-guanosine phosphorylase,notes
+13,inosine phosphorylase,notes
+13,PNP,notes + texte (parenthèses)
 15,MAP3K10,texte (parenthèses)
-15,MLK2,notes + texte (parenthèses)
 15,Mixed lineage kinase 2,notes
+15,MLK2,notes + texte (parenthèses)
 15,Protein kinase MST,notes
+16,adenylosuccinate synthase,notes
+16,IMP--aspartate ligase,notes
+20,4'-phosphopantetheinyl transferase AcpS,notes
+22,"1,4-beta-D-xylan xylanohydrolase",notes
+22,"beta-1,4-xylanase",notes
+23,cytidine triphosphate synthetase,notes
+26,autolysin CwlC,notes
 29,PTPN11,notes + texte (parenthèses)
 29,SHP-2,notes
-30,KatA,texte (parenthèses)
 30,DR1998,texte (parenthèses)
+30,KatA,texte (parenthèses)
+35,asenolpyruvyl,notes (faute de frappe « known asenolpyruvyl »)
 35,enolpyruvyl transferase,notes + texte
 35,MurA,notes + texte
+38,PR-SET7,notes
+38,SETD8,notes
 43,GPPS.SSU,notes + texte (parenthèses)
 44,Cellulase C,notes + texte
-64,LMW-PTP,notes + texte (parenthèses)
-64,ACP1,notes + texte (parenthèses)
+50,Ornithine carbamoyltransferase,notes
+53,Aspartate transcarbamylase,notes
+53,ATCase,notes
+54,dephospho-CoA pyrophosphorylase,notes
+54,phosphopantetheine adenylyltransferase,notes
+55,"thymidine diphospho-4-keto-rhamnose 3,5-epimerase",notes
+56,endolysin,notes
+60,D-alanylalanine synthetase,notes
+64,Acid phosphatase 1,notes
 64,"Acid phosphatase 1, soluble",notes
+64,ACP1,notes + texte (parenthèses)
+64,LMW-PTP,notes + texte (parenthèses)
 66,PsaC,notes + texte (parenthèses)
 67,WW domain-containing protein 2,texte (parenthèses)
+68,type I DNA topoisomerase,notes
+69,Protein Tyrosine Kinase 2,notes
+69,Protein Tyrosine Kinase 2 (PTK2),notes
+69,PTK2,notes
+70,Edema Factor,notes
+70,Edema Factor (EF),notes
+70,EF,notes
+76,MAP kinase phosphatase 5,notes
+76,MAP kinase phosphatase 5 (MKP-5),notes
+76,MKP-5,notes
 79,TTBK1,notes + texte (parenthèses)
 82,MPS1,notes + texte
+83,RNA polymerase subunit beta,notes
+83,RpoB,notes
+84,Class I alcohol dehydrogenase gamma subunit,notes
+86,cytosol aminopeptidase,notes
+87,UDP-glucose pyrophosphorylase,notes
 91,RdRp,notes + texte (parenthèses)
+94,PYST2,notes
+96,APS kinase,notes
+100,Recombination-activating gene 1,notes
+101,SOD1,notes
+101,SOD1 (Superoxide dismutase 1),notes
+101,Superoxide dismutase 1,notes
+102,MurA,notes
 105,AgaSK,notes + texte (parenthèses)
 106,F1-ATPase,notes + texte (parenthèses)
+109,threonine--tRNA ligase,notes
+115,autolysin,notes
+115,cell wall hydrolase,notes
 123,NADH-ubiquinone oxidoreductase chain 2,notes + texte
 127,Tpx,texte (parenthèses)
+131,enoyl-ACP reductase,notes
+131,FabI,notes
+134,NUDT1,notes
+134,oxidized purine nucleoside triphosphate hydrolase,notes
+135,murein polymerase,notes
+138,triacylglycerol lipase,notes
+142,cellular inhibitor of apoptosis protein 1,notes
+143,tyrosyl-tRNA synthetase,notes
 146,PTP,notes + texte (parenthèses)
+147,UMP kinase,notes
+147,Uridine monophosphate kinase,notes
+148,Baculoviral IAP repeat-containing protein 3,notes
 157,SOD1,texte (parenthèses)
+159,sulfate adenylyltransferase,notes
+160,SH2 domain-containing inositol phosphatase 1,notes
+160,SHIP1,notes
+160,SHIP1 (SH2 domain-containing inositol phosphatase 1),notes
+163,QSOX1,notes
+163,Quiescin Q6,notes
 165,Microtubule Affinity-Regulating Kinase 2,notes + texte (parenthèses)
+166,HIS4,notes
+166,HIS6,notes (mention d'organisme retirée)
 170,DHFR,notes + texte (parenthèses)
 175,coenzyme-B sulfoethylthiotransferase subunit gamma,notes + texte (parenthèses)
+178,PPIase,notes
+178,rotamase,notes
 183,aspartate transcarbamylase,notes + texte
 183,ATCase,notes + texte (parenthèses)
+185,Alanyl-tRNA synthetase,notes
+192,Tryptophan--tRNA ligase,notes
+193,BST1,notes
+193,CD157,notes
+198,NQR complex subunit E,notes
+205,cellular inhibitor of apoptosis 1,notes
+206,deoxyuridine triphosphatase,notes
+207,seryl-tRNA synthetase,notes
 210,Janus kinase 2,texte (parenthèses)
-211,PBP4,notes + texte (parenthèses)
 211,D-alanyl-D-alanine carboxypeptidase DacB,notes + texte
 211,DacB,notes + texte
+211,PBP4,notes + texte (parenthèses)
+212,TWD1,notes
+212,TWISTED DWARF1,notes

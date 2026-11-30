@@ -1,0 +1,120 @@
+row_id,batch,alias_candidat,decision,alias_retenu,source
+6,160,methylenetetrahydrofolate dehydrogenase,accepter,methylenetetrahydrofolate dehydrogenase,notes
+6,160,methenyltetrahydrofolate cyclohydrolase,accepter,methenyltetrahydrofolate cyclohydrolase,notes
+8,40,Polynucleotide phosphorylase,déjà présent,Polynucleotide phosphorylase,déjà dans name_aliases.csv
+9,40,GyrA,déjà présent,GyrA,déjà dans name_aliases.csv
+10,40,FKBP,déjà présent,FKBP,déjà dans name_aliases.csv
+10,40,rotamase,déjà présent,rotamase,déjà dans name_aliases.csv
+12,40,subunit c,déjà présent,subunit c,déjà dans name_aliases.csv
+12,40,« motif » but I was not sure,rejeter,,"commentaire d'annotation (doute), pas un alias"
+13,40,PNP,déjà présent,PNP,déjà dans name_aliases.csv
+13,40,inosine phosphorylase,déjà présent,inosine phosphorylase,déjà dans name_aliases.csv
+13,40,inosine-guanosine phosphorylase,déjà présent,inosine-guanosine phosphorylase,déjà dans name_aliases.csv
+15,40,Mixed lineage kinase 2,déjà présent,Mixed lineage kinase 2,déjà dans name_aliases.csv
+15,40,MLK2,déjà présent,MLK2,déjà dans name_aliases.csv
+15,40,Protein kinase MST,déjà présent,Protein kinase MST,déjà dans name_aliases.csv
+16,160,adenylosuccinate synthase,accepter,adenylosuccinate synthase,notes
+16,160,IMP--aspartate ligase,accepter,IMP--aspartate ligase,notes
+20,160,4'-phosphopantetheinyl transferase AcpS,accepter,4'-phosphopantetheinyl transferase AcpS,notes
+22,160,xylanase,rejeter,,"trop vague : ne dit pas endo-1,4-beta"
+22,160,"beta-1,4-xylanase",accepter,"beta-1,4-xylanase",notes
+22,160,"1,4-beta-D-xylan xylanohydrolase",accepter,"1,4-beta-D-xylan xylanohydrolase",notes
+23,160,cytidine triphosphate synthetase,accepter,cytidine triphosphate synthetase,notes
+26,160,autolysin CwlC,accepter,autolysin CwlC,notes
+29,40,PTPN11,déjà présent,PTPN11,déjà dans name_aliases.csv
+29,40,SHP-2,déjà présent,SHP-2,déjà dans name_aliases.csv
+35,40,known asenolpyruvyl transferase,accepter,asenolpyruvyl,notes (faute de frappe « known asenolpyruvyl »)
+35,40,MurA,déjà présent,MurA,déjà dans name_aliases.csv
+38,160,SETD8,accepter,SETD8,notes
+38,160,PR-SET7,accepter,PR-SET7,notes
+40,40,cysteine-dependent enzyme,rejeter,,aucun nom retenu pour cette ligne (nom hypothétique ou absent)
+43,40,GPPS.SSU,déjà présent,GPPS.SSU,déjà dans name_aliases.csv
+44,40,Cellulase C,déjà présent,Cellulase C,déjà dans name_aliases.csv
+50,160,Ornithine carbamoyltransferase,accepter,Ornithine carbamoyltransferase,notes
+53,160,Aspartate transcarbamylase,accepter,Aspartate transcarbamylase,notes
+53,160,ATCase,accepter,ATCase,notes
+54,160,phosphopantetheine adenylyltransferase,accepter,phosphopantetheine adenylyltransferase,notes
+54,160,dephospho-CoA pyrophosphorylase,accepter,dephospho-CoA pyrophosphorylase,notes
+55,160,"thymidine diphospho-4-keto-rhamnose 3,5-epimerase",accepter,"thymidine diphospho-4-keto-rhamnose 3,5-epimerase",notes
+56,160,endolysin,accepter,endolysin,notes
+60,160,D-alanylalanine synthetase,accepter,D-alanylalanine synthetase,notes
+64,40,LMW-PTP,déjà présent,LMW-PTP,déjà dans name_aliases.csv
+64,40,Acid phosphatase 1,accepter,Acid phosphatase 1,notes
+64,40,soluble (ACP1),"non retenu (contrôle lot 40, non demandé)",,lot 40 déjà recensé à la main : candidat non retrouvé (artefact de découpage ou alias manquant)
+64,40,soluble,"non retenu (contrôle lot 40, non demandé)",,lot 40 déjà recensé à la main : candidat non retrouvé (artefact de découpage ou alias manquant)
+64,40,ACP1,déjà présent,ACP1,déjà dans name_aliases.csv
+66,40,PsaC,déjà présent,PsaC,déjà dans name_aliases.csv
+68,160,type I DNA topoisomerase,accepter,type I DNA topoisomerase,notes
+69,160,Protein Tyrosine Kinase 2 (PTK2),accepter,Protein Tyrosine Kinase 2 (PTK2),notes
+69,160,Protein Tyrosine Kinase 2,accepter,Protein Tyrosine Kinase 2,notes
+69,160,PTK2,accepter,PTK2,notes
+70,160,Edema Factor (EF),accepter,Edema Factor (EF),notes
+70,160,Edema Factor,accepter,Edema Factor,notes
+70,160,EF,accepter,EF,notes
+74,160,a cyclophilin A enzyme,rejeter,,"spéculation sur l'identité de l'enzyme (plan.md, règle des noms, point 7)"
+76,160,MAP kinase phosphatase 5 (MKP-5),accepter,MAP kinase phosphatase 5 (MKP-5),notes
+76,160,MAP kinase phosphatase 5,accepter,MAP kinase phosphatase 5,notes
+76,160,MKP-5,accepter,MKP-5,notes
+79,40,TTBK1,déjà présent,TTBK1,déjà dans name_aliases.csv
+82,40,MPS1,déjà présent,MPS1,déjà dans name_aliases.csv
+83,160,RNA polymerase subunit beta,accepter,RNA polymerase subunit beta,notes
+83,160,RpoB,accepter,RpoB,notes
+84,160,Class I alcohol dehydrogenase gamma subunit,accepter,Class I alcohol dehydrogenase gamma subunit,notes
+86,160,cytosol aminopeptidase,accepter,cytosol aminopeptidase,notes
+87,160,UDP-glucose pyrophosphorylase,accepter,UDP-glucose pyrophosphorylase,notes
+91,40,RdRp,déjà présent,RdRp,déjà dans name_aliases.csv
+94,160,PYST2,accepter,PYST2,notes
+96,160,APS kinase,accepter,APS kinase,notes
+100,160,Recombination-activating gene 1,accepter,Recombination-activating gene 1,notes
+101,160,SOD1 (Superoxide dismutase 1),accepter,SOD1 (Superoxide dismutase 1),notes
+101,160,SOD1,accepter,SOD1,notes
+101,160,Superoxide dismutase 1,accepter,Superoxide dismutase 1,notes
+102,160,MurA,accepter,MurA,notes
+105,40,AgaSK,déjà présent,AgaSK,déjà dans name_aliases.csv
+106,40,F1-ATPase,déjà présent,F1-ATPase,déjà dans name_aliases.csv
+109,160,threonine--tRNA ligase,accepter,threonine--tRNA ligase,notes
+115,160,autolysin,accepter,autolysin,notes
+115,160,cell wall hydrolase,accepter,cell wall hydrolase,notes
+123,40,NADH-ubiquinone oxidoreductase chain 2,déjà présent,NADH-ubiquinone oxidoreductase chain 2,déjà dans name_aliases.csv
+131,160,FabI,accepter,FabI,notes
+131,160,enoyl-ACP reductase,accepter,enoyl-ACP reductase,notes
+134,160,NUDT1,accepter,NUDT1,notes
+134,160,oxidized purine nucleoside triphosphate hydrolase,accepter,oxidized purine nucleoside triphosphate hydrolase,notes
+135,160,murein polymerase,accepter,murein polymerase,notes
+138,160,triacylglycerol lipase,accepter,triacylglycerol lipase,notes
+142,160,cellular inhibitor of apoptosis protein 1,accepter,cellular inhibitor of apoptosis protein 1,notes
+143,160,tyrosyl-tRNA synthetase,accepter,tyrosyl-tRNA synthetase,notes
+146,40,PTP,déjà présent,PTP,déjà dans name_aliases.csv
+147,160,UMP kinase,accepter,UMP kinase,notes
+147,160,Uridine monophosphate kinase,accepter,Uridine monophosphate kinase,notes
+148,160,Baculoviral IAP repeat-containing protein 3,accepter,Baculoviral IAP repeat-containing protein 3,notes
+158,160,Pectobacterium chrysanthemi,rejeter,,"binôme latin : nom d'espèce, pas un alias de l'enzyme"
+159,160,sulfate adenylyltransferase,accepter,sulfate adenylyltransferase,notes
+160,160,SHIP1 (SH2 domain-containing inositol phosphatase 1),accepter,SHIP1 (SH2 domain-containing inositol phosphatase 1),notes
+160,160,SHIP1,accepter,SHIP1,notes
+160,160,SH2 domain-containing inositol phosphatase 1,accepter,SH2 domain-containing inositol phosphatase 1,notes
+163,160,Quiescin Q6,accepter,Quiescin Q6,notes
+163,160,QSOX1,accepter,QSOX1,notes
+165,40,Microtubule Affinity-Regulating Kinase 2,déjà présent,Microtubule Affinity-Regulating Kinase 2,déjà dans name_aliases.csv
+166,160,HIS4,accepter,HIS4,notes
+166,160,HIS6 in yeas,accepter,HIS6,notes (mention d'organisme retirée)
+168,160,glycoside hydrolase family 10,rejeter,,désigne une famille
+170,40,DHFR,déjà présent,DHFR,déjà dans name_aliases.csv
+175,40,coenzyme-B sulfoethylthiotransferase subunit gamma,déjà présent,coenzyme-B sulfoethylthiotransferase subunit gamma,déjà dans name_aliases.csv
+178,160,rotamase,accepter,rotamase,notes
+178,160,PPIase,accepter,PPIase,notes
+180,160,Pantothenate kinase,rejeter,,identique à la référence
+183,40,aspartate transcarbamylase,déjà présent,aspartate transcarbamylase,déjà dans name_aliases.csv
+183,40,ATCase,déjà présent,ATCase,déjà dans name_aliases.csv
+185,160,Alanyl-tRNA synthetase,accepter,Alanyl-tRNA synthetase,notes
+192,160,Tryptophan--tRNA ligase,accepter,Tryptophan--tRNA ligase,notes
+193,160,BST1,accepter,BST1,notes
+193,160,CD157,accepter,CD157,notes
+198,160,NQR complex subunit E,accepter,NQR complex subunit E,notes
+205,160,cellular inhibitor of apoptosis 1,accepter,cellular inhibitor of apoptosis 1,notes
+206,160,deoxyuridine triphosphatase,accepter,deoxyuridine triphosphatase,notes
+207,160,seryl-tRNA synthetase,accepter,seryl-tRNA synthetase,notes
+211,40,PBP4,déjà présent,PBP4,déjà dans name_aliases.csv
+211,40,D-alanyl-D-alanine carboxypeptidase DacB,déjà présent,D-alanyl-D-alanine carboxypeptidase DacB,déjà dans name_aliases.csv
+212,160,TWISTED DWARF1,accepter,TWISTED DWARF1,notes
+212,160,TWD1,accepter,TWD1,notes

@@ -1,0 +1,16 @@
+variable,value,n
+verdict,a_trancher,4
+verdict,accepter,73
+verdict,contrôle_lot40,4
+verdict,déjà_recensé,33
+verdict,ignorer,1
+verdict,rejeter,4
+batch,160,80
+batch,40,39
+batch_verdict,160/a_trancher,4
+batch_verdict,160/accepter,73
+batch_verdict,160/ignorer,1
+batch_verdict,160/rejeter,2
+batch_verdict,40/contrôle_lot40,4
+batch_verdict,40/déjà_recensé,33
+batch_verdict,40/rejeter,2

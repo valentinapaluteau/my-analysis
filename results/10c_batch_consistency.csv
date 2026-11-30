@@ -1,0 +1,19 @@
+section,metric,value,note
+preuve,lot_40_oui,29/40,72.5 %
+preuve,lot_160_oui,81/160,50.6 %
+preuve,table_2x2,"[[29,11],[81,79]]","lignes = lots, colonnes = oui/non"
+preuve,difference_proportions,+21.9 pt,lot 40 − lot 160
+preuve,IC95_newcombe,[+4.7 ; +35.6] pt,différence de proportions
+preuve,fisher_exact_p,0.01347,"bilatéral, seuil 0,05"
+preuve,conclusion,écart non compatible avec le hasard,"au seuil 0,05 ; ne dit rien de la cause"
+type,lot_40,alignement=11; domaine=4; motif=6; site_actif=1; autre=7; aucune=11,
+type,lot_160,alignement=64; domaine=7; motif=3; site_actif=2; autre=5; aucune=79,
+type,khi2,30.18 (df=5),6 catégories × 2 lots
+type,khi2_p,1.359e-05,"approximation, à lire avec prudence"
+type,cellules_attendues_inferieures_a_5,4,sur 12 cellules : khi-deux peu fiable
+type,au_moins_une_preuve_par_lot,40=29/40 ; 160=81/160,cohérent avec preuve_presente
+type,fisher_p_version_fusionnee,0.01347,aucune vs autre type
+longueur,lot_40_mediane,1836.5,caractères de solution
+longueur,lot_40_moyenne,2054,caractères de solution
+longueur,lot_160_mediane,1690.0,caractères de solution
+longueur,lot_160_moyenne,1777,caractères de solution

@@ -18,7 +18,7 @@ The protein sequence represents a **histidine kinase**, which belongs to the **t
 - **Specific enzyme**: Histidine kinase (EC 2.7.13.3)
 
 Histidine kinases are key components of two-component signal transduction systems in bacteria, archaea, and some eukaryotes, where they autophosphorylate on a conserved histidine residue and then transfer the phosphate to a response regulator protein.
-",,,,,
+",histidine kinase,oui,alignement,oui,
 3,"
 The protein sequence represents a **chitinase**, which is classified as a **glycoside hydrolase** (specifically EC 3.2.1.14). 
 
@@ -41,7 +41,7 @@ The protein sequence represents a **chitinase**, which is classified as a **glyc
 **Functional role**: This enzyme catalyzes the random endo-hydrolysis of N-acetyl-β-D-glucosaminide (1→4)-β-linkages in chitin and chitodextrins, breaking down the polysaccharide chitin into smaller oligosaccharides.
 
 In summary, this protein sequence represents a **chitinase**, which is a **glycoside hydrolase** enzyme belonging to the CAZy GH18 family, with the specific EC classification 3.2.1.14.
-",,,,,
+",chitinase,oui,alignement,oui,
 6,"
 The bifunctional enzyme FolD (methylenetetrahydrofolate dehydrogenase/methenyltetrahydrofolate cyclohydrolase) with the provided amino acid sequence catalyzes two sequential reactions in folate metabolism, each involving different molecules receiving groups:
 
@@ -68,7 +68,7 @@ The bifunctional enzyme FolD (methylenetetrahydrofolate dehydrogenase/methenylte
 2. **In the cyclohydrolase reaction (EC 3.5.4.9):** The N-10 position of tetrahydrofolate receives a formyl group through hydrolytic cleavage
 
 These reactions are part of the one-carbon folate metabolism pathway, which is essential for nucleotide synthesis, methylation reactions, and cellular proliferation. The bifunctional nature of this enzyme allows efficient channeling of intermediates between the two active sites.
-",,,,,
+",bifunctional enzyme FolD,oui,aucune,non,Also know as methylenetetrahydrofolate dehydrogenase/methenyltetrahydrofolate cyclohydrolase
 7,"
 **EC Number Prediction:** 1.1.1.42
 
@@ -109,7 +109,7 @@ These reactions are part of the one-carbon folate metabolism pathway, which is e
 This enzyme catalyzes a key step in the citric acid cycle (Krebs cycle), linking carbohydrate metabolism to amino acid biosynthesis through the production of α-ketoglutarate. The NADPH generated is used for biosynthetic reduction reactions, antioxidant defense, and lipid metabolism.
 
 **Confidence Level:** High (100% sequence identity to known isocitrate dehydrogenase from Acinetobacter baumannii, consistent EC number across multiple databases, well-characterized reaction mechanism).
-",,,,,
+",Isocitrate dehydrogenase,oui,alignement,oui,
 11,"
 The protein sequence SNAEKKEVPGVDFSITQFVRNLGLEHLMDIFEREQITLRVLVEMGHKELKEIGINAYGHREKLIKGVERLISGQQGL corresponds to Tankyrase-2 (TNKS2) from Homo sapiens.
 
@@ -142,7 +142,7 @@ NAD⁺ + Protein → ADP-ribosylated Protein + Nicotinamide
 - Contains the catalytic triad characteristic of ADP-ribosyltransferases
 
 **Confidence Level:** High (based on 100% sequence identity with known enzyme and multiple lines of supporting evidence)
-",,,,,
+",Tankyrase-2,oui,alignement,oui,
 16,"
 The provided protein sequence corresponds to **adenylosuccinate synthetase** (also known as adenylosuccinate synthase or IMP--aspartate ligase). This enzyme is classified under the Enzyme Commission (EC) system as:
 
@@ -174,7 +174,7 @@ Adenylosuccinate synthetase plays a crucial role in the de novo purine nucleotid
 - Plays an essential role in cellular metabolism by regulating AMP production
 
 This EC classification (6.3.4.4) places the enzyme in the ligase class, specifically as a carbon-nitrogen ligase involved in purine nucleotide biosynthesis.
-",,,,,
+",adenylosuccinate synthetase,oui,alignement,oui,also known as adenylosuccinate synthase or IMP--aspartate ligase
 17,"
 The protein sequence provided is a **bifunctional SAT/APS kinase** from *Aquifex aeolicus* (UniProt ID: O67174, PDB ID: 2GKS). This enzyme catalyzes two consecutive reactions in the sulfate assimilation pathway:
 
@@ -214,7 +214,7 @@ Inorganic sulfate → (EC 2.7.7.4) → APS → (EC 2.7.1.25) → PAPS → Sulfat
 ```
 
 The bifunctional nature of this enzyme allows efficient channeling of the intermediate (APS) between the two catalytic activities, enhancing metabolic efficiency in sulfate assimilation.
-",,,,,
+",bifunctional SAT/APS kinase,oui,domaine,oui,
 18,"
 The protein sequence provided is **guanylate kinase** (EC 2.7.4.8) from *Anaplasma phagocytophilum*. 
 
@@ -237,7 +237,7 @@ The protein sequence provided is **guanylate kinase** (EC 2.7.4.8) from *Anaplas
    - Involved in nucleotide salvage pathways
 
 The enzyme belongs to the nucleoside monophosphate kinase family and contains the characteristic guanylate kinase-like domain with ATP-binding P-loop motifs that facilitate the phosphoryl group transfer.
-",,,,,
+",guanylate kinase,oui,aucune,non,
 19,"
 The protein sequence provided corresponds to Esa1p (Essential SAS family acetyltransferase) from Saccharomyces cerevisiae, which is a well-characterized histone acetyltransferase.
 
@@ -262,7 +262,7 @@ acetyl-CoA + [protein]-L-lysine = CoA + [protein]-N6-acetyl-L-lysine
 Esa1p is the catalytic subunit of the NuA4 histone acetyltransferase complex, primarily acetylating histones H4, H2A, and H2AZ. It plays essential roles in transcriptional regulation, DNA repair, and cell cycle progression in yeast.
 
 **Confidence Level:** Very High (based on near-perfect sequence match to a well-characterized enzyme)
-",,,,,
+",Esa1p,oui,alignement,oui,
 20,"
 The protein sequence provided corresponds to holo-[acyl-carrier-protein] synthase (EC 2.7.8.7), also known as 4'-phosphopantetheinyl transferase AcpS, from Neisseria meningitidis. Based on multiple database analyses (UniProt, InterPro, BLAST, and QuickGO), this enzyme participates in the following biological processes:
 
@@ -286,7 +286,7 @@ The protein sequence provided corresponds to holo-[acyl-carrier-protein] synthas
 This enzyme is essential for fatty acid biosynthesis in bacteria. By activating acyl carrier proteins, it enables them to function as carriers for the growing fatty acid chain during de novo fatty acid synthesis. This process is crucial for membrane biogenesis, energy storage, and various cellular functions that depend on fatty acids and lipids.
 
 **Confidence Level:** High confidence based on 100% sequence identity to a well-characterized enzyme with established Gene Ontology annotations in multiple databases.
-",,,,,
+",holo-[acyl-carrier-protein] synthase,oui,alignement,oui,also known as 4'-phosphopantetheinyl transferase AcpS
 21,"
 Based on the analysis of the protein sequence NLVQFGVMIEKMTGKSALQYNDYGCYCGIGGSHWPVDQTDWCCHAHDCCYGRLEKLGCEPKLEKYLFSVSERGIFCAGRTTCQRLTCECDKRAALCFRRNLGTYNRKYAHYPNKLCTGPTPPC:
 
@@ -323,12 +323,12 @@ The enzyme catalyzes the calcium-dependent hydrolysis of the ester bond at the s
 1. BLAST identification: NP_055404.1 (group IIE secretory phospholipase A2 precursor [Homo sapiens])
 2. EC classification: 3.1.1.4 (Phospholipase A2)
 3. Reaction mechanism based on secretory phospholipase A2 family characteristics
-",,,,,
+",Group IIE secretory phospholipase A2,oui,aucune,non,
 22,"
 The Enzyme Commission (EC) number for this protein is **3.2.1.8**, which corresponds to **endo-1,4-beta-xylanase** (also known as xylanase, beta-1,4-xylanase, or 1,4-beta-D-xylan xylanohydrolase).
 
 This enzyme catalyzes the endohydrolysis of (1→4)-β-D-xylosidic linkages in xylans, which are major components of plant hemicellulose. The protein sequence shows 100% identity with beta-xylanase from Aspergillus aculeatus, and multiple database sources confirm this EC classification.
-",,,,,
+","endo-1,4-beta-xylanase",oui,alignement,oui,"also known as xylanase, beta-1,4-xylanase, or 1,4-beta-D-xylan xylanohydrolase"
 23,"
 The protein sequence provided corresponds to **CTP synthase** (also known as cytidine triphosphate synthetase) from *Thermus thermophilus* HB8 (UniProt ID: Q5SIA8).
 
@@ -365,10 +365,10 @@ The enzyme has been structurally characterized (PDB IDs: 1VCM, 1VCN, 1VCO), reve
 - kcat: 7.4 s⁻¹ toward L-glutamine (40 s⁻¹ with GTP); 260 s⁻¹ toward UTP
 
 In summary, this protein functions as a **CTP synthase** that catalyzes the ATP-dependent conversion of UTP to CTP using either glutamine or ammonia as the nitrogen donor, playing a critical role in nucleotide metabolism and cellular biosynthesis.
-",,,,,
+",CTP synthase,oui,domaine,oui,also known as cytidine triphosphate synthetase
 24,"
 The protein sequence corresponds to the extracellular domain of the NT-3 growth factor receptor (Neurotrophic tyrosine kinase receptor type 3, TrkC) from Gallus gallus (chicken). This is a receptor tyrosine kinase. The predicted EC number is **2.7.10.1** (receptor tyrosine kinase activity). The protein is involved in nervous system development and signal transduction upon binding neurotrophin-3 (NT-3).
-",,,,,
+",NT-3 growth factor receptor,oui,aucune,non,
 25,"
 The protein sequence provided corresponds to the Fanconi anemia group M protein (FANCM) from Homo sapiens. Based on comprehensive bioinformatics analysis, this protein is classified as:
 
@@ -402,7 +402,7 @@ The protein sequence provided corresponds to the Fanconi anemia group M protein 
 - While classified as an RNA helicase (EC 3.6.4.13), FANCM also exhibits DNA helicase activity in biological contexts
 - The protein sequence provided (221 amino acids) represents a fragment of the full-length FANCM protein (2048 amino acids)
 - This enzyme plays a critical role in maintaining genomic stability, and mutations in FANCM cause Fanconi anemia, a genetic disorder characterized by bone marrow failure and cancer predisposition
-",,,,,
+",Fanconi anemia group M protein,oui,autre,oui,
 26,"
 The protein sequence LKKTSSSGLYKVQIGAFKVKANADSLASNAEAKGFDSIVLLKDGLYKVQIGAFSSKDNADTLAARAKNAGFDAIVILES corresponds to the **Sporulation-specific N-acetylmuramoyl-L-alanine amidase** (also known as autolysin CwlC) from *Bacillus subtilis* (UniProt ID: Q06320, PDB ID: 1X60_A).
 
@@ -464,7 +464,7 @@ This protein is **primarily involved in hydrolyzing the amide bond between N-ace
 3. **Cell separation** - facilitating daughter cell separation after division
 
 The enzyme requires Zn²⁺ as a cofactor, operates optimally at alkaline pH (8.5-9.5) and 60°C, and is specifically induced during the late stages of sporulation in *Bacillus subtilis*.
-",,,,,
+",Sporulation-specific N-acetylmuramoyl-L-alanine amidase,oui,domaine,oui,also known as autolysin CwlC
 27,"
 **Enzyme Specificity Profile for SshEstI Carboxylesterase (EC 3.1.1.1)**
 
@@ -518,7 +518,7 @@ Compared to typical carboxylesterases (EC 3.1.1.1):
 
 **Functional Implications:**
 This enzyme exhibits a specialized esterase profile optimized for hydrolyzing various ester compounds in high-temperature environments, making it valuable for industrial biocatalysis applications involving ester bond cleavage or formation, particularly with short to medium-chain substrates.
-",,,,,
+",SshEstI Carboxylesterase,oui,site_actif,oui,
 28,"
 Based on comprehensive bioinformatics analysis, the protein sequence encodes an **enoyl-[acyl-carrier-protein] reductase (NADH-dependent)** with the EC number classification **EC 1.3.1.9**.
 
@@ -543,7 +543,7 @@ Based on comprehensive bioinformatics analysis, the protein sequence encodes an 
 **Confidence**: High confidence (≥99%) based on perfect sequence match with experimentally characterized enzyme structure and consistent database annotations.
 
 **Alternative names**: FabI, ENR, enoyl-ACP reductase, trans-2-enoyl-acyl carrier protein reductase.
-",,,,,
+",enoyl-[acyl-carrier-protein] reductase (NADH-dependent),oui,alignement,oui,
 31,"
 **EC Number:** 2.7.4.3  
 **Protein Name:** Adenylate kinase (AK)  
@@ -562,7 +562,7 @@ This reaction is essential for maintaining cellular energy homeostasis and adeni
 
 **Biological Context:**  
 The protein functions as a monomer in the cytoplasm and is involved in cellular energy regulation. Its activity prevents ATP hydrolysis by assembling and disassembling the active center during each catalytic cycle.
-",,,,,
+",Adenylate kinase,oui,domaine,oui,
 32,"
 The protein sequence corresponds to a peptidyl-prolyl cis-trans isomerase (EC 5.2.1.8) from Methanocaldococcus jannaschii (UniProt ID: Q58235).
 
@@ -585,7 +585,7 @@ For EC 5.2.1.8 (peptidylprolyl isomerase), the specific donor molecules are:
    - Particularly important for protein folding by accelerating proline isomerization
 
 This enzyme belongs to the isomerase class (EC 5) and specifically to the cis-trans isomerases (EC 5.2), which catalyze geometric changes without requiring external energy sources or donor molecules beyond the substrate itself.
-",,,,,
+",peptidyl-prolyl cis-trans isomerase,oui,aucune,non,
 34,"
 The protein sequence provided corresponds to **Orotate phosphoribosyltransferase 1** from *Saccharomyces cerevisiae* (Baker's yeast).
 
@@ -610,7 +610,7 @@ The protein sequence provided corresponds to **Orotate phosphoribosyltransferase
 - **Enzyme 2.4.2.10**: Orotate phosphoribosyltransferase
 
 This enzyme is essential for pyrimidine nucleotide biosynthesis and is a target for antifungal and anticancer drug development.
-",,,,,
+",Orotate phosphoribosyltransferase 1,oui,alignement,oui,
 36,"
 The protein sequence provided is Rho-related GTP-binding protein RhoD (UniProt ID: O00212, RHOD_HUMAN). Based on comprehensive analysis including BLAST identification, UniProt functional annotation, and sequence motif analysis, this protein is classified as:
 
@@ -638,7 +638,7 @@ This protein is a small GTPase belonging to the Rho family of GTP-binding protei
 - Sequence analysis: Presence of conserved GTP-binding domains and motifs characteristic of small GTPases
 
 This classification places the protein in the hydrolase class (EC 3) specifically as a GTPase that regulates cellular signaling through GTP hydrolysis.
-",,,,,
+",Rho-related GTP-binding protein RhoD,oui,alignement,oui,
 37,"
 The protein sequence corresponds to DNA gyrase subunit B from Streptococcus pneumoniae. Based on comprehensive analysis including BLAST search (100% identity match to PDB 4Z2C), UniProt database queries, and InterPro domain analysis, the EC number classification for this protein is:
 
@@ -660,7 +660,7 @@ The protein sequence corresponds to DNA gyrase subunit B from Streptococcus pneu
 4. EC classification system: EC 5.6.2.2 specifically refers to ATP-hydrolyzing DNA topoisomerases (DNA gyrase)
 
 DNA gyrase is a type II topoisomerase that introduces negative supercoils into DNA using ATP hydrolysis, playing a crucial role in DNA replication and transcription in bacteria.
-",,,,,
+",DNA gyrase subunit B,oui,alignement,oui,
 38,"
 The enzyme identified from the protein sequence is N-lysine methyltransferase KMT5A (also known as SETD8 or PR-SET7), which has EC number 2.1.1.361. This histone-lysine N-methyltransferase requires **S-adenosylmethionine (SAM)** as its essential cofactor for enzymatic activity.
 
@@ -671,7 +671,7 @@ This conclusion is supported by:
 2. Web search results confirming SAM is the primary cofactor for SETD8
 3. Literature evidence that SETD8 uses SAM for methyl transfer reactions
 4. PDB structural data showing SAM/SAH binding in the enzyme's active site
-",,,,,
+",N-lysine methyltransferase KMT5A,oui,aucune,non,also known as SETD8 or PR-SET7
 39,"
 The protein sequence provided corresponds to the lipoyl domain of the dihydrolipoyllysine-residue acetyltransferase component (E2) of the pyruvate dehydrogenase complex from Escherichia coli (PDB ID: 2K7V). The full-length E2 protein (UniProt ID: P06959) has the enzymatic activity:
 
@@ -684,7 +684,7 @@ N⁶-[(R)-dihydrolipoyl]-L-lysyl-[protein] + acetyl-CoA ⇌ N⁶-[(R)-S⁸-acety
 This enzyme is part of the multi-enzyme pyruvate dehydrogenase complex (PDH), which catalyzes the oxidative decarboxylation of pyruvate to acetyl-CoA, linking glycolysis to the citric acid cycle. The E2 component specifically transfers the acetyl group from the lipoamide cofactor (covalently attached to a lysine residue in the lipoyl domain) to coenzyme A, forming acetyl-CoA.
 
 Thus, the enzymatic activity associated with this protein sequence is **dihydrolipoyllysine-residue acetyltransferase activity (EC 2.3.1.12)**.
-",,,,,
+",lipoyl domain of the dihydrolipoyllysine-residue acetyltransferase component,oui,domaine,oui,
 41,"
 **Protein Identification:** Glutamate--tRNA ligase (Glutamyl-tRNA synthetase, GluRS), EC 6.1.1.17 from Thermotoga species (thermophilic bacterium).
 
@@ -743,7 +743,7 @@ Thus, the enzymatic activity associated with this protein sequence is **dihydrol
 4. Phosphorylation-dependent regulation in eukaryotes (Experimental & Molecular Medicine)
 
 These regulatory mechanisms ensure that glutamyl-tRNA synthetase expression and activity are precisely coordinated with cellular needs for protein synthesis, heme biosynthesis, and overall metabolic status.
-",,,,,
+",Glutamate--tRNA ligase,oui,aucune,non,
 42,"
 The Enzyme Commission (EC) number for this protein is 3.4.25.1.
 
@@ -754,7 +754,7 @@ This protein is a proteasome subunit beta type-6, which is part of the 20S core 
 - Serial number 3.4.25.1: Proteasome endopeptidase complex
 
 The proteasome complex displays peptidylglutamyl-hydrolizing activity (also termed postacidic or caspase-like activity), cleaving peptide bonds with very broad specificity after acidic residues. This enzymatic activity is essential for protein homeostasis, removing misfolded or damaged proteins, and generating antigenic peptides for MHC class I presentation.
-",,,,,
+",proteasome subunit beta type-6,oui,aucune,non,
 45,"
 Based on my analysis, the protein sequence provided corresponds to cytochrome c oxidase subunit 6A2 (COX6A2), which is a subunit of cytochrome c oxidase (Complex IV) in the mitochondrial electron transport chain.
 
@@ -793,7 +793,7 @@ Cytochrome c oxidase catalyzes the four-electron reduction of molecular oxygen t
 - **Role in Metabolism**: Final step in the electron transport chain, essential for aerobic respiration and ATP production
 
 The protein sequence you provided (MALPLKSLSRGLASAAKGDHGGTGARTWRFLTFGLALPSVALCTLNSWLHSGHRERPAFIPYHHLRIRTKPFSWGDGNHTFFHNPRVNPLPTGYEKP) is the mitochondrial precursor of subunit 6A2, which plays a role in the assembly and stabilization of the cytochrome c oxidase complex.
-",,,,,
+",cytochrome c oxidase subunit 6A2,oui,aucune,non,
 46,"
 The protein sequence provided corresponds to a copper-containing nitrite reductase (Cu-NIR) with EC number 1.7.2.1 (nitrite reductase, NO-forming). This enzyme plays a central role in several key biological pathways:
 
@@ -861,7 +861,7 @@ The protein sequence provided corresponds to a copper-containing nitrite reducta
 - **Biological role**: Enables use of nitrite as terminal electron acceptor for anaerobic respiration
 
 This enzyme is primarily found in denitrifying bacteria and plays a crucial role in environmental nitrogen cycling, microbial physiology, and has implications for agriculture, climate change, and infectious diseases.
-",,,,,
+",copper-containing nitrite reductase,oui,aucune,non,
 48,"
 **Protein Identification:** Glucose-1-phosphate thymidylyltransferase (EC 2.7.7.24) from *Mycobacterium tuberculosis* H37Rv
 
@@ -903,7 +903,7 @@ dTTP + α-D-glucose-1-phosphate ⇌ dTDP-glucose + pyrophosphate (PPi)
 - Subclass: Transferring phosphorus-containing groups (EC 2.7)
 - Sub-subclass: Transferring nucleotidyl groups (EC 2.7.7)
 - Specific: Glucose-1-phosphate thymidylyltransferase (EC 2.7.7.24)
-",,,,,
+",Glucose-1-phosphate thymidylyltransferase,oui,aucune,non,
 49,"
 The protein sequence corresponds to Beta-lactamase HcpB from Helicobacter pylori (UniProt ID: O25103). It is classified under the following EC number hierarchy:
 
@@ -931,7 +931,7 @@ The protein sequence corresponds to Beta-lactamase HcpB from Helicobacter pylori
 - Has multiple disulfide bonds (Cys22-Cys30, Cys52-Cys60, Cys88-Cys96, Cys124-Cys132)
 - 3D structure available in PDB: 1KLX
 - Involved in antibiotic resistance in Helicobacter pylori, conferring resistance to beta-lactam antibiotics like penicillins and cephalosporins
-",,,,,
+",Beta-lactamase HcpB,oui,aucune,non,
 50,"
 The protein sequence provided is **Ornithine transcarbamylase (OTC)**, also known as Ornithine carbamoyltransferase, with EC number **2.1.3.3**. This enzyme is a key component of several important biological pathways:
 
@@ -1003,7 +1003,7 @@ The urea cycle (where OTC functions) connects with:
 - **Pyrimidine biosynthesis** via carbamoyl phosphate utilization
 
 This enzyme is therefore central to multiple interconnected metabolic pathways essential for nitrogen metabolism, detoxification, and amino acid biosynthesis.
-",,,,,
+",Ornithine transcarbamylase,oui,aucune,non,also known as Ornithine carbamoyltransferase
 51,"
 The protein sequence provided corresponds to aspartate-semialdehyde dehydrogenase (EC 1.2.1.11) from Escherichia coli. Based on comprehensive analysis using BLAST, UniProt, KEGG, and literature sources, the specific acceptor molecules for this enzyme are:
 
@@ -1049,7 +1049,7 @@ Aspartate-semialdehyde dehydrogenase is a key enzyme in the biosynthesis of esse
 - BLAST analysis identified the protein as aspartate-semialdehyde dehydrogenase with 99.7% identity to E. coli homologs
 
 Therefore, the specific acceptor molecules for this aspartate-semialdehyde dehydrogenase enzyme are **NADP⁺** (primary) and **NAD⁺** (alternative in some variants).
-",,,,,
+",aspartate-semialdehyde dehydrogenase,oui,autre,oui,
 52,"
 The protein sequence provided is classified as an **alpha-amylase** under the Enzyme Commission (EC) number system with the designation:
 
@@ -1062,7 +1062,7 @@ This classification indicates:
 - **1**: Alpha-amylase (specific enzyme identifier)
 
 The protein is a family 14 glycosylhydrolase from *Paenibacillus polymyxa* that catalyzes the hydrolysis of 1,4-α-glycosidic linkages in starch and related polysaccharides, producing smaller oligosaccharides and sugars like maltose and glucose.
-",,,,,
+",alpha-amylase,oui,aucune,non,
 53,"
 The protein sequence encodes **Aspartate carbamoyltransferase** (also known as Aspartate transcarbamylase or ATCase) with the EC number **2.1.3.2**.
 
@@ -1087,7 +1087,7 @@ The protein sequence encodes **Aspartate carbamoyltransferase** (also known as A
 - **Enzyme number 2.1.3.2**: Aspartate carbamoyltransferase
 
 This enzyme is a key regulatory point in nucleotide metabolism and is found in all organisms that synthesize pyrimidines *de novo*.
-",,,,,
+",Aspartate carbamoyltransferase,oui,alignement,oui,also known as Aspartate transcarbamylase or ATCase
 54,"
 Based on comprehensive bioinformatics analysis, the protein sequence corresponds to **pantetheine-phosphate adenylyltransferase (PPAT)**, also known as **phosphopantetheine adenylyltransferase** or **dephospho-CoA pyrophosphorylase**.
 
@@ -1121,7 +1121,7 @@ Based on comprehensive bioinformatics analysis, the protein sequence corresponds
 - **Enzyme 2.7.7.3:** Pantetheine-phosphate adenylyltransferase
 
 This enzyme is a key regulatory point in CoA biosynthesis and represents a potential therapeutic target for antibacterial drugs, particularly against pathogens like *Coxiella burnetii* which causes Q fever.
-",,,,,
+",pantetheine-phosphate adenylyltransferase,oui,alignement,oui,also known as **phosphopantetheine adenylyltransferase** or **dephospho-CoA pyrophosphorylase**
 55,"
 Based on comprehensive bioinformatics analysis, the protein with sequence MPFEFENLGMGIILIKPKVFPDKRGFFLEVFKSEDFTKMRIPNVIQTNMSFSRKGVVRGLHYQRTPKEQGKIIFVPKGRILDVAVDVRKSSPTFGKYVKAELNEENHYMLWIPPGFAHGFQALEDSIVIYFITHNEYSPPHERCISYSYIDWPIKEVIISDKDLQCPSLEKAEVFD is:
 
@@ -1150,7 +1150,7 @@ This enzyme catalyzes the epimerization of the C3' and C5' positions of dTDP-6-d
 dTDP-4-dehydro-6-deoxy-α-D-glucose ⇌ dTDP-4-dehydro-β-L-rhamnose
 
 This enzyme plays a crucial role in microbial physiology by providing activated rhamnose for cell surface polysaccharides, which are important for bacterial adhesion, biofilm formation, and immune evasion in pathogenic species.
-",,,,,
+","dTDP-4-dehydrorhamnose 3,5-epimerase",oui,aucune,non,"also known as thymidine diphospho-4-keto-rhamnose 3,5-epimerase"
 56,"
 The protein sequence provided is T4 lysozyme (endolysin) from Enterobacteria phage T4 (Bacteriophage T4). 
 
@@ -1174,7 +1174,7 @@ The protein sequence provided is T4 lysozyme (endolysin) from Enterobacteria pha
 - PDB structure: 2O4W (and many others)
 
 The EC number 3.2.1.17 is well-established for T4 lysozyme based on multiple database sources including UniProt, InterPro, and literature evidence.
-",,,,,
+",T4 lysozyme,oui,autre,oui,also endolysin
 57,"
 Based on comprehensive bioinformatics analysis, the provided protein sequence corresponds to the mRNA-capping enzyme regulatory subunit (small subunit) from poxviruses, specifically vaccinia virus. Here are the specific chemical reactions facilitated by this enzyme:
 
@@ -1237,7 +1237,7 @@ The mRNA cap structure is essential for:
 - Splicing efficiency
 
 This enzyme is a key virulence factor in poxviruses and represents a potential antiviral drug target.
-",,,,,
+",mRNA-capping enzyme regulatory subunit,oui,aucune,non,
 58,"
 The protein sequence provided is classified under the EC (Enzyme Commission) number system as:
 
@@ -1265,7 +1265,7 @@ The protein sequence provided is classified under the EC (Enzyme Commission) num
    - Plays roles in neuronal function, gene transcription regulation, and various cellular processes
 
 The EC number 2.7.11.17 specifically designates calcium/calmodulin-dependent protein kinases, which includes the CAMK1D isoform represented by the provided protein sequence.
-",,,,,
+",Calcium/calmodulin-dependent protein kinase,oui,alignement,oui,
 59,"
 **Protein Identification:** ATP-dependent RNA helicase DDX25 (DEAD box protein 25, Gonadotropin-regulated testicular RNA helicase)
 
@@ -1309,7 +1309,7 @@ The EC number 2.7.11.17 specifically designates calcium/calmodulin-dependent pro
 - **NUP214/GLE1**: Nuclear pore complex components for mRNA export (scores: 0.841, 0.849)
 
 **Functional Significance:** DDX25 is crucial for male fertility by regulating the export and translation of specific mRNAs during spermatogenesis. Its ATP-dependent RNA helicase activity enables it to remodel RNA structures and facilitate mRNA processing, export, and translation in developing germ cells.
-",,,,,
+",ATP-dependent RNA helicase DDX25,oui,aucune,non,
 60,"
 The protein sequence corresponds to D-alanine--D-alanine ligase (EC 6.3.2.4), also known as D-alanylalanine synthetase. This enzyme belongs to the ligase class (EC 6) and specifically catalyzes the formation of D-alanyl-D-alanine from two D-alanine molecules with ATP hydrolysis, a key step in bacterial peptidoglycan biosynthesis.
 
@@ -1319,7 +1319,7 @@ The protein sequence corresponds to D-alanine--D-alanine ligase (EC 6.3.2.4), al
 **Sub‑subclass:** Acid–amino-acid ligases (peptide synthases)
 **Systematic name:** D-alanine:D-alanine ligase (ADP-forming)
 **Reaction:** 2 D‑alanine + ATP ⇌ D‑alanyl‑D‑alanine + ADP + phosphate + H⁺
-",,,,,
+",D-alanine--D-alanine ligase,oui,aucune,non,also known as D-alanylalanine synthetase
 61,"
 The protein sequence corresponds to an ATP-dependent RNA helicase, specifically identified as the Vasa protein from Drosophila melanogaster through BLAST analysis.
 
@@ -1344,7 +1344,7 @@ The protein sequence corresponds to an ATP-dependent RNA helicase, specifically 
    - EC 3.6.4.13: RNA helicase (ATP-dependent)
 
 **Additional Context**: The Vasa protein is a well-studied DEAD-box RNA helicase involved in germ cell development, where it unwinds RNA secondary structures and regulates translation during oogenesis and embryogenesis. The presence of the characteristic DEAD motif (Asp-Glu-Ala-Asp) confirms its classification as a DEAD-box helicase, which universally falls under EC 3.6.4.13.
-",,,,,
+",ATP-dependent RNA helicase,oui,alignement,oui,
 62,"
 The protein sequence provided is human Ribokinase (UniProt ID: Q9H477, gene name: RBKS), which plays a crucial role in multiple biosynthetic pathways. Here's a detailed analysis of its role in biomolecule synthesis:
 
@@ -1392,7 +1392,7 @@ Ribokinase acts at a critical metabolic junction, converting dietary or recycled
 - Biosynthesis of essential cofactors
 
 In summary, human ribokinase is a key metabolic enzyme that phosphorylates ribose to generate ribose-5-phosphate, serving as a central hub that connects carbohydrate metabolism to the biosynthesis of nucleotides, amino acids (particularly histidine and tryptophan), and various essential cofactors through the pentose phosphate pathway.
-",,,,,
+",human Ribokinase,oui,aucune,non,
 63,"
 Based on comprehensive bioinformatics analysis, the protein sequence provided is classified as:
 
@@ -1435,7 +1435,7 @@ Based on comprehensive bioinformatics analysis, the protein sequence provided is
    - Structural data available (PDB: 6N0X, 6N0Y, 6N0Z)
 
 This enzyme plays a critical role in isoprenoid biosynthesis, making it an important target for metabolic engineering and drug development, particularly for cholesterol-lowering therapies and antimicrobial agents.
-",,,,,
+",Diphosphomevalonate decarboxylase,oui,alignement,oui,
 65,"
 The protein sequence corresponds to Cathepsin B (UniProt ID: CATB_BOVIN, P07688). Its EC classification is:
 
@@ -1462,7 +1462,7 @@ The protein sequence corresponds to Cathepsin B (UniProt ID: CATB_BOVIN, P07688)
 - **Catalytic mechanism:** Cysteine-histidine catalytic dyad
 - **Biological function:** Intracellular protein degradation and turnover in lysosomes
 - **Structural information:** Crystal structure available (PDB ID: 1SP4)
-",,,,,
+",Cathepsin B,oui,aucune,non,
 68,"
 The protein sequence provided is DNA topoisomerase 1 (also known as type I DNA topoisomerase) from Mycolicibacterium smegmatis (formerly Mycobacterium smegmatis). 
 
@@ -1490,7 +1490,7 @@ The protein sequence provided is DNA topoisomerase 1 (also known as type I DNA t
 **Reaction Summary:** 
 DNA (supercoiled) + H₂O → DNA (relaxed)
 The enzyme catalyzes the transient cleavage and rejoining of one strand of the DNA duplex to change the linking number of circular DNA by steps of one.
-",,,,,
+",DNA topoisomerase 1,oui,aucune,non,also known as type I DNA topoisomerase
 69,"
 Based on comprehensive bioinformatics analysis, the protein sequence corresponds to **Focal Adhesion Kinase 1 (FAK1)**, also known as Protein Tyrosine Kinase 2 (PTK2). 
 
@@ -1525,7 +1525,7 @@ Focal Adhesion Kinase 1 phosphorylates tyrosine residues on proteins involved in
 - Cell proliferation and survival signaling
 
 The enzyme plays essential roles in regulating cell migration, adhesion, spreading, actin cytoskeleton reorganization, focal adhesion dynamics, cell cycle progression, and apoptosis, making it a critical regulator of cellular behavior in development, tissue homeostasis, and disease processes including cancer metastasis.
-",,,,,
+",Focal Adhesion Kinase 1,oui,aucune,non,also known as Protein Tyrosine Kinase 2 (PTK2)
 70,"
 The protein sequence provided is the **Calmodulin-sensitive adenylate cyclase from Bacillus anthracis**, also known as **Edema Factor (EF)**, which is a key virulence factor of the anthrax bacterium.
 
@@ -1547,7 +1547,7 @@ This enzyme functions as a **calmodulin-dependent adenylyl cyclase** (EC 4.6.1.1
 - Requires conformational changes induced by calmodulin binding for full activity
 
 This enzyme represents a unique bacterial toxin that hijacks host signaling machinery by mimicking eukaryotic adenylate cyclases while being dependent on host calmodulin for activation.
-",,,,,
+",Calmodulin-sensitive adenylate cyclase from Bacillus anthracis,oui,aucune,non,"also known as **Edema Factor (EF)**,"
 71,"
 The protein is a **Branched-Chain Amino Acid Aminotransferase (IlvE/BCAT)** from *Thermus thermophilus* (EC 2.6.1.42). Its main function in a cellular context is:
 
@@ -1564,7 +1564,7 @@ The protein is a **Branched-Chain Amino Acid Aminotransferase (IlvE/BCAT)** from
 - **Metabolic regulation:** Serves as a metabolic hub that balances BCAA synthesis and degradation based on cellular needs
 
 The enzyme requires pyridoxal 5'-phosphate (PLP) as a cofactor and operates bidirectionally, allowing it to function in both biosynthetic and degradative pathways depending on cellular conditions. This dual functionality makes it essential for maintaining amino acid homeostasis and linking protein metabolism to energy production in bacterial cells.
-",,,,,
+",Branched-Chain Amino Acid Aminotransferase,oui,aucune,non,
 74,"
 The protein sequence produces a **Peptidyl-prolyl cis-trans isomerase (PPIase)**, specifically a **cyclophilin A** enzyme from *Azotobacter vinelandii*.
 
@@ -1584,7 +1584,7 @@ The protein sequence produces a **Peptidyl-prolyl cis-trans isomerase (PPIase)**
 **Biological function**: Cyclophilins are enzymes that facilitate protein folding by catalyzing the isomerization of peptide bonds preceding proline residues. They also have chaperone-like functions and are known as binding proteins for the immunosuppressive drug cyclosporin A.
 
 The enzyme belongs to the isomerase class (EC 5) and specifically to the intramolecular isomerases subclass (EC 5.2).
-",,,,,
+",Peptidyl-prolyl cis-trans isomerase,oui,alignement,oui,Could also be a **cyclophilin A** enzyme
 75,"
 The protein sequence provided corresponds to acylphosphatase (EC 3.6.1.7) from Giardia lamblia. 
 
@@ -1600,7 +1600,7 @@ If considering the reaction mechanism, during hydrolysis:
 However, this is properly classified as hydrolysis rather than group transfer. Common substrates include acetyl phosphate, 1,3-bisphosphoglycerate, and carbamoyl phosphate, which are hydrolyzed to their corresponding carboxylates and inorganic phosphate.
 
 The enzyme's active sites are at residues 29 and 47 (based on UniProt annotation), and it follows a substrate-assisted catalytic mechanism where the phosphate moiety of the substrate helps activate the catalytic water molecule.
-",,,,,
+",acylphosphatase,oui,aucune,non,
 76,"
 The provided protein sequence corresponds to a fragment of **Dual specificity protein phosphatase 10 (DUSP10)**, also known as **MAP kinase phosphatase 5 (MKP-5)**. This enzyme belongs to the protein-tyrosine phosphatase family (non-receptor class dual specificity subfamily).
 
@@ -1627,7 +1627,7 @@ The provided protein sequence corresponds to a fragment of **Dual specificity pr
 3. Tyrosine-specific protein phosphatases domain (residues 384-443)
 
 **Note:** The provided 177-amino acid sequence represents a fragment of the full 482-amino acid protein. Based on the sequence analysis and database searches, this fragment likely contains portions of the catalytic domains responsible for the dual specificity phosphatase activity.
-",,,,,
+",Dual specificity protein phosphatase 10,oui,domaine,oui,also known as **MAP kinase phosphatase 5 (MKP-5)
 77,"
 The given protein sequence corresponds to Roquin-1 (RC3H1), an RNA-binding protein with E3 ubiquitin ligase activity. Based on multilabel classification, the predicted EC numbers are:
 
@@ -1656,7 +1656,7 @@ The given protein sequence corresponds to Roquin-1 (RC3H1), an RNA-binding prote
 - BLAST search showed 100% identity to PDB 4QI0_A (Roquin-1)
 - Literature confirms E3 ubiquitin ligase activity, pairing with E2 enzymes UBE2N:UBE2V1/2
 - Functions in mRNA regulation by binding CDE elements in 3' UTRs
-",,,,,
+",Roquin-1,oui,alignement,oui,
 78,"
 The protein sequence provided belongs to a **chitinase enzyme** from *Ostrinia furnacalis* (Asian corn borer), with EC number **3.2.1.14**.
 
@@ -1689,7 +1689,7 @@ The enzyme cleaves chitin randomly (non-processively) to produce:
 This chitinase is involved in chitin degradation during insect molting (ecdysis) and is secreted extracellularly (contains a signal peptide at residues 1-18). The enzyme has a catalytic GH18 domain (residues 25-400) and a chitin-binding type-2 domain (residues 496-554) that facilitates substrate recognition and binding.
 
 **Key reference**: UniProt entry Q06GI9 for chitinase from *Ostrinia furnacalis* confirms EC 3.2.1.14 and the described catalytic activity.
-",,,,,
+",chitinase enzyme,oui,autre,oui,
 80,"
 The protein sequence encodes a **manganese-dependent inorganic pyrophosphatase** (also known as inorganic diphosphatase or PPase).
 
@@ -1707,7 +1707,7 @@ The protein sequence encodes a **manganese-dependent inorganic pyrophosphatase**
 **Biological Function:** This enzyme catalyzes the hydrolysis of inorganic pyrophosphate (PPi) to orthophosphate (Pi), a crucial reaction in many biosynthetic pathways that release pyrophosphate as a byproduct (e.g., DNA/RNA synthesis, protein synthesis, lipid metabolism). The manganese dependence indicates it requires Mn²⁺ as a cofactor for optimal activity.
 
 **Structural Information:** The protein has a known crystal structure (PDB: 2EB0) and belongs to the class C family of soluble inorganic pyrophosphatases, distinct from the more common family I and II pyrophosphatases.
-",,,,,
+",manganese-dependent inorganic pyrophosphatase,oui,alignement,oui,
 83,"
 The protein sequence provided corresponds to the DNA-directed RNA polymerase subunit beta (also known as RNA polymerase subunit beta or RpoB) from Bacillus subtilis. This enzyme plays a fundamental and essential role in biomolecule synthesis through its function in transcription.
 
@@ -1748,7 +1748,7 @@ The protein sequence provided corresponds to the DNA-directed RNA polymerase sub
 This enzyme is essential for all cellular processes since it controls the production of RNA molecules that ultimately determine which proteins are synthesized, when they are produced, and in what quantities. Without RNA polymerase, cells cannot express genes, synthesize proteins, or carry out most metabolic functions, making it one of the most fundamental enzymes in biomolecule synthesis and cellular life.
 
 The specific beta subunit analyzed here contains conserved domains for DNA binding, catalytic activity, and interaction with other polymerase subunits, making it a critical component of the transcription machinery in bacteria.
-",,,,,
+",DNA-directed RNA polymerase subunit beta,oui,aucune,non,also known as RNA polymerase subunit beta or RpoB
 84,"
 The protein sequence provided is identified as **Alcohol dehydrogenase 1C (ADH1G_HUMAN)**, also known as Class I alcohol dehydrogenase gamma subunit from Homo sapiens.
 
@@ -1777,13 +1777,13 @@ Alcohol + NAD⁺ ⇌ Aldehyde (or ketone) + NADH + H⁺
 
 **Additional Context:**
 This enzyme belongs to the medium-chain dehydrogenase/reductase (MDR) superfamily and is a zinc-containing enzyme that plays a key role in ethanol metabolism, converting ethanol to acetaldehyde. The gamma subunit is one of the Class I alcohol dehydrogenase isoforms expressed in liver tissue.
-",,,,,
+",Alcohol dehydrogenase 1C,oui,alignement,oui,also known as Class I alcohol dehydrogenase gamma subunit
 86,"
 The protein sequence corresponds to a leucyl aminopeptidase (also known as cytosol aminopeptidase) from Escherichia coli. Based on sequence similarity (100% identity to WP_101800467) and database annotations (UniProt P68767), the predicted EC number is **3.4.11.1** (leucyl aminopeptidase) with an alternative EC **3.4.11.10** (leucine aminopeptidase). 
 
 **Predicted Function:**  
 This enzyme is a metalloaminopeptidase that hydrolyzes N-terminal amino acids, preferentially leucine. It belongs to the peptidase M17 family and is involved in peptide catabolism, proteolysis, and may also have roles in DNA binding and plasmid maintenance. The protein functions in cytoplasmic peptide degradation and is part of glutathione metabolism and general metabolic pathways.
-",,,,,
+",leucyl aminopeptidase,oui,alignement,oui,also known as cytosol aminopeptidase
 87,"
 The protein sequence provided corresponds to UTP-glucose-1-phosphate uridylyltransferase (EC 2.7.7.9), also known as UDP-glucose pyrophosphorylase (UGPase), from Paraburkholderia xenovorans LB400. This enzyme has 100% sequence identity with PDB entry 5J49.
 
@@ -1833,7 +1833,7 @@ UTP-glucose-1-phosphate uridylyltransferase catalyzes the conversion of glucose-
 - Glu 201 (bridges hydroxyl groups of glucosyl moiety)
 
 **Enzyme Classification:** EC 2.7.7.9 (Transferases → Phosphotransferases → Nucleotidyltransferases)
-",,,,,
+",UTP-glucose-1-phosphate uridylyltransferase,oui,alignement,oui,also known as UDP-glucose pyrophosphorylase
 89,"
 The protein sequence provided corresponds to **Probable ATP-dependent RNA helicase DDX10 (DEAD box protein 10)** from Homo sapiens (UniProt ID: Q13206).
 
@@ -1881,7 +1881,7 @@ The protein sequence provided corresponds to **Probable ATP-dependent RNA helica
    - Localizes primarily to the nucleolus
 
 **Note:** The specific activity values can vary depending on experimental conditions, assay methodology, and substrate characteristics. DDX10 exhibits lower helicase activity compared to canonical DEAD-box helicases like eIF4A, reflecting its specialized role in RNA processing rather than extensive duplex unwinding.
-",,,,,
+",Probable ATP-dependent RNA helicase DDX10,oui,motif,oui,
 90,"
 The protein with sequence MASSTFYIPFVNEMGEGSLEKAIKDLNGSGFKNALIVSDAFMNKSGVVKQVADLLKAQGINSAVYDGVMPNPTVTAVLEGLKILKDNNSDFVISLGGGSPHDCAKAIALVATNGGEVKDYEGIDKSKKPALPLMSINTTAGTASEMTRFCIITDEVRHVKMAIVDRHVTPMVSVNDPLLMVGMPKGLTAATGMDALTHAFEAYSSTAATPITDACALKAASMIAKNLKTACDNGKDMPAREAMAYAQFLAGMAFNNASLGYVHAMAHQLGGYYNLPHGVCNAVLLPHVLAYNASVVAGRLKDVGVAMGLDIANLGDKEGAEATIQAVRDLAASIGIPANLTELGAKKEDVPLLADHALKDACALTNPRQGDQKEVEELFLSAF is predicted to be an **alcohol dehydrogenase**.
 
@@ -1905,7 +1905,7 @@ Alcohol + NAD⁺ ⇌ Aldehyde/Ketone + NADH + H⁺
 **Confidence Level:** High - The 100% BLAST identity to a named alcohol dehydrogenase (AdhB) provides strong evidence for this functional annotation.
 
 **Biological Context:** Alcohol dehydrogenase B (AdhB) enzymes are commonly found in bacteria and are involved in various metabolic pathways including ethanol metabolism, stress response, and detoxification of alcohols.
-",,,,,
+",alcohol dehydrogenase,oui,alignement,oui,
 92,"
 The protein sequence provided corresponds to **LRR receptor-like serine/threonine-protein kinase ERL2** from *Arabidopsis thaliana* (UniProt ID: Q6XAT2, EC 2.7.11.1). This enzyme mediates several key biological processes in plants:
 
@@ -1958,7 +1958,7 @@ ERL2 functions as a **receptor-like kinase (RLK)** with:
 - Reveals detailed architecture of LRR domains and kinase region
 
 This enzyme plays a **central role in coordinating plant development, environmental responses, and cellular communication** through its receptor kinase activity and integration of multiple signaling pathways.
-",,,,,
+",LRR receptor-like serine/threonine-protein kinase ERL2,oui,aucune,non,
 93,"
 The protein sequence corresponds to Lipase A (CalA) from Moesziomyces aphidis (UniProt ID: W3VKA4, EC 3.1.1.3). This enzyme exhibits **high specificity for short to medium-chain triglycerides**:
 
@@ -1976,7 +1976,7 @@ The protein sequence corresponds to Lipase A (CalA) from Moesziomyces aphidis (U
 5. **Additional selectivity**: Exhibits regioselectivity and stereoselectivity in esterification reactions
 
 **Conclusion**: This lipase shows **high substrate specificity** with a strong preference for short-chain triglycerides (C4-C8), making it particularly effective for hydrolyzing tributyrin while showing little to no activity on longer-chain substrates like tripalmitin (C16).
-",,,,,
+",Lipase A,oui,aucune,non,
 94,"
 The protein sequence corresponds to Dual specificity protein phosphatase 7 (DUSP7), also known as PYST2. Based on experimental evidence from UniProt and the 100% identity match to PDB structure 4Y2E, the enzyme activity is classified with the following EC numbers:
 
@@ -1993,7 +1993,7 @@ The protein sequence corresponds to Dual specificity protein phosphatase 7 (DUSP
 - 100% sequence identity to experimentally characterized DUSP7 (PDB 4Y2E)
 - UniProt annotation with experimental evidence (PubMed ID: 9788880)
 - Conserved catalytic domains characteristic of dual-specificity phosphatases
-",,,,,
+",Dual specificity protein phosphatase 7,oui,alignement,oui,also known as PYST2
 95,"
 The protein sequence provided is **1-deoxy-D-xylulose 5-phosphate reductoisomerase (DXR)**, a key enzyme in the methylerythritol phosphate (MEP) pathway for isoprenoid biosynthesis.
 
@@ -2027,10 +2027,10 @@ The protein sequence provided is **1-deoxy-D-xylulose 5-phosphate reductoisomera
 2-C-methyl-D-erythritol 4-phosphate + NADP⁺ ⇌ 1-deoxy-D-xylulose 5-phosphate + NADPH + H⁺
 
 This enzyme plays a crucial role in isoprenoid biosynthesis, which produces diverse compounds including sterols, carotenoids, dolichols, ubiquinones, and the prenyl groups of proteins.
-",,,,,
+",1-deoxy-D-xylulose 5-phosphate reductoisomerase,oui,alignement,oui,
 96,"
 The protein sequence corresponds to **Adenylyl-sulfate kinase (EC 2.7.1.25)**, also known as APS kinase. This enzyme catalyzes the phosphorylation of adenosine 5'-phosphosulfate (APS) to form 3'-phosphoadenosine 5'-phosphosulfate (PAPS) using ATP as a phosphate donor. PAPS serves as the universal sulfate donor for sulfation reactions in biological systems, including the sulfation of glycosaminoglycans, steroids, neurotransmitters, and xenobiotics. The enzyme plays a crucial role in sulfur metabolism and is essential for sulfate activation in organisms.
-",,,,,
+",Adenylyl-sulfate kinase,oui,aucune,non,also known as APS kinase
 97,"
 The protein sequence provided corresponds to a synthetic construct named ""SED1sp-EGI-Sed1-His6"" which contains an endoglucanase enzyme from Trichoderma reesei (specifically endoglucanase II, EGII) fused to a SED1 signal peptide and His6 tag.
 
@@ -2049,7 +2049,7 @@ This specific construct is designed for yeast cell-surface display using the SED
 - The high cysteine content (16 cysteines) is characteristic of many fungal cellulases which often have multiple disulfide bonds for structural stability
 - The serine and glycine-rich regions are common in glycosyl hydrolases
 - The construct includes a SED1 signal peptide for secretion and cell-surface display, and a His6 tag for purification
-",,,,,
+",SED1sp-EGI-Sed1-His6,oui,autre,oui,
 98,"
 The protein sequence provided corresponds to **Geranyl diphosphate synthase small subunit** (UniProt ID: Q9SBR4) from *Mentha × piperita* (peppermint).
 
@@ -2079,7 +2079,7 @@ The protein sequence provided corresponds to **Geranyl diphosphate synthase smal
 **Relevance:** This enzyme is part of the terpenoid biosynthesis pathway and is particularly important in plants for producing volatile compounds that contribute to aroma, flavor, and defense mechanisms. The heterodimeric nature of geranyl diphosphate synthase allows for regulation of product specificity in different plant tissues.
 
 The presence of the polyhistidine tag (HHHHHHHH) at the C-terminus indicates this is likely a recombinant version of the enzyme used for biochemical studies or protein purification.
-",,,,,
+",Geranyl diphosphate synthase small subunit,oui,motif,oui,
 99,"
 The protein sequence corresponds to CTP synthase (CTP synthetase), specifically isoform C from Drosophila melanogaster. 
 
@@ -2098,7 +2098,7 @@ ATP + UTP + L-glutamine → ADP + phosphate + CTP + L-glutamate
 **Additional Notes:** The protein belongs to the ligase family, forming carbon‑nitrogen bonds. It contains distinct functional sites: an allosteric GTP‑binding site, a glutaminase domain, and the catalytic site for CTP synthesis. The given sequence (562 residues) represents isoform C, which may lack some N‑ or C‑terminal regions present in the full‑length 627‑aa isoform A, but retains the complete catalytic machinery.
 
 Thus, the predicted function is **CTP synthase (EC 6.3.4.2)**, essential for pyrimidine nucleotide biosynthesis.
-",,,,,
+",CTP synthase,oui,alignement,oui,
 100,"
 The protein sequence corresponds to mouse RAG1 (Recombination-activating gene 1), UniProt accession P15919. This protein has two EC numbers associated with its enzymatic functions:
 
@@ -2111,7 +2111,7 @@ The protein sequence corresponds to mouse RAG1 (Recombination-activating gene 1)
    - Function: E3 ubiquitin-protein ligase activity that mediates protein ubiquitination, particularly histone H3 monoubiquitination required for V(D)J recombination
 
 RAG1 is a critical component of the V(D)J recombination machinery that generates diverse antigen receptor genes in developing lymphocytes. The dual EC numbers reflect its bifunctional nature: it acts both as a DNA-cleaving endonuclease and as a ubiquitin ligase that modifies chromatin structure.
-",,,,,
+",mouse RAG1,oui,aucune,non,Also name could be Recombination-activating gene 1
 101,"
 The protein sequence encodes **Superoxide dismutase [Cu-Zn]**, also known as **SOD1** (Superoxide dismutase 1). This is a metalloenzyme with the following key characteristics:
 
@@ -2139,7 +2139,7 @@ The protein sequence encodes **Superoxide dismutase [Cu-Zn]**, also known as **S
 **Sequence Match:** The provided sequence (153 amino acids) matches 100% with human SOD1 (UniProt ID: P00441), as confirmed by BLAST search against the non-redundant protein database.
 
 **Clinical Relevance:** SOD1 is a therapeutic target for conditions involving oxidative stress, and recombinant human SOD1 has been investigated in clinical trials for various diseases.
-",,,,,
+",Superoxide dismutase [Cu-Zn],oui,alignement,oui,also known as **SOD1** (Superoxide dismutase 1)
 102,"
 The protein sequence corresponds to **UDP-N-acetylglucosamine 1-carboxyvinyltransferase** (also known as MurA), which is classified as **EC 2.5.1.7**.
 
@@ -2162,7 +2162,7 @@ Phosphate + UDP-N-acetyl-3-O-(1-carboxyvinyl)-D-glucosamine
 - The catalytic mechanism involves Cys115 forming a covalent intermediate with the substrate
 
 The acceptor molecule UDP-N-acetyl-D-glucosamine receives the carboxyvinyl group from phosphoenolpyruvate to form UDP-N-acetyl-3-O-(1-carboxyvinyl)-D-glucosamine, which is a key intermediate in bacterial cell wall synthesis.
-",,,,,
+",UDP-N-acetylglucosamine 1-carboxyvinyltransferase,oui,aucune,non,also known as MurA
 103,"
 Based on the analysis of the 599-amino acid protein sequence and multiple bioinformatics approaches, here are the predicted catalytic properties:
 
@@ -2203,7 +2203,7 @@ This enzyme is a multifunctional group II intron-encoded protein that:
 - Endonuclease activity: Medium confidence (structural prediction from C-terminal domains)
 
 **Note:** The exact EC numbers for maturase and endonuclease activities may vary depending on specific reaction mechanisms, but the primary catalytic function as an RNA-directed DNA polymerase (EC 2.7.7.49) is well-established for this protein sequence.
-",,,,,
+",RNA-directed DNA polymerase,oui,alignement,oui,
 104,"
 The protein with sequence ""MSMHKALTIAGSDSSGGAGIQADLKTFQEKNVYGMTALTVIVAMDPNNSWNHQVFPIDTDTIRAQLATITDGIGVDAMKTGMLPTVDIIELAAKTIKEKQLKNVVIDPVMVCKGANEVLYPEHAQALREQLAPLATVITPNLFEASQLSGMDELKTVDDMIEAAKKIHALGAQYVVITGGGKLKHEKAVDVLYDGETAEVLESEMIDTPYTHGAGCTFSAAVTAELAKGAEVKEAIYAAKEFITAAIKESFPLNQYVGPTKHSALRLNQQS"" is **pyridoxine kinase (EC 2.7.1.35)** from *Bacillus subtilis*.
 
@@ -2233,7 +2233,7 @@ The protein with sequence ""MSMHKALTIAGSDSSGGAGIQADLKTFQEKNVYGMTALTVIVAMDPNNSWNH
 - **PLP significance:** Pyridoxal 5'-phosphate serves as a cofactor for over 140 enzymes involved in amino acid metabolism, neurotransmitter synthesis, heme biosynthesis, and other critical metabolic pathways
 
 This enzyme is crucial for vitamin B6 metabolism, converting inactive B6 vitamers (pyridoxal, pyridoxine, pyridoxamine) into their active phosphorylated forms that serve as essential cofactors for numerous enzymatic reactions throughout metabolism.
-",,,,,
+",pyridoxine kinase,oui,aucune,non,
 107,"
 The protein sequence provided corresponds to DNA-directed RNA polymerase I subunit RPA34 from Saccharomyces cerevisiae (yeast). This enzyme complex has EC number 2.7.7.6 and functions as a DNA-directed RNA polymerase.
 
@@ -2266,7 +2266,7 @@ Where:
 - Energy from NTP hydrolysis drives the polymerization reaction forward
 
 **Note:** While RPA34 itself is a regulatory subunit, the complete RNA polymerase I complex (including catalytic subunits RPA1 and RPA2) functions with EC number 2.7.7.6 and utilizes NTPs as group donors for RNA synthesis.
-",,,,,
+",DNA-directed RNA polymerase I subunit RPA34,oui,aucune,non,
 108,"
 The protein sequence provided is the DNA-directed RNA polymerase subunit omega from Escherichia coli (UniProt accession P0A800, EC 2.7.7.6). 
 
@@ -2291,7 +2291,7 @@ The protein sequence provided is the DNA-directed RNA polymerase subunit omega f
 5. **Biological Role**: The omega subunit facilitates proper assembly of the RNA polymerase complex, ensuring that the catalytic subunits (particularly beta') are correctly positioned for efficient transcription.
 
 In summary, while the omega subunit itself is not directly catalytic, as part of the DNA-directed RNA polymerase complex, it contributes to an enzyme that uses a conserved **two-metal ion mechanism** for nucleotidyl transfer during RNA synthesis.
-",,,,,
+",DNA-directed RNA polymerase subunit omega,oui,aucune,non,
 109,"
 Based on the analysis of the provided protein sequence, this enzyme is **threonyl-tRNA synthetase** (also known as threonine--tRNA ligase) with EC number **6.1.1.3**. This enzyme belongs to the class of aminoacyl-tRNA synthetases, which are essential for protein biosynthesis.
 
@@ -2329,7 +2329,7 @@ This enzyme is crucial for protein synthesis as it specifically attaches threoni
 4. **Zinc-dependent**: The enzyme contains a conserved zinc ion in its active site that facilitates substrate discrimination and catalysis
 
 This reaction is fundamental to the translation process, ensuring that threonine is correctly incorporated into growing polypeptide chains during protein synthesis.
-",,,,,
+",threonyl-tRNA synthetase,oui,aucune,non,also known as threonine--tRNA ligase
 110,"
 Based on my analysis of the protein sequence ""ASSGPAGCQVLWGVNQWNTGFTANVTVKNTSSAPVDGWTLTFSFPSGQQVTQAWSSTVTQSGSAVTVRNAPWNGSIPAGGTAQFGFNGSHTGTNAAPTAFSLNGTPCTVG"", here are the biological pathways this enzyme is a key player in:
 
@@ -2378,7 +2378,7 @@ This bifunctional enzyme is a key player in **carbon cycling in terrestrial ecos
 3. Converting plant biomass to simple sugars for microbial metabolism
 
 The enzyme's dual specificity allows it to participate in multiple pathways of plant polysaccharide degradation, making it essential for biomass conversion in both natural environments and industrial applications.
-",,,,,
+","beta-1,4-glycanase Cex",oui,aucune,non,
 111,"
 The provided protein sequence corresponds to the pleckstrin-homology (PH) domain of the Breakpoint cluster region protein (BCR), specifically from the Bcr-Abl fusion protein (PDB ID: 5OC7). 
 
@@ -2402,7 +2402,7 @@ The provided protein sequence corresponds to the pleckstrin-homology (PH) domain
    - **Phosphotransferase reaction**: ATP + L-threonyl-[protein] → ADP + O-phospho-L-threonyl-[protein] + H⁺
 
 **Conclusion**: The provided sequence is the pleckstrin-homology domain of the Bcr-Abl fusion protein. While this specific domain is not directly catalytic (it's involved in membrane binding and protein localization), the full BCR protein is a serine/threonine kinase (EC 2.7.11.1) that catalyzes protein phosphorylation reactions, transferring phosphate groups from ATP to serine or threonine residues on target proteins.
-",,,,,
+",pleckstrin-homology,oui,alignement,oui,
 112,"
 The protein sequence provided is NAD-dependent DNA ligase LigA from Escherichia coli. Based on comprehensive database searches and literature review:
 
@@ -2417,7 +2417,7 @@ The protein sequence provided is NAD-dependent DNA ligase LigA from Escherichia 
 4. **Functional context:** This enzyme catalyzes the formation of phosphodiester bonds to join DNA strands during replication, repair, and recombination, using NAD+ as an energy source rather than ATP (which is used by EC 6.5.1.1 enzymes).
 
 **Key distinction:** While ATP-dependent DNA ligases are classified as EC 6.5.1.1, NAD-dependent DNA ligases (found predominantly in bacteria) have their own distinct EC number: 6.5.1.2.
-",,,,,
+",NAD-dependent DNA ligase LigA,oui,alignement,oui,
 113,"
 The protein sequence provided is Ribose-5-phosphate isomerase A from Neisseria gonorrhoeae. The enzyme activity is classified as:
 
@@ -2442,7 +2442,7 @@ This enzyme catalyzes the reversible conversion of ribose-5-phosphate to ribulos
 4. **Sequence analysis:** The input sequence contains an N-terminal His-tag (MAHHHHHH); the native 223-amino acid sequence matches exactly with the UniProt entry
 
 **Note:** The input sequence includes an N-terminal purification tag (MAHHHHHH), which is commonly added for recombinant protein expression. The native enzyme sequence begins at position 9 (MTTQDELKRI...).
-",,,,,
+",Ribose-5-phosphate isomerase A,oui,alignement,oui,
 114,"
 The protein sequence provided is identified as **ATP-dependent DNA ligase from Pyrococcus furiosus** (UniProt ID: P56709). Based on comprehensive analysis including BLAST search, UniProt database query, and literature review, this enzyme is classified under the Enzyme Commission (EC) system as:
 
@@ -2472,7 +2472,7 @@ This enzyme catalyzes the reaction: ATP + (deoxyribonucleotide)n-3'-hydroxyl + 5
 - The enzyme belongs to the ATP-dependent DNA ligase family (PFAM)
 
 This EC classification is well-established and supported by experimental evidence including protein-level validation, structural studies, and functional characterization.
-",,,,,
+",ATP-dependent DNA ligase from Pyrococcus furiosus,oui,alignement,oui,
 115,"
 The protein sequence corresponds to N-acetylmuramoyl-L-alanine amidase (also known as autolysin or cell wall hydrolase) from Bacillus anthracis. This enzyme belongs to the N-acetylmuramoyl-L-alanine amidase family 2.
 
@@ -2491,7 +2491,7 @@ The protein sequence corresponds to N-acetylmuramoyl-L-alanine amidase (also kno
 1. UniProt database entries for N-acetylmuramoyl-L-alanine amidase from Bacillus anthracis list EC 3.5.1.28
 2. InterPro entry IPR002502 (N-acetylmuramoyl-L-alanine amidase domain) references EC 3.5.1.28
 3. The protein matches PDB entry 2AR3, which is the structure of a Bacillus anthracis prophage endolysin with N-acetylmuramoyl-L-alanine amidase activity
-",,,,,
+",N-acetylmuramoyl-L-alanine amidase,oui,alignement,oui,also known as autolysin or cell wall hydrolase
 116,"
 The protein sequence corresponds to **Triosephosphate isomerase (TIM/TPI)** from *Helicobacter pylori* (UniProt ID: P56076).
 
@@ -2527,7 +2527,7 @@ The primary molecular function of this protein is **triose-phosphate isomerase a
    - Belongs to the triosephosphate isomerase family, which is highly conserved across species
 
 This enzyme is crucial for energy metabolism in *Helicobacter pylori*, allowing the bacterium to efficiently utilize carbohydrates through glycolysis and synthesize carbohydrates through gluconeogenesis when needed.
-",,,,,
+",Triosephosphate isomerase,oui,aucune,non,
 117,"
 The protein sequence corresponds to a laccase enzyme from *Trametes hirsuta*. Based on comprehensive database searches and literature analysis, its EC classification is:
 
@@ -2540,7 +2540,7 @@ This enzyme belongs to the oxidoreductase class (EC 1) and specifically catalyze
 - EC 1.10.3.2: Laccase
 
 The enzyme contains four copper atoms in its active site and catalyzes the one-electron oxidation of phenolic compounds with concomitant reduction of molecular oxygen to water.
-",,,,,
+",laccase,oui,aucune,non,
 118,"
 The protein is alanyl-tRNA synthetase (AlaRS, EC 6.1.1.7), an aminoacyl-tRNA synthetase that catalyzes the attachment of alanine to its cognate tRNA. The molecules that donate groups in this enzyme's reactions are:
 
@@ -2563,7 +2563,7 @@ The protein is alanyl-tRNA synthetase (AlaRS, EC 6.1.1.7), an aminoacyl-tRNA syn
 - The enzyme has proofreading/editing activity to ensure fidelity by hydrolyzing mischarged tRNAs.
 
 Thus, the primary group donors are ATP (AMP group), L-alanine (alanyl group), and in secondary reactions, (S)-lactate (lactoyl group).
-",,,,,
+",alanyl-tRNA synthetase,oui,aucune,non,
 119,"
 Based on the analysis of the protein sequence and biochemical databases, here are the donor and acceptor molecules for the enzyme reaction:
 
@@ -2593,7 +2593,7 @@ The enzyme belongs to class II aminoacyl-tRNA synthetases and exhibits an ordere
 - RCSB PDB: 1E1T - Lysyl-tRNA synthetase complexed with lysyl-adenylate intermediate
 - ExplorEnz: EC 6.1.1.6 reaction details
 - PubMed references for lysyl-tRNA synthetase mechanism studies
-",,,,,
+",Lysyl-tRNA synthetase,oui,alignement,oui,
 120,"
 The provided protein sequence corresponds to **Proline-tRNA Synthetase (ProRS)** from *Methanocaldococcus jannaschii*, an archaeal organism. Here is the detailed analysis:
 
@@ -2644,7 +2644,7 @@ Proline-tRNA synthetase is part of the larger **aminoacyl-tRNA biosynthesis path
 - **Thermostability research**: Serves as a model for understanding protein stability at high temperatures
 
 In summary, this protein is primarily involved in **translation** through its role in **aminoacyl-tRNA biosynthesis**, specifically charging tRNA with proline for incorporation into proteins during protein synthesis.
-",,,,,
+",Proline-tRNA Synthetase,oui,alignement,oui,
 121,"
 The protein sequence provided corresponds to **pectate lyase (PelN)** from **Paenibacillus sp. 0602** (UniProt accession: W8CR80, EC number: 4.2.2.2).
 
@@ -2677,7 +2677,7 @@ While the exact numerical value for the specific activity of the wild-type PelN 
 3. The engineered mutants show enhanced performance for industrial applications
 
 For precise numerical values of specific activity (in U/mg or μmol/min/mg), direct access to the full research paper ""Structure-based engineering of a pectate lyase with improved specific activity for ramie degumming"" (Appl Microbiol Biotechnol. 2017;101(7):2919-2929) would be required.
-",,,,,
+",pectate lyase,oui,aucune,non,
 122,"
 The enzyme with the provided amino acid sequence is **Cone cGMP-specific 3',5'-cyclic phosphodiesterase subunit alpha' (PDE6C)** from Gallus gallus (EC 3.1.4.35). This enzyme exhibits extraordinary substrate specificity:
 
@@ -2709,7 +2709,7 @@ The enzyme with the provided amino acid sequence is **Cone cGMP-specific 3',5'-c
    - The enzyme has negligible activity toward cAMP or other cyclic nucleotides
 
 In summary, this enzyme is **highly specific for cGMP hydrolysis** and plays a critical role in visual signal transduction by rapidly decreasing intracellular cGMP levels in cone photoreceptors in response to light stimulation.
-",,,,,
+","Cone cGMP-specific 3',5'-cyclic phosphodiesterase subunit alpha",oui,aucune,non,
 124,"
 Based on extensive database searches and literature review, the protein sequence provided corresponds to **polyamine aminopropyltransferase (spermidine synthase, SpeE)** from *Helicobacter pylori* strain 26695 (UniProt ID: O25503, PDB ID: 5X0Z).
 
@@ -2771,7 +2771,7 @@ There is **conflicting evidence** in the literature regarding the functional act
 - Contributes to bacterial stress resistance in the acidic gastric environment
 
 **Conclusion**: The primary known substrates for this enzyme are **putrescine** and **decarboxylated S-adenosylmethionine (dcSAM)**, which react to form **spermidine** and **S-methyl-5'-thioadenosine (MTA)**. However, there is ongoing debate about whether H. pylori SpeE functions as a canonical spermidine synthase or has evolved alternative functions.
-",,,,,
+",polyamine aminopropyltransferase,oui,aucune,non,
 125,"
 The protein sequence corresponds to Protein-tyrosine phosphatase mitochondrial 1 (PTPMT1) from Mus musculus (UniProt ID: Q66GT5). This enzyme is a dual-specificity phosphatase with multiple catalytic activities and EC numbers:
 
@@ -2801,7 +2801,7 @@ PTPMT1 plays a crucial role in mitochondrial function by:
 - Influencing ATP production and cellular energy metabolism
 
 In summary, this enzyme catalyzes **hydrolysis of phosphate ester bonds** in both phospholipids (specifically phosphatidylglycerophosphate) and phosphoproteins (on tyrosine, serine, and threonine residues), making it a multifunctional phosphatase with dual lipid and protein substrate specificity.
-",,,,,
+",Protein-tyrosine phosphatase mitochondrial 1,oui,aucune,non,
 126,"
 The protein sequence corresponds to Macrophage colony-stimulating factor 1 receptor (CSF1R), a receptor tyrosine kinase (EC 2.7.10.1). It participates in the following biological processes:
 
@@ -2828,7 +2828,7 @@ The protein sequence corresponds to Macrophage colony-stimulating factor 1 recep
 - SRC family kinase signaling
 
 This receptor tyrosine kinase plays critical roles in hematopoiesis, immune function, bone metabolism, reproduction, and nervous system development through its activation of multiple downstream signaling cascades.
-",,,,,
+",Macrophage colony-stimulating factor 1 receptor,oui,aucune,non,
 128,"
 **Enzyme Identification:** The protein sequence corresponds to **cellulase (EC 3.2.1.4)**, specifically an endoglucanase that hydrolyzes β-1,4-glycosidic bonds in cellulose.
 
@@ -2865,7 +2865,7 @@ This receptor tyrosine kinase plays critical roles in hematopoiesis, immune func
 - Secondary metabolites and complex carbohydrates
 
 In summary, while cellulase EC 3.2.1.4 is fundamentally a catabolic enzyme, it plays an essential **enabling role** in biomolecule biosynthesis by providing the fundamental carbon building blocks (glucose and oligosaccharides) that feed into numerous anabolic pathways across biological systems.
-",,,,,
+",cellulase,oui,aucune,non,
 129,"
 The protein sequence corresponds to **Serine hydroxymethyltransferase (SHMT)** from *Escherichia coli* K-12, with the enzymatic activity classified under EC number **2.1.2.1**.
 
@@ -2893,7 +2893,7 @@ The protein sequence corresponds to **Serine hydroxymethyltransferase (SHMT)** f
 Serine hydroxymethyltransferase plays a crucial role in one-carbon metabolism, providing one-carbon units for nucleotide synthesis, methylation reactions, and amino acid metabolism. It requires pyridoxal phosphate (vitamin B6) as a cofactor and is essential for cellular growth and proliferation.
 
 **Note on Sequence Variant:** The input sequence has F55 (phenylalanine) while the canonical UniProt sequence has Y55 (tyrosine). This single amino acid substitution (F55Y) may represent a natural variant or sequencing artifact but does not alter the protein's identification as Serine hydroxymethyltransferase.
-",,,,,
+",Serine hydroxymethyltransferase,oui,alignement,oui,
 130,"
 The enzyme 4-hydroxy-tetrahydrodipicolinate reductase (dapB, UniProt P40110, EC 1.17.1.8) from Corynebacterium glutamicum is involved in the following biological processes:
 
@@ -2906,7 +2906,7 @@ The enzyme 4-hydroxy-tetrahydrodipicolinate reductase (dapB, UniProt P40110, EC 
 4. **Amino acid biosynthetic process** (GO:0008652) - The general process of amino acid biosynthesis, as lysine is an essential amino acid.
 
 The enzyme functions specifically in the bacterial diaminopimelate pathway for lysine biosynthesis, making it essential for bacterial metabolism and a potential target for antimicrobial drug development.
-",,,,,
+",enzyme 4-hydroxy-tetrahydrodipicolinate reductase,oui,aucune,non,
 131,"
 The protein sequence corresponds to **Enoyl-[acyl-carrier-protein] reductase [NADH]** (EC 1.3.1.9), also known as FabI or enoyl-ACP reductase, from *Anaplasma phagocytophilum*.
 
@@ -2924,7 +2924,7 @@ The protein sequence corresponds to **Enoyl-[acyl-carrier-protein] reductase [NA
 
 **Biological Context:**
 This enzyme catalyzes the final reduction step in each elongation cycle of bacterial fatty acid biosynthesis (type II FAS system). It reduces the C2-C3 double bond in enoyl-ACP intermediates using NADH as the reducing agent, producing saturated acyl-ACP for further elongation or termination of fatty acid synthesis.
-",,,,,
+",Enoyl-[acyl-carrier-protein] reductase [NADH],oui,aucune,non,also known as FabI or enoyl-ACP reductase
 132,"
 The protein sequence corresponds to the extracellular sensory domain of DraK histidine kinase (MprB) from Streptomyces coelicolor A3(2). Based on multiple lines of evidence:
 
@@ -2938,7 +2938,7 @@ The protein sequence corresponds to the extracellular sensory domain of DraK his
 **Confidence**: High (experimentally validated at protein level, 3D structure available, and consistent across databases).
 
 **Functional interpretation**: This enzyme is part of a two-component signal transduction system, where it autophosphorylates on a histidine residue using ATP, then transfers the phosphate to a response regulator protein. It is involved in environmental sensing and stress response in Streptomyces.
-",,,,,
+",DraK histidine kinase,oui,alignement,oui,
 133,"
 Based on comprehensive bioinformatics analysis, the protein sequence encodes a **neuraminidase enzyme** with the EC number classification **EC 3.2.1.18**.
 
@@ -2976,7 +2976,7 @@ Based on comprehensive bioinformatics analysis, the protein sequence encodes a *
    - Laninamivir
 
 **Conclusion**: The protein sequence unequivocally encodes a neuraminidase enzyme (EC 3.2.1.18), which is a glycosyl hydrolase that cleaves sialic acid residues from glycoconjugates. This enzyme plays a critical role in influenza virus pathogenesis and is an important drug target for antiviral therapies.
-",,,,,
+",neuraminidase enzyme,oui,alignement,oui,
 134,"
 The protein sequence provided corresponds to **MTH1 (MutT homolog 1)**, also known as **NUDT1** or **oxidized purine nucleoside triphosphate hydrolase**. This is a well-characterized enzyme from Canis lupus familiaris (dog) with the following EC numbers and catalytic activities:
 
@@ -3022,7 +3022,7 @@ MTH1 acts as a **""nucleotide sanitizer""** that hydrolyzes oxidized and methyla
 MTH1 is often overexpressed in cancer cells and represents a potential therapeutic target for sensitizing cancer cells to oxidative stress and DNA-damaging agents.
 
 **Summary:** This protein facilitates the hydrolysis of various oxidized and methylated purine nucleoside triphosphates, primarily functioning as a guardian enzyme that maintains nucleotide pool integrity and prevents mutagenesis.
-",,,,,
+",MTH1 (MutT homolog 1),oui,aucune,non,also known as **NUDT1** or **oxidized purine nucleoside triphosphate hydrolase**
 135,"
 **EC Number Prediction:** This protein is predicted to have two EC numbers:
 1. **EC 2.4.99.28** - Penicillin-insensitive transglycosylase (peptidoglycan glycosyltransferase)
@@ -3045,7 +3045,7 @@ MTH1 is often overexpressed in cancer cells and represents a potential therapeut
 5. **Sequence Note:** The sequence contains one ambiguous residue ('X' at position 45) and represents a fragment of the full-length protein, which typically ranges from 700-900 amino acids in complete bacterial PBPs.
 
 **Conclusion:** This protein is a bacterial cell wall synthesis enzyme with dual glycosyltransferase and peptidase activities, classified under EC 2.4.99.28 and EC 3.4.16.4.
-",,,,,
+",bifunctional penicillin-binding protein 1B,oui,alignement,oui,also known as murein polymerase
 136,"
 The protein sequence represents an **E3 ubiquitin-protein ligase**, specifically classified as a **RING-type E3 ubiquitin transferase** (EC 2.3.2.27).
 
@@ -3063,7 +3063,7 @@ The protein sequence represents an **E3 ubiquitin-protein ligase**, specifically
 - **Biological role**: Mediates ubiquitination of target proteins like NUMB, regulating protein degradation and cellular signaling pathways.
 
 The 94-amino acid sequence provided appears to be a fragment of the full 728-amino acid LNX protein, which contains multiple domains including PDZ domains and a RING finger domain that confers E3 ubiquitin ligase activity.
-",,,,,
+",E3 ubiquitin-protein ligase,oui,alignement,oui,
 137,"
 The protein sequence corresponds to Arylamine N-acetyltransferase 1 (NAT1) from Homo sapiens. The Enzyme Commission (EC) number for this protein is **2.3.1.5**.
 
@@ -3078,10 +3078,10 @@ The EC number 2.3.1.5 indicates it belongs to:
 - Subclass 2.3: Acyltransferases
 - Sub-subclass 2.3.1: Transferring groups other than amino-acyl groups
 - Serial number 5: Arylamine N-acetyltransferase
-",,,,,
+",Arylamine N-acetyltransferase 1,oui,aucune,non,
 138,"
 The protein is a **lipase** (triacylglycerol lipase) from *Photobacterium sp. M37* (UniProt accession Q5DRN8). It belongs to the fungal lipase-type domain family (IPR002921) and has an α/β hydrolase fold. Based on sequence identity (100% to PDB 2ORY), domain architecture, and literature evidence, its enzymatic function is **triacylglycerol lipase activity**, corresponding to **EC 3.1.1.3**. This enzyme hydrolyzes triglycerides into diacylglycerols and free fatty acids, exhibits interfacial activation, and is cold-adapted (psychrophilic). It is used in biotechnological applications such as biodiesel production.
-",,,,,
+",lipase,oui,alignement,oui,also known as triacylglycerol lipase
 139,"
 Based on comprehensive bioinformatics analysis, the protein sequence provided corresponds to ribonuclease P protein component 3 (Rpp30) from Methanocaldococcus jannaschii. The enzyme activity is classified under the Enzyme Commission (EC) number system as follows:
 
@@ -3113,7 +3113,7 @@ Ribonuclease P is a ribonucleoprotein endoribonuclease that catalyzes the matura
 
 **Multilabel Classification Considerations:**
 While EC 3.1.26.5 is the primary classification, ribonuclease P complexes may have additional associated activities. However, based on the specific protein component analyzed (Rpp30), the primary enzymatic classification remains EC 3.1.26.5 as part of the ribonuclease P holoenzyme complex.
-",,,,,
+",ribonuclease P protein component 3,oui,alignement,oui,
 140,"
 Based on comprehensive bioinformatics analysis, the protein with sequence ""NMEGDALHSLRANLVDPNNVLQSWDPTLVNPCTWFHVTCNNENSVIRVDLGNADLSGQLVPQLGQLKNLQYLELYSNNITGPVPSDLGNLTNLVSLDLYLNSFTGPIPDSLGKLFKLRFLRLNNNSLTGPIPMSLTNIMTLQVLDLSNNRLSGSVPDNGSFSLFTPISFANNLDLCGPVTSRPCP"" is identified as **Somatic Embryogenesis Receptor Kinase 2 (SERK2)** from *Arabidopsis thaliana*.
 
@@ -3159,7 +3159,7 @@ More specifically:
 - The phosphorylation activity regulates various cellular processes including cell proliferation, apoptosis, differentiation, and development
 
 **Confidence Level:** Very High (confirmed by multiple independent databases and 100% sequence identity with a characterized protein)
-",,,,,
+",Somatic Embryogenesis Receptor Kinase 2,oui,alignement,oui,
 142,"
 The protein sequence provided corresponds to Baculoviral IAP repeat-containing protein 2 (BIRC2), also known as cellular inhibitor of apoptosis protein 1 (cIAP1). 
 
@@ -3189,17 +3189,17 @@ The protein sequence provided corresponds to Baculoviral IAP repeat-containing p
    - NF-κB signaling components (MAP3K14/NIK, IKBKG/NEMO)
 
 The E3 ubiquitin ligase activity of BIRC2/cIAP1 is crucial for its role as a master regulator of cell survival, making it an important therapeutic target in cancer and inflammatory diseases.
-",,,,,
+",Baculoviral IAP repeat-containing protein 2,oui,motif,oui,also known as cellular inhibitor of apoptosis protein 1
 143,"
 The protein is a **tyrosine--tRNA ligase** (EC 6.1.1.1), also known as **tyrosyl-tRNA synthetase**. It belongs to the class Ic aminoacyl-tRNA synthetase family. Its function is to catalyze the attachment of the amino acid tyrosine to its cognate tRNA (tRNA(Tyr)) in a two-step reaction:
 1. Activation: L-tyrosine + ATP → L-tyrosyl-AMP + diphosphate
 2. Transfer: L-tyrosyl-AMP + tRNA(Tyr) → L-tyrosyl-tRNA(Tyr) + AMP
 
 This reaction is essential for protein synthesis, ensuring the correct incorporation of tyrosine during translation. The protein is from *Plasmodium falciparum* (malaria parasite) and has been identified as a potential drug target. The predicted EC number is **6.1.1.1** (single label, not multilabel).
-",,,,,
+",tyrosine--tRNA ligase,oui,aucune,non,also known as **tyrosyl-tRNA synthetase**
 144,"
 The protein sequence corresponds to an endoglucanase from *Clostridium cellulovorans*. Endoglucanases are classified under EC number **3.2.1.4**, which is ""endo-1,4-β-glucanase"" (also known as cellulase). This enzyme catalyzes the endohydrolysis of (1→4)-β-D-glucosidic linkages in cellulose, lichenin, and cereal β-D-glucans.
-",,,,,
+",endoglucanase,oui,aucune,non,
 145,"
 The protein sequence provided corresponds to **Phosphoglycerate kinase (PGK)** from *Plasmodium vivax*, specifically the India VII strain.
 
@@ -3225,7 +3225,7 @@ This protein has **phosphoglycerate kinase activity** (EC 2.7.2.3), which is a k
 1. BLAST analysis: 100% identity match to Phosphoglycerate kinase from *Plasmodium vivax* (PDB: 6Y3A)
 2. UniProt database: EC number 2.7.2.3 with detailed catalytic activity annotation
 3. Literature search: Confirmed as a glycolytic enzyme with both canonical enzymatic functions and potential moonlighting activities
-",,,,,
+",Phosphoglycerate kinase (PGK),oui,alignement,oui,
 147,"
 Based on comprehensive bioinformatics analysis, the protein sequence provided is identified as **Uridylate kinase** (also known as UMP kinase or Uridine monophosphate kinase) from *Pyrococcus furiosus*.
 
@@ -3262,7 +3262,7 @@ Based on comprehensive bioinformatics analysis, the protein sequence provided is
 - High proportion of basic residues (K, R: 13.6%) consistent with nucleotide-binding proteins
 
 This enzyme plays a crucial role in the pyrimidine salvage pathway and is essential for nucleotide metabolism in archaea and other organisms.
-",,,,,
+",Uridylate kinase,oui,alignement,oui,also known as UMP kinase or Uridine monophosphate kinase
 148,"
 The protein sequence corresponds to BIRC3 (Baculoviral IAP repeat-containing protein 3), which is an E3 ubiquitin-protein ligase with EC number 2.3.2.27. This enzyme transfers **ubiquitin** chemical groups to target proteins.
 
@@ -3273,7 +3273,7 @@ Specifically:
 - **Biological role**: As an E3 ubiquitin ligase, BIRC3 mediates ubiquitination of various substrates including RIPK1, RIPK2, CASP3, CASP7, CASP8, and other proteins involved in apoptosis regulation, NF-κB signaling, and immune response
 
 The ubiquitin transfer is part of the ubiquitin-proteasome system, which regulates protein degradation, signaling pathways, and cellular processes.
-",,,,,
+",BIRC3,oui,aucune,non,Also name ok : Baculoviral IAP repeat-containing protein 3
 149,"
 The protein sequence provided corresponds to **Calcium-dependent protein kinase SK5 (CDPK)** from *Glycine max* (soybean), with UniProt accession P28583 and Enzyme Commission (EC) number **2.7.11.1**.
 
@@ -3310,7 +3310,7 @@ This protein functions as a **serine/threonine protein kinase** that plays cruci
    - Enplants to rapidly respond to environmental changes through post-translational modification of effector proteins
 
 This calcium-dependent protein kinase represents a critical component of plant signal transduction machinery, converting calcium signals into specific phosphorylation events that regulate diverse physiological processes essential for plant growth, development, and stress adaptation.
-",,,,,
+",Calcium-dependent protein kinase SK5,oui,aucune,non,
 151,"
 The protein is a **3-oxoacyl-[acyl-carrier-protein] synthase**, which is an enzyme involved in fatty acid biosynthesis. 
 
@@ -3328,7 +3328,7 @@ The protein is a **3-oxoacyl-[acyl-carrier-protein] synthase**, which is an enzy
 **Biological Role:** This enzyme is part of the fatty acid synthase complex and plays a crucial role in the elongation cycle of fatty acid biosynthesis, which is essential for membrane formation and energy storage in cells.
 
 **Protein Type:** This is a transferase enzyme specifically involved in lipid metabolism, making it a key component of the fatty acid biosynthesis pathway.
-",,,,,
+",3-oxoacyl-[acyl-carrier-protein] synthase,oui,aucune,non,
 152,"
 The protein sequence corresponds to Transcription initiation factor TFIID subunit 1 (TAF1), which is a multifunctional enzyme with two EC numbers:
 
@@ -3363,7 +3363,7 @@ The enzymatic activities of TAF1 regulate:
 - Transcription initiation complex assembly and function
 - Protein stability and degradation pathways (e.g., p53 regulation)
 - Cell cycle control and progression
-",,,,,
+",Transcription initiation factor TFIID subunit 1,oui,aucune,non,
 153,"
 **EC Number Prediction and Functional Classification:**
 
@@ -3400,7 +3400,7 @@ Thymidine kinase is a cell-cycle-regulated enzyme crucial for nucleotide metabol
 Thymidine kinase is a key enzyme in nucleotide salvage pathways and serves as a biomarker for cell proliferation. Its activity is elevated in rapidly dividing cells, including cancer cells, making it a potential therapeutic target and diagnostic marker for certain malignancies.
 
 **Confidence Level:** High confidence prediction based on 100% sequence identity with experimentally characterized enzyme and multiple database confirmations.
-",,,,,
+","Thymidine kinase, cytosolic",oui,alignement,oui,
 155,"
 The protein sequence provided is DNA polymerase delta small subunit from Saccharomyces cerevisiae (yeast). Based on comprehensive analysis including BLAST search, database queries, and literature review, the Enzyme Commission (EC) number for this protein is:
 
@@ -3418,7 +3418,7 @@ The protein sequence provided is DNA polymerase delta small subunit from Sacchar
 3. **Functional Context**: DNA polymerase delta is a key enzyme in DNA replication and repair, responsible for synthesizing DNA in the 5'→3' direction using a DNA template.
 
 **Note**: While the small subunit (POL32 in yeast, POLD3 in humans) is an essential component of the DNA polymerase delta complex, the EC number 2.7.7.7 refers to the catalytic activity of the complete holoenzyme rather than individual subunits. The small subunit plays crucial roles in processivity and protein-protein interactions within the replication machinery.
-",,,,,
+",DNA polymerase delta small subunit,oui,alignement,oui,
 156,"
 The enzyme with sequence SNAMKVAVIMGSSSDWKIMQESCNMLDYFEIPYEKQVVSAHRTPKMMVQFASEARERGINIIIAGAGGAAHLPGMVASLTTLPVIGVPIETKSLKGIDSLLSIVQMPGGIPVATTAIGAAGAKNAGILAARMLSIQNPSLVEKLNQYESSLIQKVEDMQNELQ is **N5-Carboxyaminoimidazole Ribonucleotide Mutase (PurE)**, EC number **5.4.99.18**.
 
@@ -3447,7 +3447,7 @@ N5-Carboxyaminoimidazole ribonucleotide (N5-CAIR) ⇌ 4-Carboxy-5-aminoimidazole
 5. Crystal structures show a buried carboxylate/CO₂ binding site that facilitates the direct transfer
 
 Therefore, the primary group donors in this enzyme's reactions are: (1) the carboxylate group from N5-CAIR substrate, and (2) protons from the conserved active site histidine residue.
-",,,,,
+",N5-Carboxyaminoimidazole Ribonucleotide Mutase,oui,aucune,non,
 158,"
 Based on comprehensive bioinformatics analysis, the protein sequence provided is **Pectate lyase A (PelA)** from the plant pathogenic bacterium *Dickeya chrysanthemi* (also known as *Pectobacterium chrysanthemi*). This enzyme plays a critical role in plant pathogenesis and influences cellular processes through several mechanisms:
 
@@ -3508,7 +3508,7 @@ Based on comprehensive bioinformatics analysis, the protein sequence provided is
 - **Enzyme Engineering**: Model system for studying pectin degradation mechanisms
 
 In summary, Pectate lyase A influences cellular processes primarily through its role as a key virulence factor in plant pathogens, directly degrading plant cell walls while indirectly modulating plant defense responses and interacting with broader ecological systems. Its activity creates a cascade of effects from molecular signaling to tissue-level pathology and ecosystem-level impacts.
-",,,,,
+",Pectate lyase A,oui,aucune,non,also known as *Pectobacterium chrysanthemi
 159,"
 The protein sequence corresponds to ATP sulfurylase (also known as sulfate adenylyltransferase). Based on the analysis:
 
@@ -3524,7 +3524,7 @@ The protein sequence corresponds to ATP sulfurylase (also known as sulfate adeny
 4. **Additional context**: ATP sulfurylase is the first enzyme in the sulfate activation pathway, converting inorganic sulfate to adenosine 5'-phosphosulfate (APS), which is then further phosphorylated to form 3'-phosphoadenylyl sulfate (PAPS), the universal sulfate donor for sulfation reactions in biological systems.
 
 Therefore, the EC number linked to the function of this protein is **2.7.7.4**.
-",,,,,
+",ATP sulfurylase,oui,alignement,oui,also known as sulfate adenylyltransferase
 160,"
 The protein sequence produces **INPP5D (Inositol polyphosphate-5-phosphatase D)**, also known as **SHIP1 (SH2 domain-containing inositol phosphatase 1)**. This is a **phosphatidylinositol phosphatase** enzyme with the following characteristics:
 
@@ -3548,7 +3548,7 @@ The enzyme specifically hydrolyzes the 5-phosphate position of:
 INPP5D acts as a negative regulator of PI3K (phosphoinositide 3-kinase) signaling pathways and plays crucial roles in immune cell regulation, particularly in B-cells and myeloid cells, where it terminates signal transduction from activating immune receptors.
 
 In summary, this protein sequence encodes a **phosphatidylinositol 5-phosphatase enzyme** that belongs to the **hydrolase class** and specifically removes phosphate groups from the 5-position of phosphatidylinositol phosphates and inositol polyphosphates.
-",,,,,
+",INPP5D (Inositol polyphosphate-5-phosphatase D),oui,aucune,non,also known as **SHIP1 (SH2 domain-containing inositol phosphatase 1)
 161,"
 Based on comprehensive bioinformatics analysis, the provided protein sequence corresponds to **Botulinum neurotoxin type C1 (BoNT/C1)** from *Clostridium botulinum*, with EC number **3.4.24.69**. This enzyme is a zinc-dependent metalloprotease that plays a specialized role in neurotransmission regulation rather than conventional biomolecule biosynthesis.
 
@@ -3597,7 +3597,7 @@ While not involved in anabolic biosynthesis pathways, BoNT/C1 is itself **biosyn
 
 ## Conclusion:
 The enzyme **does not participate in conventional biomolecule biosynthesis** (like amino acid, nucleotide, or carbohydrate synthesis). Instead, it functions as a highly specific **neurotoxic protease** that regulates neurotransmission by cleaving SNARE proteins involved in synaptic vesicle fusion. Its ""biosynthetic"" role is limited to its own production as a bacterial toxin, and it serves as a powerful tool for studying neuronal exocytosis mechanisms. The EC classification (3.4.24.69) reflects its proteolytic activity on specific neuronal target proteins rather than involvement in metabolic biosynthesis pathways.
-",,,,,
+",Botulinum neurotoxin type C1 (BoNT/C1),oui,alignement,oui,
 163,"
 **Enzyme Identification and Reaction Mechanism Analysis**
 
@@ -3665,10 +3665,10 @@ Belongs to the Erv (essential for respiration and vegetative growth) family of s
 - Other QSOX family members
 
 In summary, Sulfhydryl oxidase 1 (EC 1.8.3.2) is a flavin-dependent oxidoreductase that catalyzes the formation of disulfide bonds in proteins through a sophisticated disulfide relay mechanism involving FAD cofactor reduction and oxygen-dependent reoxidation, producing hydrogen peroxide as a byproduct.
-",,,,,
+",Sulfhydryl oxidase 1,oui,alignement,oui,also known as Quiescin Q6 or QSOX1
 164,"
 The protein sequence encodes a **proteasome subunit beta type-5**, which is a component of the 20S proteasome core complex. This protein has **threonine-type endopeptidase activity** and belongs to the peptidase family T1A (proteasome beta-subunit). The Enzyme Commission (EC) number is **3.4.25.1**, classifying it as a **proteasome endopeptidase complex** that catalyzes the ATP-dependent degradation of ubiquitinated proteins and other proteolytic functions. In Saccharomyces cerevisiae (yeast), this protein is known as **Pre2p**. Thus, the encoded enzyme is a **protease (peptidase)** specifically a **proteasome subunit with chymotrypsin-like activity**.
-",,,,,
+",proteasome subunit beta type-5,oui,aucune,non,
 166,"
 The protein sequence corresponds to 1-(5-phosphoribosyl)-5-[(5-phosphoribosylamino)methylideneamino] imidazole-4-carboxamide isomerase (also known as HIS4 or HIS6 in yeast), which is involved in histidine biosynthesis.
 
@@ -3689,7 +3689,7 @@ The protein sequence corresponds to 1-(5-phosphoribosyl)-5-[(5-phosphoribosylami
 - Subclass: Intramolecular oxidoreductases (5.3)
 - Sub-subclass: Interconverting aldoses and ketoses, and related compounds (5.3.1)
 - Serial number: 16 (5.3.1.16)
-",,,,,
+",1-(5-phosphoribosyl)-5-[(5-phosphoribosylamino)methylideneamino] imidazole-4-carboxamide isomerase,oui,alignement,oui,also known as HIS4 or HIS6 in yeas
 167,"
 The protein sequence provided corresponds to the RNA-dependent RNA polymerase (RdRp) from Orthohantavirus andesense (PDB ID: 6Q99_A). Based on enzyme classification and biochemical characterization, this enzyme belongs to EC 2.7.7.48 (RNA-directed RNA polymerase).
 
@@ -3738,7 +3738,7 @@ The substrate specificity of viral RdRps makes them targets for antiviral nucleo
 - Common names: RNA-dependent RNA polymerase, RDRP, transcriptase, RNA replicase
 
 In summary, this enzyme exhibits strict specificity for ribonucleoside triphosphates (ATP, GTP, CTP, UTP) and requires an RNA template for template-directed RNA synthesis, making it essential for viral replication in hantaviruses.
-",,,,,
+",RNA-dependent RNA polymerase,oui,aucune,non,
 168,"
 The protein sequence provided corresponds to a **family-10 endo-beta-1,4-xylanase** (glycoside hydrolase family 10) from *Bispora* sp. MEY-1. This enzyme is classified under EC number **3.2.1.8**.
 
@@ -3772,7 +3772,7 @@ The enzyme performs **endohydrolysis** of the internal glycosidic bonds in the x
 This xylanase is involved in **xylan degradation**, which is part of the broader pathway of **glycan degradation**. Xylan is the second most abundant polysaccharide in the biosphere after cellulose, and its breakdown is important for biomass conversion and nutrient cycling.
 
 The enzyme's ability to function at high temperatures and acidic pH makes it particularly valuable for industrial applications in biofuel production, paper bleaching, and animal feed processing.
-",,,,,
+","family-10 endo-beta-1,4-xylanase",oui,aucune,non,Also ok name : glycoside hydrolase family 10
 169,"
 The protein sequence provided corresponds to Ubiquitin thioesterase OTU1 from Saccharomyces cerevisiae (Baker's yeast), with UniProt accession P43558 and EC number 3.4.19.12. This enzyme is a deubiquitinating enzyme (DUB) belonging to the OTU (Ovarian Tumor) family of cysteine proteases.
 
@@ -3814,7 +3814,7 @@ This enzyme plays a crucial regulatory role in protein homeostasis by:
 - Indirectly regulating gene expression through protein stability control
 
 The enzyme's ability to cleave specific ubiquitin linkages allows it to function as a key regulator in cellular processes including protein turnover, DNA damage response, and signal transduction pathways.
-",,,,,
+",Ubiquitin thioesterase OTU1,oui,aucune,non,
 171,"
 The protein with sequence MGSSHHHHHHSQDPLVPRGSWETEERPRTREEECHFYAGGQVYPGEASRVSVADHSLHLSKAKISKPAPYWEGTAVIDGEFKELKLTDYRGKYLVFFFYPLDFTFVCPTEIIAFGDRLEEFRSINTEVVACSVDSQFTHLAWINTPRRQGGLGPIRIPLLSDLTHQISKDYGVYLEDSGHTLRGLFIIDDKGILRQITLNDLPVGRSVDETLRLVQAFQYTDKHGEVAPAGWKPGSETIIPDPAGKLKYFDKLN is Peroxiredoxin-4 (PRDX4) from Homo sapiens.
 
@@ -3837,7 +3837,7 @@ The protein with sequence MGSSHHHHHHSQDPLVPRGSWETEERPRTREEECHFYAGGQVYPGEASRVSVAD
 **Complete EC hierarchy:** Oxidoreductases → Acting on a peroxide as acceptor → Peroxidases → Thioredoxin-dependent peroxiredoxin
 
 **Enzyme function:** This enzyme catalyzes the reduction of hydroperoxides using thioredoxin as the electron donor, playing a crucial role in antioxidant defense by protecting cells against oxidative stress.
-",,,,,
+",Peroxiredoxin-4 (PRDX4),oui,aucune,non,
 172,"
 The protein sequence corresponds to glutamate racemase 1 from Bacillus subtilis. Based on the analysis:
 
@@ -3853,7 +3853,7 @@ The protein sequence corresponds to glutamate racemase 1 from Bacillus subtilis.
 - The EC classification 5.1.1.3 is consistent across multiple organisms for glutamate racemase enzymes
 
 Therefore, the EC number linked to the function of this protein is **5.1.1.3**.
-",,,,,
+",glutamate racemase 1 from Bacillus subtilis,oui,alignement,oui,
 173,"
 The protein sequence corresponds to pyridoxal kinase PdxY from Yersinia species. The EC number associated with its enzymatic function is **2.7.1.35**.
 
@@ -3862,7 +3862,7 @@ This enzyme catalyzes the reaction: pyridoxal + ATP = pyridoxal 5'-phosphate + A
 The identification was confirmed through:
 1. BLAST analysis showing 100% identity to pyridoxal kinase PdxY from Yersinia species
 2. UniProt queries for entries Q1C792 and Q7CIR8, both reporting EC 2.7.1.35
-",,,,,
+",pyridoxal kinase PdxY,oui,alignement,oui,
 176,"
 Based on the analysis of the protein sequence and database queries, here are the findings:
 
@@ -3896,7 +3896,7 @@ DNA polymerase III is the primary replicative polymerase in bacteria. The tau su
 - The reaction proceeds in the 5'→3' direction
 - The enzyme also possesses 3'→5' exonuclease (proofreading) activity for error correction
 - The tau subunit specifically helps coordinate leading and lagging strand synthesis during DNA replication
-",,,,,
+",DNA polymerase III subunit tau,oui,alignement,oui,
 177,"
 The protein sequence provided is carbonic anhydrase from Methanosarcina thermophila (UniProt ID: P40881).
 
@@ -3923,10 +3923,10 @@ hydrogencarbonate + H⁺ ⇌ CO₂ + H₂O
 - It functions as a homotrimer
 - Belongs to the gamma-class carbonic anhydrase family
 - Important for growth on acetate in Methanosarcina thermophila
-",,,,,
+",carbonic anhydrase,oui,alignement,oui,
 178,"
 The protein sequence produces an **FKBP-type peptidyl-prolyl cis-trans isomerase**, also known as **rotamase** or **PPIase** (EC 5.2.1.8). This enzyme catalyzes the cis-trans isomerization of proline imidic peptide bonds in oligopeptides, which accelerates slow steps in protein folding. The specific protein is SlyD from Escherichia coli, which has dual functions as both a chaperone and a peptidyl-prolyl isomerase, and contains a histidine-rich C-terminal domain that binds metal ions like nickel.
-",,,,,
+",FKBP-type peptidyl-prolyl cis-trans isomerase,oui,aucune,non,also known as **rotamase** or **PPIase**
 179,"
 The protein sequence encodes **dihydrofolate reductase (DHFR)**, which is an enzyme with the EC number **1.5.1.3**.
 
@@ -3955,7 +3955,7 @@ The protein sequence encodes **dihydrofolate reductase (DHFR)**, which is an enz
    - The structure includes both alpha-helices and beta-strands typical of the DHFR family
 
 **Conclusion**: The protein sequence encodes dihydrofolate reductase (EC 1.5.1.3), a crucial enzyme in folate metabolism that serves as an important drug target for antimicrobial and anticancer therapies.
-",,,,,
+",dihydrofolate reductase,oui,alignement,oui,
 180,"
 The protein sequence provided is classified under the EC (Enzyme Commission) number system as:
 
@@ -4007,7 +4007,7 @@ This is the first and rate-limiting step in the coenzyme A (CoA) biosynthesis pa
 Pantothenate kinase is a crucial enzyme in cellular metabolism as it catalyzes the committed step in CoA biosynthesis. CoA is an essential cofactor involved in numerous metabolic pathways including fatty acid metabolism, citric acid cycle, and acetylcholine synthesis. The enzyme's activity is regulated by feedback inhibition by CoA and its thioesters.
 
 This EC classification places the protein in the transferase class, specifically as a kinase that phosphorylates pantothenate (vitamin B5) using ATP as the phosphate donor.
-",,,,,
+",Pantothenate kinase,oui,alignement,oui,Name can also be just Pantothenate kinase
 181,"
 The protein sequence corresponds to LpxA (Acyl-[acyl-carrier-protein]--UDP-N-acetylglucosamine O-acyltransferase) from Escherichia coli, with EC number 2.3.1.129.
 
@@ -4020,7 +4020,7 @@ For this acyltransferase enzyme (EC 2.3.1.129), the specific acceptor molecule i
 - The reaction is: (3R)-hydroxyacyl-[ACP] + UDP-N-acetyl-α-D-glucosamine → UDP-3-O-[(3R)-3-hydroxyacyl]-N-acetyl-α-D-glucosamine + holo-[ACP]
 - This is the first committed step in lipid A biosynthesis, which is essential for outer membrane formation in Gram-negative bacteria.
 - The enzyme shows specificity for both the acyl donor (R-3-hydroxyacyl-ACP) and the acceptor (UDP-N-acetylglucosamine), with variations in acyl chain length specificity among different bacterial species.
-",,,,,
+",LpxA (Acyl-[acyl-carrier-protein]--UDP-N-acetylglucosamine O-acyltransferase),oui,aucune,non,
 182,"
 The protein sequence provided corresponds to **Magnesium-dependent phosphatase 1 (MDP1)** from Homo sapiens (UniProt ID: Q86V88). Based on its enzyme classification and functional characterization:
 
@@ -4049,7 +4049,7 @@ The protein sequence provided corresponds to **Magnesium-dependent phosphatase 1
    - Magnesium-dependent activity is essential for its catalytic function
 
 **In summary:** Magnesium-dependent phosphatase 1 transfers **phosphate groups** from phosphorylated tyrosine residues on proteins to water molecules during dephosphorylation reactions, playing a crucial role in cellular signaling regulation.
-",,,,,
+",Magnesium-dependent phosphatase 1,oui,site_actif,oui,
 185,"
 The protein sequence corresponds to **Alanine--tRNA ligase**, also known as **Alanyl-tRNA synthetase (AlaRS)**.
 
@@ -4080,7 +4080,7 @@ ATP + L-alanine + tRNA(Ala) ⇌ AMP + diphosphate + L-alanyl-tRNA(Ala)
 - Contains ATP-binding motifs (GGGNAG at position 192) typical of ligases
 
 This enzyme is essential for protein synthesis and belongs to the ligase class, specifically catalyzing the formation of carbon-oxygen bonds between alanine and its cognate tRNA.
-",,,,,
+",Alanine--tRNA ligase,oui,alignement,oui,also known as **Alanyl-tRNA synthetase
 187,"
 The protein sequence provided corresponds to a fragment of **Sensor histidine kinase DesK** from *Bacillus subtilis* (UniProt accession: O34757).
 
@@ -4102,7 +4102,7 @@ The protein sequence provided corresponds to a fragment of **Sensor histidine ki
 - DesK specifically regulates membrane fluidity homeostasis in response to cold temperatures in *Bacillus subtilis*
 
 In summary, this sequence characterizes a **histidine kinase enzyme** belonging to the two-component signal transduction system family, specifically involved in environmental sensing and adaptation in bacteria.
-",,,,,
+",Sensor histidine kinase DesK,oui,aucune,non,
 188,"
 Based on the analysis of the protein sequence and database queries, the enzyme is Protein disulfide-isomerase A4 (PDIA4) with EC number 5.3.4.1.
 
@@ -4128,7 +4128,7 @@ The enzyme plays a crucial role in protein folding in the endoplasmic reticulum 
 - Contains redox-active cysteine residues in CXXC motifs
 - Functions as both an oxidase (forming disulfide bonds) and a reductase (breaking disulfide bonds)
 - Essential for proper protein folding and quality control in the endoplasmic reticulum
-",,,,,
+",Protein disulfide-isomerase A4,oui,aucune,non,
 189,"
 Based on my analysis of the protein sequence and database queries, here are the specific donor molecules for this enzyme:
 
@@ -4162,7 +4162,7 @@ This enzyme is part of the ubiquitin-proteasome system and plays a crucial role 
 - Regulation of various metabolic processes
 
 The donor specificity is highly conserved across species, with the thioester-linked ubiquitin on E2 enzymes being the key activated donor molecule for downstream ubiquitination reactions.
-",,,,,
+",Ubiquitin-conjugating enzyme E2-34 kDa,oui,aucune,non,
 191,"
 This protein sequence corresponds to a **Low molecular weight protein-tyrosine-phosphatase YfkJ** (EC 3.1.3.48) from *Bacillus subtilis*. 
 
@@ -4184,7 +4184,7 @@ The enzyme removes phosphate groups from tyrosine-phosphorylated proteins throug
 4. The reaction transfers phosphate from phosphotyrosine to water, making it a dephosphorylation reaction
 
 Therefore, this enzyme transfers **phosphate groups** from tyrosine-phosphorylated proteins to water molecules during dephosphorylation.
-",,,,,
+",Low molecular weight protein-tyrosine-phosphatase YfkJ,oui,alignement,oui,
 192,"
 Based on my analysis of the protein sequence and database searches, I have identified the enzyme and its reaction components:
 
@@ -4212,7 +4212,7 @@ The reaction occurs in two steps:
 2. **Transfer step:** Trp-AMP + tRNA<sup>Trp</sup> → L-tryptophyl-tRNA<sup>Trp</sup> + AMP
 
 This enzyme belongs to the class I aminoacyl-tRNA synthetases and plays a crucial role in protein synthesis by ensuring the correct attachment of tryptophan to its cognate tRNA.
-",,,,,
+",Tryptophanyl-tRNA synthetase,oui,aucune,non,also known as Tryptophan--tRNA ligase
 193,"
 The protein sequence encodes **ADP-ribosyl cyclase/cyclic ADP-ribose hydrolase 2**, also known as **BST1** or **CD157**. This is a **dual-function enzyme** with the EC number **3.2.2.6**.
 
@@ -4240,7 +4240,7 @@ The protein sequence encodes **ADP-ribosyl cyclase/cyclic ADP-ribose hydrolase 2
 - Molecular weight: ~35.7 kDa
 
 This enzyme is part of the ADP-ribosyl cyclase family and plays crucial roles in calcium-mediated signaling pathways throughout the body.
-",,,,,
+",ADP-ribosyl cyclase/cyclic ADP-ribose hydrolase 2,oui,aucune,non,also known as **BST1** or **CD157**
 195,"
 The protein sequence corresponds to anionic peroxidase from Raphanus sativus (radish) with EC number 1.11.1.7 (donor:hydrogen peroxide oxidoreductase). The enzymatic reaction involves the following donors and acceptors:
 
@@ -4257,7 +4257,7 @@ The protein sequence corresponds to anionic peroxidase from Raphanus sativus (ra
 2 phenolic donor + H₂O₂ → 2 phenolic radical donor + 2 H₂O
 
 The protein uses heme b as a cofactor and binds calcium ions. The specific donors vary depending on the substrate specificity of the enzyme, but the common mechanism involves oxidation of electron‑donating phenolic substrates coupled with reduction of hydrogen peroxide.
-",,,,,
+",anionic peroxidase from Raphanus sativus,oui,aucune,non,
 196,"
 The provided protein sequence corresponds to human Superoxide dismutase [Cu-Zn] (SOD1), which is classified as EC 1.15.1.1. This enzyme is an oxidoreductase that catalyzes the dismutation of superoxide radicals.
 
@@ -4295,7 +4295,7 @@ Superoxide dismutase is a critical antioxidant enzyme that protects cells from o
 - BLAST analysis shows 100% identity with human SOD1 (PDB: 5YTO_A)
 - UniProt entry P00441 confirms EC number 1.15.1.1
 - The reaction is well-characterized in biochemical literature as a disproportionation reaction involving electron transfer between superoxide molecules
-",,,,,
+",human Superoxide dismutase,oui,alignement,oui,
 197,"
 Based on comprehensive analysis of the protein sequence and database searches, this enzyme is identified as **Peptidyl-tRNA hydrolase** with EC number **3.1.1.29**.
 
@@ -4336,7 +4336,7 @@ Based on comprehensive analysis of the protein sequence and database searches, t
 - PTH (gene name in bacteria)
 
 This enzyme plays a critical role in quality control during protein synthesis by recycling tRNAs from aborted translation products, ensuring efficient protein synthesis and cell viability.
-",,,,,
+",Peptidyl-tRNA hydrolase,oui,aucune,non,
 198,"
 The protein sequence corresponds to Na(+)-translocating NADH-quinone reductase subunit E (also known as NQR complex subunit E), which is part of the Na(+)-translocating NADH:ubiquinone reductase complex. This enzyme complex has the EC number **7.2.1.1**.
 
@@ -4347,7 +4347,7 @@ The protein sequence corresponds to Na(+)-translocating NADH-quinone reductase s
 - **Enzyme**: Na(+)-translocating NADH:ubiquinone reductase
 
 The enzyme catalyzes the reaction: NADH + H⁺ + ubiquinone + n Na⁺(in) = NAD⁺ + ubiquinol + n Na⁺(out), coupling electron transfer from NADH to ubiquinone with sodium ion translocation across the membrane.
-",,,,,
+",Na(+)-translocating NADH-quinone reductase subunit E,oui,aucune,non,also known as NQR complex subunit E
 199,"
 The protein sequence ""GPGSEFSQCLSTLVRPVFGELKEKHKQSGGSVGALEELENAFSLAEESCPGISDKLMVHLVERVQRFSHNRNHLTSTR"" corresponds to **Serine/threonine-protein kinase 25 (STK25)** from *Homo sapiens*.
 
@@ -4370,7 +4370,7 @@ The protein sequence ""GPGSEFSQCLSTLVRPVFGELKEKHKQSGGSVGALEELENAFSLAEESCPGISDKLM
 **Biological Context**: STK25 is a STE20-type kinase involved in cellular stress response, protein transport regulation, cell adhesion, polarity complexes, and is part of the striatin-interacting phosphatase and kinase (STRIPAK) complexes. It requires Mg²⁺ as a cofactor and localizes to the Golgi apparatus.
 
 Therefore, the enzymatic activity of this protein is classified under EC 2.7.11.1 as a serine/threonine-protein kinase.
-",,,,,
+",Serine/threonine-protein kinase 25,oui,alignement,oui,
 202,"
 This enzyme is a DNA-directed DNA polymerase (EC 2.7.7.7). As a transferase in class 2.7 (transferring phosphorus-containing groups), it specifically transfers:
 
@@ -4384,7 +4384,7 @@ This enzyme is a DNA-directed DNA polymerase (EC 2.7.7.7). As a transferase in c
    - The reaction releases **pyrophosphate** (diphosphate) as a byproduct.
 
 In summary, this DNA polymerase enzyme transfers deoxyribonucleotidyl groups from deoxyribonucleoside triphosphates to extend DNA chains during DNA replication and repair.
-",,,,,
+",DNA-directed DNA polymerase,oui,aucune,non,
 203,"
 The protein sequence corresponds to an **FMN-dependent NADH-azoreductase** with the following catalytic properties:
 
@@ -4433,7 +4433,7 @@ The protein sequence corresponds to an **FMN-dependent NADH-azoreductase** with 
 - Characteristic azoreductase type 1 family motifs
 
 In summary, this enzyme is a **FMN-dependent NADH-azoreductase** that catalyzes the reduction of azo dyes and quinones using NADH as electron donor, with FMN as an essential redox cofactor. Its primary biological role is in detoxification and bioremediation processes.
-",,,,,
+",FMN-dependent NADH-azoreductase,oui,aucune,non,
 204,"
 The protein sequence corresponds to a Peptide methionine sulfoxide reductase MsrA/MsrB from Neisseria gonorrhoeae. This enzyme has dual catalytic activities with the following EC number classifications:
 
@@ -4459,7 +4459,7 @@ The protein sequence corresponds to a Peptide methionine sulfoxide reductase Msr
    - EC 1.8.4.12 reduces the R-epimer of methionine sulfoxide
 
 This bifunctional enzyme plays a crucial role in protein repair by reducing oxidized methionine residues back to methionine, using thioredoxin as the electron donor.
-",,,,,
+",Peptide methionine sulfoxide reductase MsrA/MsrB,oui,aucune,non,
 205,"
 The protein sequence corresponds to Baculoviral IAP repeat-containing protein 2 (BIRC2), also known as cellular inhibitor of apoptosis 1 (cIAP1), which is classified as EC 2.3.2.27 - a RING-type E3 ubiquitin transferase.
 
@@ -4498,7 +4498,7 @@ The protein sequence corresponds to Baculoviral IAP repeat-containing protein 2 
    - **Cell cycle**: Ubiquitination of MXD1/MAD1 affects cell proliferation
 
 **Enzyme Classification:** EC 2.3.2.27 (RING-type E3 ubiquitin transferase) - Transferases → Acyltransferases → Aminoacyltransferases → Ubiquitin-protein ligase.
-",,,,,
+",Baculoviral IAP repeat-containing protein 2,oui,aucune,non,also known as cellular inhibitor of apoptosis 1
 206,"
 The protein sequence provided corresponds to Chlorella dUTPase (deoxyuridine triphosphatase). This enzyme is classified under the Enzyme Commission (EC) system as:
 
@@ -4525,7 +4525,7 @@ dUTPase catalyzes the Mg²⁺-dependent hydrolysis of dUTP to dUMP and diphospha
 4. The protein is 146 amino acids long, consistent with typical dUTPase enzymes
 
 This enzyme plays a crucial role in DNA metabolism by preventing uracil incorporation into DNA and providing precursors for thymidine nucleotide synthesis.
-",,,,,
+",Chlorella dUTPase,oui,alignement,oui,also name ok : deoxyuridine triphosphatase
 207,"
 The protein is identified as **Serine--tRNA ligase** (also known as seryl-tRNA synthetase) from *Escherichia coli*.
 
@@ -4544,7 +4544,7 @@ The protein is identified as **Serine--tRNA ligase** (also known as seryl-tRNA s
 - Plays a crucial role in protein biosynthesis by charging tRNA molecules with their corresponding amino acids
 
 **Biological Role:** The enzyme is essential for translation by providing charged seryl-tRNA for both standard protein synthesis and selenocysteine incorporation (via seryl-tRNA(Sec)).
-",,,,,
+",Serine--tRNA ligase,oui,domaine,oui,also known as seryl-tRNA synthetase
 208,"
 The protein sequence corresponds to the West Nile virus NS3 serine protease. Based on the enzymatic classification, this protein has the EC number: **3.4.21.91**
 
@@ -4555,7 +4555,7 @@ The protein sequence corresponds to the West Nile virus NS3 serine protease. Bas
 - **EC 3.4.21.91**: Flavivirus NS3 protease (specific serine endopeptidase)
 
 This enzyme is a trypsin-like serine protease with a catalytic triad consisting of His51, Asp75, and Ser135. It requires the NS2B cofactor for activation and plays a crucial role in cleaving the viral polyprotein during West Nile virus replication.
-",,,,,
+",West Nile virus NS3 serine protease,oui,aucune,non,
 209,"
 Based on comprehensive bioinformatics analysis, the protein sequence provided is identified as **Serine endoprotease DegS** from *Escherichia coli*.
 
@@ -4583,7 +4583,7 @@ DegS is an allosterically regulated serine protease that monitors outer membrane
 As a serine protease, DegS employs a catalytic triad (typically Ser-His-Asp) to hydrolyze peptide bonds through nucleophilic attack by the serine residue.
 
 This enzyme plays a crucial role in bacterial stress response and is essential for *E. coli* viability under conditions of envelope stress.
-",,,,,
+",Serine endoprotease DegS,oui,alignement,oui,
 212,"
 Based on comprehensive analysis of the protein sequence MDESLEHQTQTHDQESEIVTEGSAVVHSEPSQEGNVPPKVDSEAEVLDEKVSKQIIKEGHGSKPSKYSTCFLHYRAWTKNSQHKFEDTWHEQQPIELVLGKEKKELAGLAIGVASMKSGERALVHVGWELAYGKEGNFSFPNVPPMADLLYEVEVIGFDETKEGKARSDMTVEERIGAAD, this enzyme is **AtFKBP42 (TWISTED DWARF1/TWD1)** from Arabidopsis thaliana with EC number **5.2.1.8** (peptidyl-prolyl cis-trans isomerase).
 
@@ -4623,4 +4623,4 @@ Based on comprehensive analysis of the protein sequence MDESLEHQTQTHDQESEIVTEGSA
 
 ## Biological Significance:
 AtFKBP42 serves as a critical **integrator node** between two major plant hormonal pathways (auxin and brassinosteroid signaling), coordinating growth and development processes through its chaperone function for multispecific ABC transporters. Its role in stabilizing transporter proteins on membranes represents a dynamic regulatory mechanism for controlling hormone transport and signaling in plants.
-",,,,,
+",AtFKBP42,oui,aucune,non,Complete name with (TWISTED DWARF1/TWD1)
