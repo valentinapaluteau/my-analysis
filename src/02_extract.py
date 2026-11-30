@@ -467,6 +467,11 @@ def write_csv(lines: list[dict]) -> None:
 # Principal
 # --------------------------------------------------------------------------- #
 def main() -> None:
+    # Sortie écrite ligne par ligne même quand stdout part dans un fichier.
+    # Sans cela, Python bufferise par blocs (~8 Ko) et le log reste vide pendant
+    # des dizaines de minutes, alors que le JSONL est déjà à jour.
+    sys.stdout.reconfigure(line_buffering=True)
+
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--execute", action="store_true", help="appeler réellement le modèle")
     parser.add_argument("--limit", type=int, default=None, help="ne traiter que N textes")

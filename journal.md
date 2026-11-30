@@ -702,3 +702,25 @@ Commande exécutée par l'annotatrice :
   celle du lancement, chaque ligne du JSONL porte son horodatage UTC, aucune mise à jour
   en cours de route.
 - **Aucune extraction supplémentaire lancée par l'agent.** `data/raw/` intact.
+
+## 2026-11-30 (suite) — Lancement des 207 restants
+
+- **Lancement par l'annotatrice** vers **21:09:58 UTC** (22:09 heure locale), commande :
+  `nohup caffeinate -i ~/.local/bin/uv run python src/02_extract.py --execute > data/derived/extraction_run.log 2>&1 &`
+- **Processus confirmé vivant** : PID 12004 (`uv run`), 12005 (`caffeinate`), 12006
+  (Python du venv). `pgrep -fl "02_extract.py"` les retrouve.
+- **Le log d'exécution était vide au démarrage.** Cause : Python bufferise `stdout` par
+  blocs (~8 Ko) quand la sortie est redirigée vers un fichier. Ce n'était **pas** un
+  échec : le **JSONL** est écrit et `fsync` après chaque appel. Vérifié :
+  `data/derived/extractions_raw.jsonl` contenait déjà la ligne du **row 6**,
+  `status = ok`, `2026-11-30T21:11:02Z`, latence **64,0 s**.
+- **Correction du script** : `sys.stdout.reconfigure(line_buffering=True)` au début de
+  `main()`, pour que les prochains lancements écrivent le log ligne par ligne. Le
+  lancement en cours a démarré avant ce réglage : son log se remplira par blocs, puis
+  complètement à la fin.
+- **Débit observé** : rows 4, 5 et 6 → 59,5 s, 30,7 s et 64,0 s. Estimation révisée pour
+  les 207 restants : **2 h 30 à 3 h 30**, donc fin entre 23:40 UTC et 00:40 UTC.
+  `plan.md` est à jour ; la date de référence reste celle du lancement (2026-11-30 UTC).
+- **Surveillance recommandée** : `wc -l data/derived/extractions_raw.jsonl` (doit passer
+  de 6 à 212), et non `tail` du log, vide par intermittence.
+- **Aucune intervention sur le processus.** `data/raw/` intact.

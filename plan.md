@@ -152,8 +152,12 @@ Contraintes :
      le modèle pourrait inventer un code. **Critère d'arrêt** : si le code extrait n'est
      pas écrit dans le texte, arrêt et révision du prompt avant tout lancement complet.
   3. **207 textes restants**, la nuit, avec `caffeinate -i` et `nohup`.
-- **Débit observé** : ≈ 3 jetons/s, 31–39 s par texte une fois le modèle chargé (49 s de
-  chargement initial) → **2 h à 2 h 30** pour les 207 restants.
+- **Débit observé** : ≈ 3 jetons/s, **31 à 64 s par texte** une fois le modèle chargé
+  (49 s de chargement initial) → **2 h 30 à 3 h 30** pour les 207 restants. Le log
+  d'exécution peut rester vide un moment : Python bufferise sa sortie quand elle est
+  redirigée. Le **JSONL fait foi** (écrit et `fsync` après chaque appel) ; le script est
+  réglé en sortie ligne par ligne depuis le 2026-11-30, mais le lancement en cours a
+  démarré avant ce réglage.
 - **Commande de lancement complet** :
   `nohup caffeinate -i uv run python src/02_extract.py --execute > data/derived/extraction_run.log 2>&1 &`
 - **Date** : le lancement complet a lieu le **2026-11-30 vers 21:10 UTC** (22:10 heure
