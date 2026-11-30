@@ -609,3 +609,36 @@ corrections exécutés dans la foulée, entrée rédigée le 2026-11-30.
   - journal/reprise testés en dossier temporaire : 2 `row_id` réussis sur 3 lignes,
     CSV correct, refus d'un template et d'un digest différents.
 - **Aucune extraction lancée.** `data/raw/` intact, `extractions_raw.jsonl` inexistant.
+
+## 2026-11-30 (suite) — Essai sur 3 textes : 3/3, aucune erreur technique
+
+Accord explicite de l'annotatrice obtenu. Commande exécutée par elle :
+
+    cd /Users/valentina/my-analysis
+    caffeinate -i ~/.local/bin/uv run python src/02_extract.py --execute --limit 3
+
+**Bilan affiché : 3 réussi(s), 0 échec(s), 2,5 min.**
+
+- Digest et version vérifiés à chaque ligne : `f38aa0c5…` et Ollama `0.40.19`.
+- Sorties brutes : JSON propre, **sans fences, sans texte de raisonnement**, `done_reason = stop`.
+- `eval_count` : 124, 114, 95 jetons ; `prompt_eval_count` : 994, 783, 1020.
+- Latences : **81,1 s** (dont 49,0 s de chargement du modèle), puis **39,4 s** et **31,1 s**.
+  Débit observé ≈ 3 jetons/s → 209 textes restants ≈ **2 h à 2 h 30**.
+
+| row | label | code extrait | nom extrait | preuve extraite | verdict |
+|---|---|---|---|---|---|
+| 1 | EC2.7.13.3 | 2.7.13.3 | histidine kinase | alignement | **exact** (4/4) |
+| 2 | EC4.3.2.2 | 4.3.2.2 | adenylosuccinate lyase | aucune | **exact** (4/4) |
+| 3 | EC3.2.1.14 | 3.2.1.14 | chitinase | alignement | **exact** (4/4) |
+
+Comparaison faite **après** l'écriture du JSONL, donc sans influence sur l'extraction.
+
+**Pourquoi ce 3/3 ne prouve presque rien, et doit être dit ainsi** : les trois textes
+sont des cas **faciles** — code EC écrit en clair, nom écrit en clair, section
+« Evidence » explicite. Les 17 textes **sans code explicite**, qui sont le cœur du test,
+ne sont pas couverts. 3/3 sur 3 cas faciles n'est pas un résultat : c'est une
+vérification que la plomberie fonctionne. Le seul point encourageant est technique :
+pas de raisonnement parasite, pas de JSON invalide, pas d'invention visible.
+
+Prochain contrôle proposé avant les 207 restants : 2 textes de plus, dont **row 5**, qui
+est **sans code explicite** — c'est le cas où le modèle pourrait inventer un code.

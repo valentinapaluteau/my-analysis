@@ -1,0 +1,4 @@
+row_id,code_ec,classe_ec,nom_enzyme,type_preuve,multi_label_detecte,parse_ok,parse_flags,attempts,latency_s,timestamp_utc,model,digest,ollama_version,prompt_template_sha256
+1,2.7.13.3,2,histidine kinase,alignement,0,1,,1,81.1,2026-11-30T20:55:05Z,gpt-oss:20b,f38aa0c53da5f8c49d08c43a99df24ff53167fe68e24664a7777288e7656fdfe,0.40.19,7e97e2721f159f80a9ac4ffab4c1f8aba24a9440a841b4861c69b27ae9ec9138
+2,4.3.2.2,4,adenylosuccinate lyase,aucune,0,1,,1,39.4,2026-11-30T20:55:45Z,gpt-oss:20b,f38aa0c53da5f8c49d08c43a99df24ff53167fe68e24664a7777288e7656fdfe,0.40.19,7e97e2721f159f80a9ac4ffab4c1f8aba24a9440a841b4861c69b27ae9ec9138
+3,3.2.1.14,3,chitinase,alignement,0,1,,1,31.1,2026-11-30T20:56:16Z,gpt-oss:20b,f38aa0c53da5f8c49d08c43a99df24ff53167fe68e24664a7777288e7656fdfe,0.40.19,7e97e2721f159f80a9ac4ffab4c1f8aba24a9440a841b4861c69b27ae9ec9138
