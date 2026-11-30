@@ -1,7 +1,10 @@
 # Codebook — annotation manuelle
 
-Ce document définit comment remplir la feuille d'annotation
-`data/derived/manual_annotation.csv`. Il ne remplace pas `plan.md` : en cas de
+Ce document définit comment remplir les feuilles d'annotation
+`data/derived/manual_annotation.csv` (40 textes) et
+`data/derived/manual_annotation_160.csv` (160 textes), fusionnées en
+`data/derived/manual_annotation_200.csv`. Les règles sont **identiques** pour les deux
+feuilles ; seule la feuille change. Il ne remplace pas `plan.md` : en cas de
 contradiction, `plan.md` fait foi.
 
 ## 1. Objectif
@@ -16,8 +19,10 @@ L'annotation sert ensuite à mesurer l'exactitude de l'extraction automatique.
 
 ## 2. Échantillon
 
-- **40 textes** : les 17 enregistrements sans code EC explicite + 23 tirés parmi les 195
-  qui en ont un (tirage stratifié, graine fixée, `05_sample.py`).
+- **200 textes** (brief, page 3) : les **17** enregistrements sans code EC explicite, tous
+  inclus, + **183** parmi les 195 qui en ont un. Tirage en deux temps : 40 textes par
+  `05_sample.py` (17 + 23), puis 160 par `08_sample_160.py` (parmi les 172 restants).
+  12 enregistrements avec code restent hors échantillon.
 - **6 `row_id` forcés** : 2, 5, 8, 9, 10, 12 (déjà réservés à l'annotation).
 - L'échantillon est volontairement **non représentatif** (les cas sans code sont
   sur-représentés) : tout taux global doit être repondéré (voir `plan.md`).
@@ -53,9 +58,12 @@ Seules les différences listées ci-dessous sont tolérées.
 
 ### 6.1 Différences tolérées
 
-1. **Casse** — première lettre ou mot entier (`Histidine Kinase` ≡ `histidine kinase`).
-2. **Tirets** — un tiret en plus ou en moins (`protein-histidine kinase` ≡
-   `protein histidine kinase`).
+1. **Casse** — peu importe la casse, sur une lettre comme sur le nom entier
+   (`Histidine Kinase` ≡ `histidine kinase` ≡ `HISTIDINE KINASE`).
+2. **Ponctuation** — peu importe : tirets, virgules, barres obliques, points et espaces
+   sont **équivalents** (`1,4-beta-xylanase` ≡ `1-4-beta xylanase` ≡
+   `1/4 beta xylanase`). Un tiret, une virgule ou une barre oblique en plus ou en moins
+   ne rendent jamais un nom incorrect.
 3. **Mot `protein` / `protéine`** — présent ou absent, c'est pareil
    (`histidine kinase` ≡ `histidine protein kinase`).
 4. **Article initial `The`** — `The Kinase` ≡ `Kinase` ; `the` / `a` / `an` en tête
@@ -73,6 +81,10 @@ Seules les différences listées ci-dessous sont tolérées.
    Si la référence contient `(…)`, la forme **sans la parenthèse** est aussi acceptée
    (c'est le premier terme) : `mRNA capping enzyme large subunit (E1)` ≡
    `mRNA capping enzyme large subunit` ≡ `E1`.
+   **Plusieurs alias = plusieurs réponses acceptées**, toutes également correctes :
+   le but est de laisser au modèle toutes les formes que le texte autorise, pas de
+   l'enfermer dans une seule. Un alias n'est **pas** le nom retenu pour l'annotation :
+   l'accepter ne change jamais `nom_enzyme_ref`.
 6. **Fusion de protéines** — l'annotation contient **toute la fusion** ; les séparateurs
    `,` / `and` / `And` / `AND` / `-` / `/` sont équivalents et **tous les composants
    sont requis**. Ex. `TNNI3K and FPGT` ≡ `TNNI3K, FPGT` ≡ `TNNI3K-FPGT` ;
@@ -108,11 +120,14 @@ Seules les différences listées ci-dessous sont tolérées.
 
 ### 6.4 Normalisation appliquée
 
-minuscules → suppression des articles en tête → tirets remplacés par des espaces →
-suppression des jetons `protein`/`protéine` → comparaison des mots restants. Pour une
-fusion : comparaison de l'**ensemble** des composants, quel que soit l'ordre. Pour un
-alias : le nom extrait est comparé à la **référence + les alias de
-`name_aliases.csv`** ; toute autre forme reste incorrecte.
+minuscules (casse ignorée partout) → suppression des articles en tête → **toute
+ponctuation transformée en espace** (tirets, virgules, barres obliques, points,
+parenthèses) → suppression des jetons `protein`/`protéine` → comparaison des mots
+restants. Pour une fusion : comparaison de l'**ensemble** des composants, quel que soit
+l'ordre. Pour un alias : le nom extrait est comparé à la **référence + tous les alias de
+`name_aliases.csv`** de la ligne ; chaque alias est une réponse **également correcte**, et
+un nom qui correspond à l'un d'eux est correct même s'il ne correspond pas à la
+référence. Toute autre forme reste incorrecte.
 
 ## 7. Synonymes
 
@@ -131,17 +146,22 @@ versionnée, et appliquée de façon identique à tous les cas.
 ## 8. `type_preuve` — définition stricte
 
 Une **preuve** est un passage qui **relie explicitement un fait sur la séquence à la
-conclusion enzyme/EC**. Ce n'est ni un titre de section, ni une simple affirmation.
+conclusion enzyme/EC**. Ce n'est ni un titre de section, ni une simple affirmation, ni
+une description de mécanisme.
 
 ### 8.1 Comment la reconnaître : 3 questions
 
 | Question | Si « non » |
 |---|---|
 | 1. Est-ce un **fait sur cette séquence** ? (identité, domaine, motif, résidu, annotation, caractéristique) | ce n'est pas une preuve |
-| 2. Ce fait est-il **utilisé pour soutenir** l'identité de l'enzyme ou l'EC ? | ce n'est pas une preuve |
-| 3. Est-ce **spécifique à cette séquence** (et non une définition générale) ? | ce n'est pas une preuve |
+| 2. Ce fait est-il **utilisé pour soutenir** l'identité de l'enzyme ou de l'EC ? | ce n'est pas une preuve |
+| 3. Ce fait est-il observé **sur la séquence fournie** (et non une propriété générale de l'enzyme ou de sa famille) ? | ce n'est pas une preuve |
 
 **Preuve = oui aux 3 questions.**
+
+> **Les positions ne sont pas obligatoires.** Ce critère a été **explicitement abandonné**
+> (2026-11-24). Des coordonnées précisent le fait observé et aident pour Q3, mais elles
+> **ne compensent pas** l'absence de justification de l'identité (Q2).
 
 Les indices de la question 2 sont des **verbes ou connecteurs** :
 
@@ -149,7 +169,79 @@ Les indices de la question 2 sont des **verbes ou connecteurs** :
 - *is consistent with*, *characteristic of*, *which classifies it as* ;
 - *identified as*, *annotated as*, *matches*, *therefore*, *based on*.
 
-### 8.2 Les six types (français → anglais)
+### 8.2 Ordre d'application
+
+1. Vérifier **d'abord** qu'un passage passe les **trois** questions du §8.1.
+2. **Ensuite seulement**, appliquer la règle de la première preuve valide (§8.10).
+
+> **Erreur déjà commise** (2026-11-24, Q9SBR4) : appliquer l'ordre de lecture **avant** les
+> trois questions. La « première réponse » retenue n'était alors pas une preuve valide.
+
+### 8.3 Q2 — ce qui compte comme « lien explicite »
+
+Le texte doit relier le fait de séquence à l'identité de l'enzyme/EC par un **connecteur**
+de la liste du §8.1. Le lien peut porter sur l'**identité de l'enzyme** ou sur l'**EC** :
+il n'a pas besoin de justifier l'EC complet.
+
+**Ne suffisent pas :**
+
+- un fait simplement **listé** (liste de caractéristiques, « Structural Features »,
+  « Key evidence ») ;
+- un **titre de section** (« Key evidence », « Structural Domains Supporting Function »,
+  « Supporting Function », « Structural Basis ») : on examine le **contenu** du passage ;
+- une phrase qui **décrit ce que fait** le domaine ou le résidu (« contains the catalytic
+  core », « the mechanism involves Cys115 »). **Décrire le mécanisme ne justifie pas
+  l'identité** : « Cys115 forms a covalent intermediate » ou « Glu11/Asp20, proton
+  donor/acceptor » ne suffisent pas — le texte doit **utiliser** ces faits pour
+  identifier l'enzyme.
+
+**Suffit :** un connecteur **attaché à un fait précis**, même à l'intérieur d'une
+énumération.
+
+| Passage | Verdict |
+|---|---|
+| « Asp11 et Asp13, characteristic of phosphatases » | `site_actif`, oui |
+| « domaine classe II (132-363) characteristic… » | `domaine`, oui |
+| « The cysteine-rich motif in the sequence … forms part of a RING domain essential for E3 activity » | oui |
+
+« Characteristic » peut établir le lien **même sans** la formule « characteristic of »,
+lorsque la caractéristique est **concrète** : un domaine précisément nommé et attribué à
+la séquence, ou des résidus précis présentés comme caractéristiques d'une classe
+enzymatique.
+
+**Reste insuffisant :** une affirmation vague, même avec « typical » ou « characteristic »
+(« typical cellulase architecture » sans architecture décrite ; « characteristic family
+motifs » sans motif identifiable).
+
+### 8.4 Q1/Q3 — rattachement à cette séquence
+
+Le fait doit concerner **cette** séquence, pas la famille ni une autre espèce.
+
+**Exclus :**
+
+- « typical of the family », « conserved motif of the superfamily » (CX5R, Nudix, CXXC)
+  sans positions **ni** mention « in the sequence » ;
+- des résidus d'une **autre espèce** (His45 *E. coli*, Cys-87 « human enzymes », His20
+  « E. coli studies ») ;
+- une **appartenance simplement affirmée** : « belongs to the … family/superfamily »,
+  même accompagné d'un identifiant InterPro, ne démontre pas à lui seul comment la
+  séquence a été classée ;
+- un **nom d'enzyme qui contient un domaine** (« SH2 domain-containing… », « RING-type »
+  dans l'intitulé EC) : ce n'est pas un domaine repéré dans la séquence.
+
+Des coordonnées précises aident (Q3) mais **ne suffisent pas seules** : CDPK SK5 et OTU1
+ont été écartés faute de lien Q2, malgré des positions.
+
+### 8.5 Portée de la preuve : identité annoncée, ou classe seulement
+
+Le domaine doit soutenir **l'identité annoncée**, pas seulement une famille
+intermédiaire. Exemple écarté : pour Cex, « fold typical of GH10 family enzymes » — le
+texte ne faisait pas le lien avec l'identité Cex ni avec ses activités annoncées.
+
+En revanche, une preuve peut soutenir une **classe enzymatique** sans justifier l'EC
+complet. Exemple retenu : des résidus « characteristic of phosphatases ».
+
+### 8.6 Les six types (français → anglais)
 
 | Code CSV | Terme anglais | Ce que ça couvre |
 |---|---|---|
@@ -172,8 +264,9 @@ L'annotatrice a signalé avoir **hésité entre les deux dans les deux sens**.
 
 Règle de départage :
 
-- `site_actif` si le texte parle de **résidus catalytiques**, de **triade catalytique**,
-  de **mécanisme** ou de résidus directement impliqués dans la catalyse ;
+- `site_actif` si le texte parle de **résidus nucléophiles**, de **donneurs de proton**,
+  de **résidus catalytiques**, de **triade catalytique**, de **mécanisme** ou de résidus
+  directement impliqués dans la catalyse ;
 - `motif` si le texte parle de **motif**, de **signature** ou de **séquence conservée**
   sans rôle catalytique explicitement attribué ;
 - en cas de doute, retenir le **terme dominant du passage** et noter l'autre dans
@@ -183,32 +276,93 @@ Cette frontière étant instable, `plan.md` prévoit une **analyse de sensibilit
 fusionne `motif` et `site_actif` ; si les conclusions changent, le résultat est déclaré
 fragile.
 
-### 8.3 Ce qui n'est **pas** une preuve
+### 8.7 Correspondances PDB et annotations de base de données
+
+**Correspondances avec une structure PDB**
+
+- **Oui (`alignement`)** : « 100 % identity match to PDB… », « The protein matches PDB
+  entry… » **avec l'activité de la référence précisée**. Une correspondance explicite
+  peut compter **sans pourcentage**.
+- **Non** : un identifiant PDB simplement **cité entre parenthèses** comme référence
+  (5X0Z, 6Q99_A).
+- Une correspondance PDB est **toujours `alignement`**, jamais `autre`.
+
+**Annotations de base de données**
+
+- Une annotation UniProt / KEGG / InterPro / GO **générale** n'est pas une preuve : une
+  entrée qui « référence » l'EC, des termes GO ou une accession UniProt ne disent pas que
+  le fait a été trouvé dans **cette** séquence.
+- Une citation de base de données **n'est pas automatiquement** une preuve `autre`. Une
+  annotation qui répète la fonction, décrit les substrats, ou concerne les protéines
+  d'une espèce en général doit encore être **explicitement rattachée** à cette séquence
+  et à son identification.
+- Les formulations avec « may / likely » sont de la **spéculation** (§8.9).
+
+### 8.8 Composition, mécanisme et conclusions prudentes
+
+- **Composition explicitement diagnostique → `autre`, pas `motif`.** Exemple retenu :
+  « 16 cysteines […] characteristic of many fungal cellulases ». Un **décompte** n'est
+  pas une signature de séquence.
+- **Une conclusion prudente peut rester étayée.** « This fragment likely contains […]
+  catalytic domains responsible for […] activity » a été **accepté** lorsque le texte
+  l'attribuait explicitement à l'analyse du fragment fourni.
+- **Décrire le mécanisme ne suffit pas** à justifier l'identité (§8.3).
+
+### 8.9 Ce qui n'est **pas** une preuve
 
 - une **définition générale** (« Hydrolases are enzymes that… ») ;
-- une **répétition de la réponse** (« the EC number is 5.2.1.8 ») ;
+- une **répétition de la réponse** : l'EC annoncé, la **hiérarchie EC** (classe,
+  sous-classe) ;
 - une **description fonctionnelle non reliée** à la classification
   (« cleaves the amide bond… ») ;
-- des **statistiques de composition** non reliées à la conclusion
-  (« 95 amino acids », « high aromatic content ») ;
-- une **spéculation** (« suggests it may be… ») non rattachée à une conclusion
-  enzyme/EC.
+- l'**appartenance à une famille ou superfamille simplement listée** (TIM, GH10, T1A,
+  OTU, PL1, HAD, classes I/II/Ic…) ;
+- des **cofacteurs et ions** (zinc, cuivre, hème, Mg²⁺) **sans résidu précis** lié à
+  l'identité ;
+- des **données expérimentales** (Km, kcat, température/pH optimaux), des **références
+  bibliographiques** (PubMed, auteurs), des **substrats, produits ou mécanisme** ;
+- des **statistiques de composition** (longueur, glycosylation, % Ser/Thr, masse), le
+  **peptide signal**, les **ponts disulfure**, la **topologie**, la **localisation** ;
+- des **formules vagues** (« based on comprehensive analysis / database searches »,
+  « typical architecture ») ;
+- la **séquence d'entrée recopiée** dans le texte ;
+- une **spéculation** (« suggests it may be… », « may », « likely ») non rattachée à une
+  conclusion enzyme/EC.
 
-### 8.4 Plusieurs preuves : laquelle retenir ?
+### 8.10 Plusieurs preuves : laquelle retenir, et quel type ?
 
-- Retenir la **première citée dans l'ordre de lecture** (paragraphes puis phrases).
+- Appliquer **d'abord** les trois questions (§8.2), **puis** l'ordre de lecture.
+- Retenir la **première preuve valide** dans l'ordre de lecture (paragraphes puis
+  phrases).
 - Noter toutes les autres dans `notes`, avec leur catégorie.
 - Si une même phrase contient plusieurs types, retenir le **premier type nommé** et
-  noter les autres.
+  noter les autres. Exemple : BIRC2 — « cysteine-rich motif » avant « RING domain » →
+  `motif`.
+- **Motif ou site actif** : règle de départage détaillée au §8.6 (« Motif ou site
+  actif ? »).
 
-### 8.5 Cohérence `preuve_presente` / `type_preuve_ref`
+### 8.11 Notes
+
+`notes` doit contenir :
+
+- les **candidats écartés** avec la raison (« écarté car Q2 échoue », « non rattaché à
+  cette séquence ») ;
+- les **types secondaires** ;
+- les alias de nom, les hésitations et les cas litigieux.
+
+### 8.12 Codes CSV
+
+Toujours **en français** : `oui` / `non`, `alignement` (pas `alignment`),
+`site_actif` (pas `active site`), `aucune` (pas `none`).
+
+### 8.13 Cohérence `preuve_presente` / `type_preuve_ref`
 
 - `preuve_presente = oui` ⟺ `type_preuve_ref` ≠ `aucune`.
 - `preuve_presente = non` ⟺ `type_preuve_ref = aucune`.
 - `aucune` = le texte est complet et ne contient aucune preuve au sens strict.
   (On n'utilise **pas** `non trouvé` côté annotation : le texte est toujours lisible.)
 
-### 8.6 Exemples réels
+### 8.14 Exemples réels
 
 **row_id 10** — quatre preuves, dans l'ordre :
 
@@ -227,7 +381,38 @@ fragile.
 et la description fonctionnelle n'est pas présentée comme justification.
 
 → `preuve_presente = non`, `type_preuve_ref = aucune`,
-`notes = "observations de composition non reliées à l'EC ; description fonctionnelle non présentée comme preuve"`。
+`notes = "observations de composition non reliées à l'EC ; description fonctionnelle non présentée comme preuve"`.
+
+**Cas tranchés le 2026-11-24** (vérification des 200 annotations) :
+
+| Situation | Verdict | Type |
+|---|---|---|
+| « The protein matches PDB entry… », activité de la référence précisée | **preuve** | `alignement` |
+| Identifiant PDB cité seul entre parenthèses (5X0Z, 6Q99_A) | pas une preuve | — |
+| « Asp11 et Asp13, characteristic of phosphatases » | **preuve** (classe, pas EC complet) | `site_actif` |
+| « 16 cysteines […] characteristic of many fungal cellulases » | **preuve** | `autre` (pas `motif`) |
+| « belongs to the … family » + identifiant InterPro | pas une preuve | — |
+| « fold typical of GH10 family enzymes » (Cex), sans lien avec l'identité | pas une preuve | — |
+| « typical cellulase architecture » sans architecture décrite | pas une preuve | — |
+| « The cysteine-rich motif in the sequence … RING domain essential for E3 activity » | **preuve** | `motif` |
+| « This fragment likely contains […] catalytic domains responsible for […] activity », attribué au fragment fourni | **preuve** | `domaine` |
+| « Cys115 forms a covalent intermediate », « Glu11/Asp20, proton donor/acceptor » | pas une preuve (mécanisme seul) | — |
+
+### 8.15 Points ouverts (à trancher)
+
+Décisions prises **avant** la règle « un connecteur attaché à un fait précis suffit ».
+Elles restent `non` / `aucune` faute de positions ou de connecteur, mais peuvent être
+réexaminées pour harmonisation :
+
+- résidus catalytiques de la **TIM** ;
+- **CX5R** de PTPMT1 ;
+- motif **Nudix** (MTH1) ;
+- **CXXC** (PDIA4).
+
+Autre point : le domaine InterPro de **Q9SBR4**. Décision finale retenue : « non, simple
+appartenance » → ce texte pousse vers `motif`.
+
+Aucune de ces lignes n'est modifiée tant que la décision n'est pas explicite.
 
 ## 9. Cas particuliers
 
@@ -277,4 +462,4 @@ et la description fonctionnelle n'est pas présentée comme justification.
   `data/derived/manual_annotation_corrections.csv` ; les alias explicites sont dans
   `data/derived/name_aliases.csv`. Toute nouvelle incohérence doit être tranchée avant
   l'analyse.
-- **Aucune généralisation** au-delà des 40 textes annotés sans réserve explicite.
+- **Aucune généralisation** au-delà des 200 textes annotés sans réserve explicite.

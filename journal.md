@@ -273,3 +273,263 @@ Conclusion : les trois affirmations vérifiées sont exactes.
 - `data/README.md` mis à jour : nouvelles feuilles `manual_annotation_160.csv` et
   `manual_annotation_200.csv`.
 - **Aucune extraction lancée ; `data/raw/` non modifié.**
+
+## 2026-11-24 — Modèle d'extraction : `gpt-oss:20b` via Ollama (local)
+
+- **Décision de l'utilisatrice** : plus de clé API disponible → l'extraction se fera
+  **en local avec Ollama**, modèle **`gpt-oss:20b`**. Google AI Studio est abandonné.
+- **Vérification des options autorisées** (brief page 5, règle 1) : cinq modèles peuvent
+  toucher au dataset, mais le brief précise que les modèles gratuits d'OpenCode « only
+  work inside OpenCode » et qu'un script doit avoir **son propre modèle**. Il ne reste
+  donc que deux routes scriptables : **Ollama** ou **Google AI Studio**. Sans clé,
+  Ollama est la seule.
+- **Pourquoi Ollama est préférable ici** : aucune clé, aucun quota, aucun transfert
+  externe (les `solution` restent sur le laptop), poids **fixes** donc pas de
+  redirection silencieuse vers une version plus récente, et `options.seed` est supporté.
+- **Contrepartie** : ≈ 14 Go de disque et ≈ 13 Go de RAM sur une machine à 16 Go, donc
+  une exécution lente. À lancer **la nuit**, capot ouvert, sur secteur, sans autre
+  application lourde, avec `caffeinate -i` et `nohup` pour survivre à la fermeture de la
+  session. La reprise après interruption est prévue.
+- **État** : `ollama` **n'est pas installé** (absent du PATH et de `/Applications`,
+  vérifié le 2026-11-24). Préalable : installer Ollama, puis `ollama pull gpt-oss:20b`.
+  **Aucune installation n'a été lancée par l'agent.**
+- **Fichiers mis à jour** :
+  - `plan.md` : contraintes, tableau « Modèle d'extraction », étape `02_extract.py`,
+    limites (poids fixes, ressources, aucun transfert externe), décision n° 1, choix n° 10 ;
+  - `AGENTS.md` : modèle local, digest, pas de clé API, reprise au lieu des limites de
+    débit ;
+  - `data/README.md` : fichiers d'extraction décrits pour Ollama.
+- **Règles de gouvernance ajoutées le même jour** (demande de l'utilisatrice) :
+  - `.gitignore` : `.env`, `.env.*` (avant toute création de clé) ;
+  - `AGENTS.md` : lecture/écriture **uniquement dans le dossier projet** ; toute tâche
+    commence en **Plan**, aucune écriture dans le même tour que la proposition, passage
+    en **Build** seulement après accord explicite ;
+  - `mistakes.md` : deux entrées (lectures hors du dossier projet ; passage en Build
+    sans annonce).
+- **Commit initial** : `1f0dbf8`, 33 fichiers suivis. Vérifié : `.env` est bien ignoré
+  par git. Aucun remote GitHub, aucun Copilot connecté (étape optionnelle du brief).
+- **Aucune extraction lancée ; `data/raw/` non modifié.**
+
+## 2026-11-24 — Fin de la vérification des preuves : règles et refonte du §8
+
+- **État déclaré par l'utilisatrice** : la vérification des preuves est terminée sur les
+  **200 annotations**. Vérification du disque au 2026-11-24 :
+  `data/derived/manual_annotation.csv` = 40/40 lignes remplies (mtime 2026-11-23 10:04) ;
+  `data/derived/manual_annotation_160.csv` = **0/160 remplie** (mtime 2026-11-23 19:14).
+  La saisie des 160 se trouve donc **hors du dossier projet** (Numbers), comme les 40
+  précédentes. **La fusion attend l'export** ; aucune ligne n'est inventée.
+- **Erreur de méthode reconnue par l'annotatrice** : la règle de la « première preuve
+  dans l'ordre de lecture » avait été appliquée **avant** les trois questions
+  (cas Q9SBR4 : la première réponse retenue n'était pas une preuve valide). L'ordre est
+  désormais explicite dans le codebook.
+- **Règles ajoutées ou mises à jour** (toutes transcrites dans `codebook.md` §8) :
+  1. **Ordre d'application** : les 3 questions d'abord, l'ordre de lecture ensuite.
+  2. **Q2 — lien explicite** : un connecteur attaché à un fait précis suffit ; un fait
+     simplement listé, un titre de section, ou une description de mécanisme ne suffisent
+     pas. « Décrire le mécanisme ne justifie pas l'identité. »
+  3. **Q1/Q3 — rattachement à la séquence** : famille, superfamille, autre espèce et
+     appartenance simplement affirmée (même avec InterPro) sont exclus ; un nom d'enzyme
+     contenant un domaine n'est pas un domaine repéré dans la séquence.
+  4. **Positions non obligatoires** : critère **explicitement abandonné** ; les
+     coordonnées aident mais ne compensent pas l'absence de Q2.
+  5. **Affirmation vague** (« typical architecture », « characteristic family motifs »)
+     insuffisante même avec « typical » ou « characteristic ».
+  6. **Portée** : le domaine doit soutenir l'identité annoncée (Cex / GH10 écarté) ; une
+     preuve peut soutenir une **classe** sans justifier l'EC complet (résidus
+     « characteristic of phosphatases »).
+  7. **PDB** : correspondance explicite = `alignement`, avec ou sans pourcentage ; un ID
+     PDB cité seul entre parenthèses ne compte pas.
+  8. **Bases de données** : une annotation UniProt/KEGG/InterPro/GO générale n'est pas une
+     preuve et n'est pas automatiquement `autre`.
+  9. **Composition diagnostique** → `autre`, pas `motif` (« 16 cysteines […] »).
+  10. **Conclusion prudente** acceptée si le texte l'attribue explicitement au fragment
+      fourni.
+  11. **Choix du type** : résidus nucléophiles / donneurs de proton / catalytiques /
+      mécanisme → `site_actif` ; premier type nommé si plusieurs dans une phrase
+      (BIRC2 → `motif`).
+  12. **`notes`** : candidats écartés avec la raison, types secondaires.
+  13. **Codes CSV toujours en français** (`oui`/`non`, `alignement`, `site_actif`,
+      `aucune`).
+- **Restructuration de `codebook.md` §8** (15 sous-sections) : 8.1 trois questions,
+  8.2 ordre d'application, 8.3 Q2, 8.4 Q1/Q3, 8.5 portée, 8.6 six types, 8.7 PDB et bases
+  de données, 8.8 composition et conclusions prudentes, 8.9 exclusions, 8.10 plusieurs
+  preuves, 8.11 notes, 8.12 codes CSV, 8.13 cohérence, 8.14 exemples (dont un tableau de
+  dix cas tranchés le 2026-11-24), 8.15 points ouverts.
+- **Cohérence corrigée ailleurs dans le codebook** : §1 mentionne les deux feuilles,
+  §2 passe de 40 à **200** textes (17 + 183, tirage en deux temps), §11 parle des
+  **200** textes annotés. Une coquille (point final chinois) a été corrigée au §8.14.
+- **Points ouverts, non tranchés** (§8.15) : résidus catalytiques de la **TIM**, **CX5R**
+  de PTPMT1, motif **Nudix** (MTH1), **CXXC** (PDIA4) — décisions prises avant la règle
+  du connecteur, donc à réexaminer pour harmonisation ; et le domaine InterPro de
+  **Q9SBR4** (retenu « non, simple appartenance », ce qui pousse vers `motif`).
+  **Aucune ligne n'a été modifiée.**
+- `mistakes.md` : l'entrée du 2026-11-24 sur la question 3 est marquée **appliquée**, avec
+  le renvoi vers le §8.4.
+- **Aucune extraction lancée ; `data/raw/` non modifié.**
+
+## 2026-11-24 (soir) — Export des 160 annotations et fusion en 200
+
+- **Accès hors du dossier projet** (déclaré ici comme demandé) : lecture du fichier
+  `/Users/valentina/Documents/manual_annotation_160.numbers` **fourni par
+  l'utilisatrice**. Une **copie** a été faite dans le dossier temporaire approuvé
+  (`…/T/opencode/`), ouverte par **Numbers** via `osascript` et exportée en CSV. Le
+  fichier d'origine **n'a pas été modifié**. Copie conservée dans le projet :
+  `data/derived/manual_annotation_160_export.csv` (délimiteur `;`, 160 lignes,
+  296 809 octets).
+- **Constat** : `data/derived/manual_annotation_160.csv` est resté **vide sur le disque**
+  (0/160) ; la saisie n'existait que dans Numbers. Aucune valeur n'a donc été inventée :
+  tout vient de l'export.
+- **`src/10_merge_annotations.py`** (écrit puis exécuté) :
+  `~/.local/bin/uv run python src/10_merge_annotations.py`.
+  Il importe les fonctions de `07_import_annotations.py` (normalisation, corrections,
+  alias, drapeaux) au lieu de les recopier, et reprend `solution` du JSON brut.
+- **Contrôles bloquants, tous passés** :
+  - 212 enregistrements chargés ; 200 `row_id` dans l'échantillon (40 + 160) ;
+  - 40 + 160 lignes lues dans les deux exports ; aucun `row_id` dupliqué, **aucun
+    chevauchement** entre les deux lots ;
+  - l'union des `row_id` est **exactement** celle de `05_sample.csv` +
+    `08_sample_160.csv` (aucun manquant, aucun en trop) ;
+  - 3 corrections et 46 alias chargés, tous sur des `row_id` de l'échantillon ;
+  - **0 valeur non reconnue** (aucun arrêt) ;
+  - **non-régression** : les 40 lignes de `manual_annotation_200.csv` sont identiques
+    aux 40 de `manual_annotation.csv` sur les 6 colonnes (0 différence) et leurs
+    drapeaux sont inchangés.
+- **Sorties** : `data/derived/manual_annotation_200.csv` (200 lignes),
+  `results/10_annotation_audit.csv`, `results/10_annotation_counts.csv`.
+- **Comptages (200 lignes)** : `nom_present` oui=199 / non=1 ; `preuve_presente`
+  oui=110 / non=90 ; `type_preuve_ref` alignement=75, aucune=90, autre=12, domaine=11,
+  motif=9, site_actif=3. Par strate : avec code n=183 (preuve oui=96, non=87), sans code
+  n=17 (preuve oui=14, non=3). `multi_label` : 13 lignes.
+- Par lot : lot 40 (n=40) preuve oui=29 / non=11, aucune=11, alignement=11, autre=7,
+  motif=6, domaine=4, site_actif=1 ; lot 160 (n=160) preuve oui=81 / non=79,
+  aucune=79, alignement=64, domaine=7, autre=5, motif=3, site_actif=2.
+- **Cohérence interne** : `preuve_presente=non` (90) et `type_preuve_ref=aucune` (90)
+  coïncident exactement ; aucun drapeau de contradiction
+  (`oui`+`aucune` ou `non`+autre type).
+- **Drapeaux** : 54 lignes, dont **53 × `alias_non_recensé`** (lot 160 : `notes` non
+  vides, alias non recensé) et **1 × `fusion`** (row 194, lot 40, drapeau préexistant).
+  Le drapeau `alias_non_recensé` **sous-estime l'exactitude des noms** tant que les
+  alias des 160 ne sont pas dans `name_aliases.csv` ; aucune correction n'a été faite
+  d'office, l'étape est proposée séparément.
+- **`data/README.md`** : sections ajoutées ou mises à jour pour
+  `manual_annotation_160_export.csv`, `manual_annotation_200.csv` (plus « à produire »)
+  et la limite des alias (40 seulement).
+- **Aucune extraction lancée ; `data/raw/` non modifié.** Tout ce qui suit `1f0dbf8`
+  reste **non commité**.
+
+## 2026-11-24 (soir, suite) — Feuille 160 remplie, alias candidats, contrôle entre lots
+
+**Vérification de concordance avec `plan.md` avant d'écrire.** Le brief (page 3, cité dans
+`plan.md` §« Taille de l'échantillon annoté ») demande 200 textes annotés à la main avant
+toute sortie de modèle : c'est le cas. Trois points de `plan.md` ne correspondent pas à
+l'état réel, **aucun n'a été modifié sans accord** :
+
+1. §« Analyses prévues » réserve les numéros `11_interpreting.py`, `12_ceiling.py`,
+   `13_figures.py` ; le choix d'analyse 22 parle lui de `08_interpreting.py`,
+   `09_ceiling.py`, `10_figures.py`. **`plan.md` se contredit sur la numérotation.**
+   Conséquence appliquée : les nouveaux scripts sont nommés **`10b_`** et **`10c_`** pour
+   ne prendre aucun numéro réservé.
+2. §« Tâche d'extraction » dit encore « retenir la **première citée** », alors que le
+   `codebook.md` §8.2 impose les **trois questions d'abord**. À aligner.
+3. §« Traitement des réponses non trouvé » et §« Limites » parlent encore des **40**
+   textes annotés au lieu de 200.
+
+### 1. `manual_annotation_160.csv` remplie
+
+- `src/10_merge_annotations.py` modifié : il écrit désormais aussi
+  `data/derived/manual_annotation_160.csv` (160 lignes issues de l'export Numbers,
+  normalisées) et **vérifie** l'égalité avec les 160 lignes correspondantes de
+  `manual_annotation_200.csv`.
+- Commande : `~/.local/bin/uv run python src/10_merge_annotations.py`.
+- Résultat : 160 lignes, 0 cellule vide (hors `notes`), **0 divergence** avec la feuille
+  200. Le fichier n'est donc plus vide, sans double saisie et sans divergence possible.
+- `data/README.md` mis à jour : ce fichier est une **sortie dérivée**, la source reste
+  l'export.
+
+### 2. Alias candidats du lot 160 (rien n'est appliqué)
+
+- `src/10b_alias_candidates.py` : extrait des `notes` les alias explicitement introduits,
+  propose un verdict et une raison, **n'écrit jamais dans `name_aliases.csv`**.
+- Commande : `~/.local/bin/uv run python src/10b_alias_candidates.py`.
+- Sorties : `results/10b_alias_candidates.csv` (119 candidats) et
+  `results/10b_alias_counts.csv`.
+- Comptages : **73 accepter**, **4 à trancher**, **1 ignorer**, **4 rejeter**,
+  **33 déjà recensés** (lot 40), **4 contrôle lot 40**. Lignes concernées : 78.
+- **Contrôle sur le lot 40** (dont les alias sont déjà recensés à la main) : 33 candidats
+  tombent sur un alias existant ; 4 ne tombent sur rien. Ce n'est **pas** un taux de
+  rappel (les 46 alias recensés incluent ceux tirés du texte, pas seulement des `notes`),
+  mais cela montre que le découpage automatique produit peu d'artefacts. Les 4 écarts sont
+  identifiés : row 64 (« Acid phosphatase 1, soluble (ACP1) », une virgule à l'intérieur
+  du nom coupe le découpage) et row 35 (faute de frappe « known asenolpyruvyl »),
+  tous deux marqués `contrôle_lot40` et hors demande de validation.
+- Rejetés automatiquement (4) : row 12 « « motif » but I was not sure » (commentaire),
+  row 40 « cysteine-dependent enzyme » (ligne sans nom), row 74 « a cyclophilin A
+  enzyme » (spéculation), row 158 « Pectobacterium chrysanthemi » (espèce).
+- **Aucun alias n'a été ajouté** : la validation par l'annotatrice est attendue.
+
+### 3. Contrôle de cohérence entre les deux lots
+
+- `src/10c_batch_consistency.py` → `results/10c_batch_consistency.csv`.
+- Commande : `~/.local/bin/uv run python src/10c_batch_consistency.py`.
+- **Résultat contre l'hypothèse « pur hasard »** : preuve présente 29/40 (72,5 %) contre
+  81/160 (50,6 %), différence **+21,9 points**, IC95 Newcombe **[+4,7 ; +35,6]**,
+  **Fisher exact bilatéral p = 0,0135**. L'écart n'est donc pas confortablement
+  attribuable au hasard ; il ne dit rien de la cause (textes différents ou règles plus
+  strictes après la vérification des preuves).
+- Répartition des types : khi-deux 30,18 (df = 5), p ≈ 1,4 × 10⁻⁵, mais **4 cellules sur
+  12 ont un effectif attendu < 5** → test peu fiable, signalé comme tel. Version
+  fusionnée `aucune` vs autre type : même p que le test principal.
+- Descriptif : longueur médiane de `solution` 1836,5 (lot 40) contre 1690 (lot 160) —
+  **descriptif seulement**, sans test.
+- Conséquence pour l'analyse : les deux lots ne sont **pas interchangeables** ; les
+  résultats devront être rapportés par lot en plus du total, et le total non repondéré
+  reste étiqueté comme non représentatif (`plan.md`, repondération).
+- Aucun test sur `label`, aucun appel de modèle, `data/raw/` non modifié.
+
+## 2026-11-30 — Application des alias validés, corrections du plan, prêt pour l'extraction
+
+Décisions prises par l'annotatrice le **2026-11-24** ; application, contrôles et
+corrections exécutés dans la foulée, entrée rédigée le 2026-11-30.
+
+- **Alias validés** : les 73 candidats `accepter` du lot 160 sont retenus, plus les
+  arbitrages `RNA polymerase subunit beta` (row 83) et `HIS6` (row 166) **acceptés**,
+  `xylanase` (row 22) et `glycoside hydrolase family 10` (row 168) **rejetés**. Contrôle
+  du lot 40 : `Acid phosphatase 1` (row 64) et `asenolpyruvyl` (row 35, faute de frappe
+  dans la note) acceptés.
+- **`src/10d_apply_aliases.py`** : `~/.local/bin/uv run python src/10d_apply_aliases.py`
+  → **77 alias ajoutés**, soit **123 alias sur 79 lignes**. Contrôles : les 46 lignes
+  d'origine sont **intactes** (0 modifiée, 0 perdue) ; relancer le script ajoute **0**
+  alias (idempotent). Trace : `results/10d_alias_decisions.csv` (118 décisions).
+- **Trace des rejets** : rows 12 (commentaire), 22 (`xylanase`), 40 (ligne sans nom), 64
+  (`soluble`, artefact de découpage), 74 (spéculation), 158 (espèce), 168 (famille), 180
+  (identique à la référence).
+- **Fusion relancée** après application : `~/.local/bin/uv run python src/10_merge_annotations.py`.
+  Toujours 200 lignes, 0 divergence entre la feuille 160 et le lot 160 de la feuille 200.
+  **Drapeaux : 54 → 5.** Les 4 restants `alias_non_recensé` (rows 74, 158, 168, 180) sont
+  des **rejets explicites**, pas des oublis ; le 5e est `fusion` (row 194, préexistant).
+- **`codebook.md` §6.1 et §6.4** : casse sans importance sur le nom entier ; **toute
+  ponctuation équivalente** (tirets, virgules, barres obliques, points) ; **plusieurs
+  alias = plusieurs réponses également correctes** ; la normalisation remplace la
+  ponctuation par des espaces. Ajout de la phrase : accepter un alias ne change jamais
+  `nom_enzyme_ref`.
+- **`plan.md`, incohérences corrigées** : (1) « première citée » → **trois questions
+  d'abord, puis première preuve valide** (§Tâche d'extraction et choix 15) ; (2) **40 →
+  200** textes annotés (§« non trouvé », §Limites) ; (3) **numérotation** unifiée :
+  `11_interpreting.py`, `12_ceiling.py`, `13_figures.py` (le choix 22 disait encore
+  08/09/10) ; (4) section « Règle de comparaison des noms » : ponctuation, alias
+  multiples ; (5) alias **46 → 123 sur 79 lignes** ; (6) étapes `10b`, `10c`, `10d`
+  ajoutées à la liste des analyses avec ce qu'elles écrivent ; (7) décrit la **source
+  réelle** de la fusion (les exports Numbers, pas les feuilles) et la régénération de
+  `manual_annotation_160.csv`.
+- **`data/README.md`** : l'état des alias passe de « en attente de validation » à
+  **123 sur 79**, avec la règle d'acceptation et l'explication des 4 drapeaux restants.
+- **`mistakes.md`** : nouvelle entrée « Alias tranchés sans certitude (risque assumé) »
+  listant les 4 arbitrages, ce qui prouverait l'erreur, et le fait qu'accepter un alias
+  ne peut qu'**augmenter** l'exactitude mesurée des noms (à dire dans le compte-rendu).
+- **Rappel de cohérence entre lots** (entrée précédente) : preuve présente 29/40 contre
+  81/160, Fisher **p = 0,0135** → résultats à rapporter **par lot** en plus du total.
+- **État** : aucune extraction lancée, `data/raw/` intact. **Blocage restant** : Ollama
+  n'est pas installé, donc ni digest ni date d'exécution ne peuvent être écrits dans
+  `plan.md`, et `02_extract.py` ne peut pas être testé. Scripts `01_load.py`,
+  `02_extract.py`, `03_score.py`, `04_errors.py` **pas encore écrits**.
+- Tout ce qui suit `1f0dbf8` est commité dans ce lot (voir `git log`).

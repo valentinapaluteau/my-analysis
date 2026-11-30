@@ -67,21 +67,63 @@ sans parenthèses est aussi acceptée.
 | `alias` | forme alternative du nom |
 | `source` | origine : `texte (parenthèses)`, `notes`, ou les deux |
 
+> **État (2026-11-24, complété le 2026-11-30)** : ce fichier recense **123 alias sur
+> 79 lignes** — 46 du lot 40, puis **77 validés un par un** à partir des `notes` du
+> lot 160 (`src/10b_alias_candidates.py` → `results/10b_alias_candidates.csv`, puis
+> `src/10d_apply_aliases.py` → `results/10d_alias_decisions.csv`). **Vérifié** : les 46
+> lignes d'origine sont intactes (aucune réécriture), et relancer `10d` n'ajoute rien
+> (idempotent).
+>
+> Règle appliquée (validée par l'annotatrice) : un alias n'est jamais le nom retenu, il
+> **élargit seulement** l'ensemble des réponses comptées correctes. Plusieurs alias =
+> plusieurs réponses également correctes ; la casse et la ponctuation (tirets, virgules,
+> barres obliques) ne comptent pas.
+>
+> Les 4 lignes encore marquées `alias_non_recensé` dans
+> `results/10_annotation_audit.csv` (rows 74, 158, 168, 180) sont des **rejets
+> explicites** : leurs candidats ont été examinés et écartés (spéculation, nom d'espèce,
+> famille, ou nom identique à la référence). Voir `results/10d_alias_decisions.csv`.
+
 ## `data/derived/manual_annotation_160.csv`
 
-Feuille à remplir pour le **complément de 160 textes** (produite par
-`src/08_sample_160.py`). Mêmes colonnes que `manual_annotation.csv`, valeurs vides au
-départ. Avec les 40 déjà annotés, elle porte le total à **200**, comme demandé par le
-brief. Aucune information dérivée du `label` n'y figure.
+Lot **160 normalisé**, écrit par `src/10_merge_annotations.py` à partir de l'export
+Numbers. Mêmes colonnes que `manual_annotation.csv`.
 
-## `data/derived/manual_annotation_200.csv` *(à produire)*
+> **Ce fichier a longtemps été vide sur le disque** (0/160) : la saisie était faite dans
+> Numbers, hors du dossier projet. Il est désormais **rempli par le script**, qui
+> vérifie que ces 160 lignes sont identiques aux 160 lignes correspondantes de
+> `manual_annotation_200.csv` (0 divergence le 2026-11-24). C'est donc une **sortie
+> dérivée**, pas la source : la source est
+> `data/derived/manual_annotation_160_export.csv`.
 
-Fusion des 40 et des 160 en **200 lignes**, produite par `src/10_merge_annotations.py`
-après la saisie. C'est cette feuille qui sert de référence pour l'analyse.
+## `data/derived/manual_annotation_160_export.csv`
+
+Copie **brute** de l'export Numbers de la feuille des 160 (délimiteur `;`, marge
+d'espace dans les valeurs, ex. `Yes `, `None `). Ne pas modifier : c'est la trace de la
+saisie. Source : `~/Documents/manual_annotation_160.numbers`, exportée en CSV via
+Numbers le 2026-11-24 sur une **copie temporaire** (l'original n'est pas modifié).
+
+## `data/derived/manual_annotation_200.csv`
+
+Fusion des 40 et des 160 en **200 lignes**, produite par `src/10_merge_annotations.py`.
+Mêmes colonnes que `manual_annotation.csv` (une seule feuille de référence). C'est
+cette feuille qui sert de référence pour l'analyse :
+
+- `solution` est reprise du JSON brut, jamais de l'export (Numbers réécrit les sauts de
+  ligne) ;
+- les 40 lignes sont **identiques** à `manual_annotation.csv` (contrôle de
+  non-régression : 0 différence, 2026-11-24) ;
+- les valeurs sont normalisées par les **mêmes fonctions** que
+  `07_import_annotations.py`, importées et non recopiées ;
+- corrections et alias sont appliqués de la même façon.
+
+Détail par ligne (valeurs brutes et normalisées, alias, corrections, drapeaux) dans
+`results/10_annotation_audit.csv` ; comptages dans `results/10_annotation_counts.csv`.
 
 ## Données absentes (pas encore produites)
 
-- `data/derived/extractions_raw.jsonl` : journal append-only des appels au modèle
-  Google AI Studio Flash-Lite (prompt, sortie brute, modèle, date, paramètres).
+- `data/derived/extractions_raw.jsonl` : journal append-only des appels au modèle local
+  `gpt-oss:20b` via Ollama (prompt, sortie brute, modèle, digest, date, paramètres,
+  tentative, latence).
 - `data/derived/extractions.csv` : sorties parsées du modèle (à produire par
-  `src/02_extract.py`, après accord explicite et renseignement du nom exact du modèle).
+  `src/02_extract.py`, après accord explicite et renseignement du digest dans `plan.md`).

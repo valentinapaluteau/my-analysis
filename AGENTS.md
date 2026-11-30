@@ -23,9 +23,9 @@ Extract facts from the explanation text in `data/raw/FunctionEC_212.json` into a
 - If a result looks too good (for example 100% accuracy), say so and explain why it might be wrong.
 - The `solution` text may name the answer. Never describe the results as predicting protein function.
 - No personal data in any output, and never send personal data to a model.
-- The extraction model is **Google AI Studio Flash-Lite**. The exact model name and run date must be written in `plan.md` before any extraction.
-- Never open, read, display or copy `.env`. Read the API key only from the environment variable `GEMINI_API_KEY`.
-- The extraction script must handle free-tier rate limits (pauses, retry, resume after interruption) and log every call: prompt, raw output, model name, date, parameters, attempt and latency.
+- The extraction model is **`gpt-oss:20b` via Ollama, running locally**. Its exact digest (`ollama show gpt-oss:20b`) and the run date must be written in `plan.md` before any extraction.
+- No API key is used. Never open, read, display or copy `.env`; it is git-ignored and must never be committed.
+- The extraction script must handle interruption and resume, and log every call: prompt, raw output, model name, digest, date, parameters, attempt and latency.
 - The manual annotation is the reference, made before seeing any model output, by a single non-expert annotator. Doubtful cases are recorded in `notes`; this is a declared limitation.
 - Keep `journal.md` up to date: after each completed step, add a dated entry (what was done, the commands, the results).
 

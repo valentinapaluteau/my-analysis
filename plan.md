@@ -50,51 +50,54 @@ Pour chaque enregistrement, produire une ligne avec les colonnes suivantes :
 | `code_ec` | chaîne ou vide | Code EC à 4 niveaux (ex. `2.7.11.1`) s'il est présent dans le texte ; sinon `non trouvé`. Si plusieurs codes, prendre le premier et lever le drapeau `multi_label_detecte`. |
 | `classe_ec` | entier 1–7 ou vide | Premier chiffre du code EC extrait ; vide si `non trouvé`. |
 | `nom_enzyme` | chaîne ou vide | Nom principal de l'enzyme tel qu'écrit dans le texte ; `non trouvé` si absent. |
-| `type_preuve` | catégorie ou vide | **Définition stricte** (voir `codebook.md` §8) : passage qui relie explicitement un fait sur la séquence à la conclusion enzyme/EC. Catégories : `alignement`, `domaine`, `motif`, `site_actif`, `autre`, `aucune`. Si plusieurs preuves, retenir la **première citée**. |
+| `type_preuve` | catégorie ou vide | **Définition stricte** (voir `codebook.md` §8) : passage qui relie explicitement un fait sur la séquence à la conclusion enzyme/EC. Catégories : `alignement`, `domaine`, `motif`, `site_actif`, `autre`, `aucune`. Si plusieurs preuves : appliquer **d'abord** les trois questions du `codebook.md` §8.1, **puis** retenir la **première preuve valide** dans l'ordre de lecture (§8.2 et §8.10). |
 
 Contraintes :
-- Modèle : **Google AI Studio**, offre gratuite, famille **Flash-Lite**. Le **nom exact**
-  du modèle (copié depuis AI Studio) et la **date** de l'exécution sont écrits dans la
-  section « Modèle d'extraction » ci-dessous **avant toute extraction**.
-- **1 seul passage**, température **0**, **seed** fixé si l'API le permet (consigner
-  `seed=42` si accepté, sinon « seed non disponible »).
+- Modèle : **`gpt-oss:20b` via Ollama, en local**. Le **digest exact** du modèle
+  (`ollama show gpt-oss:20b`) et la **date** de l'exécution sont écrits dans la section
+  « Modèle d'extraction » ci-dessous **avant toute extraction**.
+- **1 seul passage**, température **0**, **seed 42** (`options.seed`, supporté par
+  Ollama).
 - Prompt identique pour tous les enregistrements, consigné intégralement.
 - Le prompt interdit explicitement d'utiliser des connaissances externes : le modèle
   doit recopier ce qui est écrit dans `solution`.
 - Le modèle est autorisé à répondre **« non trouvé »** quand l'information n'est pas
   présente dans le texte. Cette réponse est conservée telle quelle, sans la transformer
   en valeur inventée.
-- **Chaque appel est journalisé** : prompt, sortie brute, nom du modèle, date/heure UTC,
-  paramètres (température, seed), tentative, latence et éventuel `modelVersion` renvoyé
-  par l'API.
-- La clé API est lue **uniquement** via la variable d'environnement `GEMINI_API_KEY`.
-  Le fichier `.env` n'est **jamais** ouvert, lu, affiché ni copié par l'agent ou le
-  script.
-- Le script gère les **limites de débit** de l'offre gratuite (pauses, reprise après
-  interruption) et n'envoie que `solution` : ni `label`, ni donnée personnelle.
+- **Chaque appel est journalisé** : prompt, sortie brute, nom du modèle, digest,
+  date/heure UTC, paramètres (température, seed), tentative, latence et durée.
+- **Aucune clé API n'est utilisée** et rien ne quitte le laptop. Si une clé devenait
+  nécessaire, elle vivrait dans `.env` (ignoré par git) et ne serait jamais ouverte, lue,
+  affichée ni copiée par l'agent.
+- Le script gère les **interruptions** (reprise après arrêt) et n'envoie que `solution`
+  au modèle local : ni `label`, ni donnée personnelle.
 - Sortie brute + sortie parsée conservées dans `data/derived/`.
 
 ### Modèle d'extraction et journalisation
 
 | Élément | Valeur |
 |---|---|
-| Fournisseur | Google AI Studio (offre gratuite) |
-| Modèle | **à compléter avant extraction** (nom exact copié depuis AI Studio) |
+| Fournisseur | **Ollama, en local** (aucun service externe) |
+| Modèle | **`gpt-oss:20b`** |
+| Digest | **à compléter avant extraction** (`ollama show gpt-oss:20b`) |
+| Endpoint | `http://localhost:11434/api/generate` |
 | Date de l'exécution | **à compléter avant extraction** (UTC) |
 | Température | 0 |
-| Seed | 42 si l'API l'accepte ; sinon consigner « non disponible » |
+| Seed | 42 (`options.seed`) |
 | Passes | 1 |
-| Clé API | `GEMINI_API_KEY` (le fichier `.env` n'est jamais lu) |
+| Clé API | **aucune** |
+| Matériel | Apple M2, 16 Go de RAM (le modèle occupe ≈ 13 Go) |
 
-- Le nom exact et la date sont **obligatoirement** renseignés ici avant le lancement.
-- Si AI Studio redirige vers une version plus récente, le nom demandé, la date et le
-  `modelVersion` réellement renvoyé sont journalisés ; `plan.md` est mis à jour après
-  l'exécution.
+- Le digest et la date sont **obligatoirement** renseignés ici avant le lancement.
+- Les poids sont **fixes** : contrairement à une API, le modèle ne peut pas être redirigé
+  vers une version plus récente. La reproductibilité dépend du digest journalisé et de la
+  version d'Ollama.
 - Fichiers : `data/derived/extractions_raw.jsonl` (une ligne par appel, append-only) et
   `data/derived/extractions.csv` (tableau parsé).
 - **Reprise** : au redémarrage, les `row_id` déjà présents dans le JSONL sont sautés.
-- **Limites de débit** : pause entre appels, backoff exponentiel sur 429/5xx, respect de
-  `Retry-After` si fourni, arrêt propre et reprise possible.
+- **Durée** : aucune limite de débit, mais l'exécution est longue (modèle de 20 B sur
+  16 Go de RAM). Lancer la nuit, capot ouvert, sur secteur, avec `caffeinate -i` et
+  `nohup` pour survivre à la fermeture de la session. Arrêt propre et reprise possible.
 
 ### Traitement des réponses « non trouvé »
 
@@ -102,7 +105,7 @@ Contraintes :
   aucune imputation).
 - **Code EC** : le `label` existe pour les 212 enregistrements ; une réponse
   « non trouvé » est donc comptée comme **erreur d'extraction**.
-- **`nom_enzyme` et `type_preuve`** : jugées sur les **40** textes annotés. « non trouvé » est
+- **`nom_enzyme` et `type_preuve`** : jugées sur les **200** textes annotés. « non trouvé » est
   **correct** si le fait est réellement absent du texte (à noter dans la feuille
   d'annotation), **incorrect** sinon.
 - **Équivalence pour `type_preuve`** : la réponse modèle « non trouvé » est considérée
@@ -127,12 +130,11 @@ Calculées **dans un script séparé, après** l'extraction (sauf mention contra
 1. **`01_load.py`** — charger, valider (212 lignes, 6 champs, types), vérifier qu'aucune
    valeur manquante inattendue ; produire `results/01_overview.csv` (comptages, valeurs
    manquantes). Afficher le nombre de lignes et la raison à chaque filtre.
-2. **`02_extract.py`** — exécuter le modèle **Google AI Studio Flash-Lite** (nom exact et
-   date renseignés dans `plan.md` avant lancement ; 1 passage, température 0, seed 42 si
-   disponible) sur les 212 `solution`. Journaliser **prompt, sortie brute, modèle, date,
-   paramètres, tentative et latence** dans `data/derived/extractions_raw.jsonl` ;
-   écrire `data/derived/extractions.csv`. Gérer les limites de débit (pauses, reprise
-   après interruption) ; ne jamais lire `.env` (clé via `GEMINI_API_KEY`).
+2. **`02_extract.py`** — exécuter **`gpt-oss:20b` via Ollama, en local** (digest et date
+   renseignés dans `plan.md` avant lancement ; 1 passage, température 0, seed 42) sur les
+   212 `solution`. Journaliser **prompt, sortie brute, modèle, digest, date, paramètres,
+   tentative et latence** dans `data/derived/extractions_raw.jsonl` ; écrire
+   `data/derived/extractions.csv`. Gérer l'interruption et la reprise ; aucune clé API.
    **Ne pas lancer sans accord explicite.**
 3. **`03_score.py`** — comparer à `label` : exactitude globale avec intervalle de
    confiance, par classe EC, et par groupe `code_explicite` (oui/non).
@@ -174,13 +176,30 @@ Calculées **dans un script séparé, après** l'extraction (sauf mention contra
 9. **`09_reader_160.py`** — générer `annotation_reader_160.html` : une carte par texte
    du complément (`row_id` + `solution` intégral), plus le rappel des règles. **Sans
    `label`, sans sortie de modèle**.
-10. **`10_merge_annotations.py`** *(à écrire après la saisie des 160)* — fusionner les
-    **40** (`manual_annotation.csv`) et les **160** (`manual_annotation_160.csv`) en
-    **200** lignes, vérifier l'absence de doublon, l'unicité des `row_id` et la
+10. **`10_merge_annotations.py`** — fusionner les **40** et les **160** en **200**
+    lignes, vérifier l'absence de doublon, l'unicité des `row_id` et la
     complétude des colonnes, puis appliquer les mêmes contrôles que
     `07_import_annotations.py` (normalisation, corrections validées, alias explicites).
     Écrire `data/derived/manual_annotation_200.csv`, `results/10_annotation_audit.csv`
     et `results/10_annotation_counts.csv`.
+    **Source réelle (2026-11-24)** : la saisie des deux lots a été faite dans Numbers,
+    hors du dossier ; le script lit donc les **exports** (`manual_annotation_export.csv`
+    et `manual_annotation_160_export.csv`) et **régénère** la feuille
+    `manual_annotation_160.csv` (vide sur le disque auparavant), avec contrôle d'égalité
+    avec les 160 lignes correspondantes de la feuille 200.
+10b. **`10b_alias_candidates.py`** *(ajouté le 2026-11-24)* — extraire des `notes` les
+    alias de noms **explicitement introduits** (« also known as », « also name ok »…),
+    proposer un verdict (accepter / à trancher / rejeter / identique) avec une raison, et
+    écrire `results/10b_alias_candidates.csv` et `results/10b_alias_counts.csv`. Ne
+    modifie **jamais** `name_aliases.csv` : l'annotatrice valide.
+10c. **`10c_batch_consistency.py`** *(ajouté le 2026-11-24)* — contrôler que les deux lots
+    ont été annotés de la même façon : Fisher exact sur `preuve_presente` × lot,
+    différence et IC à 95 % (Newcombe), répartition des `type_preuve` (khi-deux, avec
+    avertissement sur les cellules creuses), longueurs descriptives. Écrire
+    `results/10c_batch_consistency.csv`. **Aucun test sur `label`.**
+10d. **`10d_apply_aliases.py`** *(ajouté le 2026-11-24)* — appliquer les alias validés par
+    l'annotatrice à `data/derived/name_aliases.csv` (idempotent, conserve les alias
+    existants) et tracer les décisions dans `results/10d_alias_decisions.csv`.
 11. **`11_interpreting.py`** — comparer l'exactitude des colonnes « copier » vs
     « interpréter » **sur les 200 textes annotés**, avec IC. L'échantillon étant
     stratifié, le taux global est **repondéré** selon la formule ci-dessous (jamais de
@@ -242,7 +261,7 @@ fixes, graine 42.
 
 L'annotatrice a signalé qu'elle a **hésité entre `motif` et `site_actif`** à chaque
 fois qu'elle a utilisé l'une de ces deux catégories. Pour ne pas faire dépendre le
-résultat de cette frontière, `08_interpreting.py` produit **deux analyses** :
+résultat de cette frontière, `11_interpreting.py` produit **deux analyses** :
 
 1. **Analyse principale** : les 6 catégories (`alignement`, `domaine`, `motif`,
    `site_actif`, `autre`, `aucune`), telles qu'annotées.
@@ -280,19 +299,18 @@ résultat de cette frontière, `08_interpreting.py` produit **deux analyses** :
 - **Biais d'annotatrice (déclaré et accepté).** `nom_enzyme` et `type_preuve` sont jugés
   par **une seule personne, non experte en enzymologie**, sans second annotateur : la
   vérité terrain est donc **subjective**. Les cas douteux sont signalés dans la colonne
-  `notes` de `manual_annotation.csv`. Ce biais est accepté pour tester les règles du
+  `notes` de `manual_annotation_200.csv` (et des deux feuilles qui la composent). Ce
+  biais est accepté pour tester les règles du
   projet, mais il interdit de présenter ces deux colonnes comme une vérité objective.
   Aucun coefficient d'accord inter-annotateurs (kappa) ne peut être calculé.
-- **Modèle servi par API (Google AI Studio).** Le nom du modèle peut être **redirigé vers
-  une version plus récente** par le fournisseur. Le nom demandé, la date et le
-  `modelVersion` renvoyé sont journalisés à chaque exécution ; la reproductibilité exacte
-  n'est donc pas garantie, même à température 0 et avec un seed fixe.
-- **Offre gratuite et quotas.** Les limites de débit (requêtes/minute et/ou jour) peuvent
-  ralentir l'extraction ou l'interrompre. Le script doit pouvoir reprendre ; le nombre
-  d'appels, les pauses et les reprises sont consignés.
-- **Dépendance externe et confidentialité.** Les textes `solution` sont envoyés à Google.
-  Ils ne contiennent pas de donnée personnelle, mais ce transfert doit être mentionné
-  dans le compte-rendu.
+- **Modèle local (Ollama).** Les poids sont **fixes** : pas de redirection silencieuse
+  vers une version plus récente, contrairement à une API. La reproductibilité dépend du
+  **digest** journalisé et de la version d'Ollama.
+- **Ressources de la machine.** `gpt-oss:20b` occupe ≈ 13 Go sur 16 Go de RAM : la machine
+  sera lente pendant l'exécution, et d'autres applications peuvent provoquer du swap.
+  Lancer la nuit, sans autre application lourde, sur secteur, capot ouvert.
+- **Aucun transfert externe.** Les textes `solution` ne quittent pas le laptop : c'est un
+  avantage de confidentialité par rapport à une API, à mentionner dans le compte-rendu.
 - **Vérification externe possible.** L'annotatrice a indiqué avoir parfois vérifié des
   cas avec un modèle externe (Claude). C'est consigné comme limite : l'indépendance de
   la vérité terrain n'est **pas totale** pour ces cas, et il n'est pas possible de savoir
@@ -300,11 +318,14 @@ résultat de cette frontière, `08_interpreting.py` produit **deux analyses** :
 - **Ambiguïté `motif` / `site_actif`** : frontière instable (l'annotatrice a hésité dans
   les deux sens). Une analyse de sensibilité fusionne les deux catégories ; si les
   conclusions divergent, elles sont déclarées fragiles.
-- **Corrections et alias (2026-11-23)** : 3 corrections validées (rows 5, 43, 67)
-  appliquées via `data/derived/manual_annotation_corrections.csv` ; row 40 confirmé
-  (nom hypothétique → pas de nom). **46 alias explicites** sur **30 lignes** recensés
-  dans `data/derived/name_aliases.csv`, tous retrouvés dans le texte. Toute nouvelle
-  incohérence signalée par l'audit devra être tranchée avant l'analyse.
+- **Corrections et alias (2026-11-23, complétés le 2026-11-24)** : 3 corrections
+  validées (rows 5, 43, 67) appliquées via
+  `data/derived/manual_annotation_corrections.csv` ; row 40 confirmé (nom hypothétique →
+  pas de nom). **123 alias explicites** sur **79 lignes** recensés dans
+  `data/derived/name_aliases.csv` : 46 du lot 40, puis 77 extraits des `notes` du lot 160
+  par `10b_alias_candidates.py` et validés un par un
+  (`results/10d_alias_decisions.csv`). Toute nouvelle incohérence signalée par l'audit
+  devra être tranchée avant l'analyse.
 - `ambiguite` est une **approximation** (≥ 2 codes EC ou ≥ 2 classes citées) : elle peut
   manquer des ambiguïtés sans codes multiples et signaler à tort des textes clairs qui
   citent plusieurs codes. Les résultats la concernant seront présentés comme indicatifs.
@@ -314,14 +335,15 @@ résultat de cette frontière, `08_interpreting.py` produit **deux analyses** :
 
 ## Décisions actées (bloquantes)
 
-1. **Quel modèle fait l'extraction ?** — **DÉCIDÉ (2026-11-23) : Google AI Studio,
-   offre gratuite, modèle Flash-Lite**, 1 seul passage, température 0, seed 42 si l'API
-   l'accepte. **Le nom exact du modèle et la date seront écrits dans la section
-   « Modèle d'extraction » avant toute extraction** (l'utilisatrice les fournira).
-   **Pourquoi ce changement** (par rapport à `gpt-oss:20b` via Ollama) : `gpt-oss:20b`
-   occupe ≈ 14 Go de disque et tourne lentement sur une machine à 16 Go de RAM ;
-   Google AI Studio n'occupe aucun espace disque, est plus rapide, et le brief l'autorise
-   (page 5). **Aucune extraction n'a été lancée.**
+1. **Quel modèle fait l'extraction ?** — **DÉCIDÉ (2026-11-24) : `gpt-oss:20b` via
+   Ollama, en local**, 1 seul passage, température 0, seed 42. Le **digest exact** du
+   modèle et la date seront écrits dans la section « Modèle d'extraction » avant toute
+   extraction. **Changement par rapport au 2026-11-23** : l'utilisatrice n'a plus de clé
+   API et préfère un modèle local. Google AI Studio était autorisé (brief page 5) mais
+   impose une clé et un transfert des textes ; Ollama n'utilise ni clé ni quota et garde
+   les textes sur la machine. **Contrepartie** : ≈ 14 Go de disque et une machine à
+   16 Go de RAM, donc une exécution lente, à faire la nuit. **Aucune extraction n'a été
+   lancée.**
 2. **Vérité terrain des colonnes « interpréter »** (`nom_enzyme`, `type_preuve`) —
    **DÉCIDÉ : notation manuelle de 200 textes** (brief page 3 ; décision du
    2026-11-23), échantillon **stratifié** tiré avec une graine fixée : **les 17 sans
@@ -364,8 +386,12 @@ examples, and 200 items you labelled yourself before seeing any model labels. »
 Un nom extrait est jugé **correct** si, après normalisation, il désigne le même enzyme.
 Seules ces différences sont tolérées :
 
-1. **Casse** : première lettre ou mot entier en majuscules/minuscules — sans importance.
-2. **Tirets** : un tiret en plus ou en moins est toléré.
+1. **Casse** : sans importance, sur une lettre comme sur le nom entier
+   (`Histidine Kinase` ≡ `histidine kinase`).
+2. **Ponctuation** : sans importance. Tirets, virgules, barres obliques, points et
+   espaces sont **équivalents** (`1,4-beta-xylanase` ≡ `1-4-beta xylanase` ≡
+   `1/4 beta xylanase`). Un signe de ponctuation en plus ou en moins ne rend jamais un
+   nom incorrect.
 3. **Mot `protein` / `protéine`** : sa présence ou son absence ne change rien
    (ex. `histidine kinase` ≡ `histidine protein kinase`).
 4. **Article initial `The`** : `The Kinase` ≡ `Kinase`. Les articles `the` / `a` / `an`
@@ -382,6 +408,11 @@ Seules ces différences sont tolérées :
    référence contient `(…)`, la forme **sans la parenthèse** est aussi acceptée
    (`mRNA capping enzyme large subunit (E1)` ≡ `mRNA capping enzyme large subunit`
    ≡ `E1`).
+   **Plusieurs alias = plusieurs réponses acceptées**, toutes également correctes : le
+   but est de laisser au modèle toutes les formes que le texte autorise. Un alias n'est
+   jamais le nom retenu pour l'annotation, donc l'accepter **ne change pas**
+   `nom_enzyme_ref` et ne peut pas « améliorer » la référence : il élargit seulement
+   l'ensemble des réponses comptées correctes.
 6. **Fusion de protéines** : l'annotation doit contenir **toute la fusion**. Les
    séparateurs `,` / `and` / `And` / `AND` / `-` / `/` sont équivalents ; **tous les
    composants sont requis**. Ex. `TNNI3K and FPGT` ≡ `TNNI3K, FPGT` ≡ `TNNI3K-FPGT` ;
@@ -406,10 +437,12 @@ non introduites, orthographe) n'est **pas** acceptée automatiquement : le cas e
 signalé pour décision humaine. Les alias explicitement donnés par le texte sont, eux,
 acceptés via `data/derived/name_aliases.csv` ; la référence reste le **premier terme**.
 
-Implémentation prévue : minuscules → suppression des articles en tête → tirets
-remplacés par des espaces → suppression des jetons `protein`/`protéine` → comparaison
-des suites de mots restantes ; pour un nom, comparaison à la référence **et** aux alias
-explicites de la ligne ; pour les fusions, comparaison de l'**ensemble** des composants.
+Implémentation prévue : minuscules (casse ignorée partout) → suppression des articles en
+tête → **toute ponctuation remplacée par une espace** (tirets, virgules, barres obliques,
+points, parenthèses) → suppression des jetons `protein`/`protéine` → comparaison des
+suites de mots restantes ; pour un nom, comparaison à la référence **et** à **tous** les
+alias explicites de la ligne, chacun étant une réponse également correcte ; pour les
+fusions, comparaison de l'**ensemble** des composants.
 
 ## Choix d'analyse actés
 
@@ -428,11 +461,10 @@ explicites de la ligne ; pour les fusions, comparaison de l'**ensemble** des com
 9. Comparaison des noms d'enzymes : normalisation casse + tirets + suppression de
    `protein`/`protéine`, article `The` ignoré, alias explicites acceptés, fusions
    complètes (ordre libre) ; tout autre écart = incorrect (voir section dédiée).
-10. Modèle d'extraction : **Google AI Studio Flash-Lite**, nom exact et date renseignés
-    dans `plan.md` avant lancement ; 1 passage, température 0, seed 42 si disponible ;
-    réponses « non trouvé » conservées et traitées selon la règle dédiée. Chaque appel
-    est journalisé (prompt, sortie, modèle, date, paramètres). Clé via `GEMINI_API_KEY`
-    uniquement — `.env` jamais lu.
+10. Modèle d'extraction : **`gpt-oss:20b` via Ollama (local)**, digest et date renseignés
+    dans `plan.md` avant lancement ; 1 passage, température 0, seed 42 ; réponses
+    « non trouvé » conservées et traitées selon la règle dédiée. Chaque appel est
+    journalisé (prompt, sortie, modèle, digest, date, paramètres). Aucune clé API.
 11. Échantillon d'annotation : graine 42, **17 sans code + 183 avec code = 200**
     (`05_sample.py` puis `08_sample_160.py`), dont 6 row_id forcés ; feuilles
     `data/derived/manual_annotation.csv` (40) et `manual_annotation_160.csv` (160),
@@ -448,7 +480,9 @@ explicites de la ligne ; pour les fusions, comparaison de l'**ensemble** des com
     de modèle.
 15. `type_preuve` suit la **définition stricte** du `codebook.md` §8 (fait sur la
     séquence relié explicitement à la conclusion enzyme/EC ; 3 questions de contrôle).
-    Si plusieurs preuves : **première citée** retenue, les autres dans `notes`.
+    Si plusieurs preuves : appliquer **d'abord** les trois questions du `codebook.md` §8.1,
+    **puis** retenir la **première preuve valide** dans l'ordre de lecture ; les autres
+    vont dans `notes`.
 16. Pour `type_preuve`, l'annotation n'utilise pas `non trouvé` : `aucune` signifie
     « aucune preuve au sens strict ». La réponse modèle « non trouvé » est correcte
     si l'annotation vaut `aucune`.
@@ -471,9 +505,12 @@ explicites de la ligne ; pour les fusions, comparaison de l'**ensemble** des com
     as », « X is acceptable »…) sont **acceptés** comme réponses du modèle ; ils sont
     recensés dans `data/derived/name_aliases.csv`. La référence garde toujours le
     **premier terme**.
-22. **Numérotation** : `07_import_annotations.py` inséré ; les scripts suivants sont
-    renumérotés `08_interpreting.py`, `09_ceiling.py`, `10_figures.py`, avec les
-    fichiers de résultats correspondants (`08_columns.csv`, `09_ceiling.csv`).
+22. **Numérotation** : `07_import_annotations.py` inséré ; les analyses suivantes sont
+    `11_interpreting.py`, `12_ceiling.py`, `13_figures.py`, avec les fichiers de résultats
+    correspondants (`11_columns.csv`, `12_ceiling.csv`, figures dans `results/`). Les
+    étapes d'annotation ajoutées le 2026-11-24 s'intercalent en `10b_` (alias candidats),
+    `10c_` (cohérence entre lots) et `10d_` (application des alias validés), pour ne
+    prendre aucun numéro réservé.
 23. **Corrections d'annotation** : les corrections validées (rows 5, 43, 67) sont dans
     `data/derived/manual_annotation_corrections.csv` et appliquées par
     `07_import_annotations.py` après vérification de l'ancienne valeur. La row 40 est

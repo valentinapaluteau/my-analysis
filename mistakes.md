@@ -157,3 +157,87 @@ le travail passe de « proposition » à « exécution ».
 plan and write nothing. Never write, edit or run anything in the same turn as the
 proposal. Say explicitly when you switch to Build, and only after I approve. If you
 cannot see the active mode, say so instead of assuming it. »
+
+## 2026-11-24 — Question 3 de la preuve : « cette séquence », pas « cet enzyme »
+
+**Ce qui a mal tourné.** La question 3 du §8.1 du `codebook.md` est formulée ainsi :
+« Est-ce **spécifique à cette séquence** (et non une définition générale) ? » Cette
+formulation peut se lire de deux façons :
+
+1. spécifique à **cette séquence précise**, celle du bloc `<protein>…</protein>` ;
+2. spécifique à **cet enzyme**, c'est-à-dire à sa famille ou à son type.
+
+La seconde lecture est trop permissive : une phrase vraie pour n'importe quel membre de
+la famille (« les histidine kinases contiennent un résidu His phosphorylé ») serait alors
+comptée comme preuve, alors qu'elle ne dit rien de la séquence fournie. Le §8.9 exclut
+bien les « définitions générales », mais la frontière entre « définition générale » et
+« propriété de la famille » n'était pas explicite.
+
+**Comment je l'ai découvert.** L'annotatrice a précisé sa pratique pendant la saisie des
+160 textes : elle vérifie les trois questions pour chaque ligne, et pour la troisième
+elle se place explicitement sur la **séquence fournie**, jamais sur l'enzyme en général.
+
+**Règle adoptée (2026-11-24).**
+- Les **trois** questions du §8.1 sont vérifiées pour **chaque** ligne.
+- La question 3 se lit : « ce fait est-il observé **sur la séquence donnée dans
+  `input`**, et pas seulement vrai de l'enzyme en général ? »
+- Un énoncé qui resterait vrai en remplaçant la séquence par n'importe quelle autre
+  séquence du même enzyme **n'est pas une preuve**.
+- En cas de doute, `notes` documente le passage et l'hésitation ; on ne compte pas la
+  preuve « par défaut ».
+
+**Nouvelle règle proposée pour `codebook.md` §8.1.** Reformuler la question 3 en
+« Est-ce un fait observé **sur la séquence fournie** (et non une propriété générale de
+l'enzyme ou de sa famille) ? » et ajouter l'exemple de la phrase vraie pour toute la
+famille, qui ne compte pas. Pas besoin de règle dans `AGENTS.md` : c'est une règle
+d'annotation, pas une règle de l'agent.
+
+**Appliqué le 2026-11-24.** La question 3 du §8.1 est reformulée en ce sens, et le
+rattachement à la séquence est détaillé au §8.4 (famille, autre espèce, appartenance
+simplement affirmée). Le §8 a été restructuré : ordre d'application (§8.2), lien
+explicite (§8.3), portée de la preuve (§8.5), PDB et bases de données (§8.7),
+composition (§8.8), liste des exclusions (§8.9), notes et codes CSV (§8.11–§8.12),
+points ouverts (§8.15).
+
+## 2026-11-24 — Alias tranchés sans certitude (risque assumé, pas encore une erreur)
+
+**Ce qui a mal tourné.** Rien pour l'instant : cette entrée existe **par précaution**, à
+la demande de l'annotatrice. Quatre alias ont été tranchés à la main alors qu'aucune
+règle ne donnait de réponse nette, et 77 alias ont été acceptés d'un bloc dans
+`name_aliases.csv`. Si l'un de ces choix est faux, l'exactitude des noms sera faussée —
+dans un sens ou dans l'autre — sans que rien ne le signale.
+
+**Comment je l'ai découvert.** Le script `10b_alias_candidates.py` produit un verdict
+« à trancher » quand le candidat tombe entre deux règles (`plan.md`, règle des noms) :
+trop vague pour être accepté sans réfléchir, trop explicitement introduit par le texte
+pour être rejeté d'office. Quatre cas sont sortis, tous décidés en désaccord potentiel
+avec une lecture stricte.
+
+**Décisions prises (2026-11-24), avec ce qui prouverait qu'on s'est trompés :**
+
+| row | candidat | décision | ce qui prouverait l'erreur |
+|---|---|---|---|
+| 22 | `xylanase` | **rejeté** (trop vague : ne dit pas *endo-1,4-beta*) | si le modèle répond `xylanase` et que l'annotatrice juge ensuite que c'est le même enzyme → on a sous-estimé |
+| 83 | `RNA polymerase subunit beta` | **accepté** (seul « DNA-directed » manque) | si la réponse `RNA polymerase subunit beta` est en fait une autre sous-unité/ enzyme → on a surestimé |
+| 166 | `HIS6 in yeas` | **accepté comme `HIS6`** (même liste que `HIS4`) | si `HIS6` désigne une autre protéine que celle de la ligne → on a surestimé |
+| 168 | `glycoside hydrolase family 10` | **rejeté** (famille, pas un nom) | si l'annotatrice considère que c'est bien le nom admis de l'enzyme → on a sous-estimé |
+
+Deux ajouts hors lot 160, demandés explicitement : `Acid phosphatase 1` (row 64) et
+`asenolpyruvyl` (row 35, faute de frappe dans la note).
+
+**Risque général des alias.** Accepter un alias **élargit** l'ensemble des réponses
+comptées correctes, donc ne peut qu'**augmenter** l'exactitude mesurée, jamais la
+diminuer. La règle « plusieurs alias = plusieurs réponses correctes » est justifiée
+(l'équivalence est écrite dans les `notes` de l'annotatrice, pas inventée), mais elle
+rend l'exactitude des noms **plus généreuse** que si l'on exigeait la référence exacte.
+C'est à dire dans le compte-rendu.
+
+**Comment le détecter si c'est arrivé.** Après l'extraction, regarder les lignes dont la
+réponse du modèle est **exactement un alias** : si l'annotatrice, en les relisant,
+trouve que l'alias n'aurait pas dû être accepté, les décisions sont rouvertes. La trace
+est dans `results/10d_alias_decisions.csv`, une ligne par candidat.
+
+**Nouvelle règle proposée pour `AGENTS.md`.** Quand une décision de vérité terrain
+repose sur un arbitrage et non sur une règle, l'écrire dans `mistakes.md` **avant**
+l'analyse, avec ce qui prouverait l'erreur : sinon le désaccord est indétectable après
+coup.
