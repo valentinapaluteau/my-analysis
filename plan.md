@@ -100,12 +100,22 @@ Contraintes :
   projet) ; toute extraction lancée avec un autre digest doit être signalée comme
   non reproductible.
 - **Température** : `ollama show` indique `temperature 1` comme paramètre par défaut du
-  modèle. Le script doit donc envoyer **explicitement** `options.temperature = 0`, sans
-  quoi la valeur 0 du plan ne serait pas appliquée.
-- **Thinking** : le modèle a un mode de raisonnement (`default medium`). Le choix de le
-  laisser actif ou de le désactiver **n'est pas encore tranché** ; il doit l'être avant
-  d'écrire `02_extract.py`, car il change la latence, la longueur des réponses et la
-  reproductibilité. Une fois tranché, la valeur doit être écrite ici.
+  modèle. Le script envoie donc **explicitement** `options.temperature = 0` dans chaque
+  requête : une option de requête a priorité sur le paramètre du modèle. Créer un modèle
+  dérivé (`ollama create` avec un Modelfile) aurait changé le **digest**, ce qui est
+  écarté.
+- **Thinking : désactivé** (`"think": false`), décision du 2026-11-30. La tâche est de
+  recopier ce qui est écrit, pas de raisonner ; le mode raisonnement allonge les réponses,
+  ajoute de la variance et complique la reproductibilité. Laisser `medium` aurait dû être
+  consigné comme paramètre ; ce n'est pas le cas.
+- **Autres paramètres d'exécution** : `num_ctx = 8192` (les `solution` font 328 à 4469
+  caractères ; le contexte natif de 131 072 gaspillerait la RAM disponible),
+  `num_predict = 400`, pas de `top_p`/`top_k` imposés.
+- **Limite de reproductibilité, à dire dans le compte-rendu** : température 0 rend
+  l'échantillonnage glouton mais **ne garantit pas** des sorties identiques au bit près
+  (ordre des calculs, cache de prompt, backend Metal). La reproductibilité repose sur le
+  digest, la version d'Ollama et les paramètres consignés, pas sur une promesse de
+  déterminisme parfait.
 - Les poids sont **fixes** : contrairement à une API, le modèle ne peut pas être redirigé
   vers une version plus récente. La reproductibilité dépend du digest journalisé et de la
   version d'Ollama.

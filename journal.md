@@ -568,3 +568,44 @@ corrections exécutés dans la foulée, entrée rédigée le 2026-11-30.
     **0 strate incohérente** entre `05_sample.csv`/`08_sample_160.csv` et le recalcul ;
   - poids de repondération recalculés : **0,9198** et **0,0802** (= 195/212 et 17/212).
 - **Aucune extraction lancée.** `data/raw/` intact. `02_extract.py` pas encore écrit.
+
+## 2026-11-30 (suite) — Thinking désactivé, température forcée, `02_extract.py` écrit
+
+- **Thinking : désactivé** (`"think": false`), décision de l'annotatrice le 2026-11-30.
+  Raison consignée dans `plan.md` : la tâche est de recopier ce qui est écrit, pas de
+  raisonner ; le mode raisonnement allonge les réponses, ajoute de la variance et
+  complique la reproductibilité.
+- **Température = 0, forcée par requête.** `ollama show` indique `temperature 1` comme
+  défaut du modèle ; une option envoyée dans le corps de `/api/generate`
+  (`options.temperature = 0`) a priorité. Un modèle dérivé (`ollama create` + Modelfile)
+  a été écarté : il aurait changé le **digest** consigné. Réserve écrite dans `plan.md` :
+  température 0 ne garantit pas des sorties identiques au bit près.
+- **`plan.md`, section « Modèle d'extraction »** : thinking, `num_ctx = 8192`,
+  `num_predict = 400`, mécanisme de la température, limite de reproductibilité.
+- **`src/02_extract.py` écrit** (pas exécuté avec `--execute`). Fonctions :
+  - **simulation par défaut** ; `--execute` obligatoire pour appeler le modèle ;
+  - `--limit N`, `--rows 10,14,40`, `--timeout` ;
+  - **vérification du digest** via `GET /api/tags` avant tout appel : écart = arrêt ;
+  - **vérification de la version d'Ollama** (`GET /api/version`) : écart = arrêt, sauf
+    `--allow-version-mismatch` (écart alors journalisé) ;
+  - prompt figé, `prompt_template_sha256` journalisé ; refus de mélanger deux prompts ou
+    deux digests dans le même JSONL ;
+  - **reprise** : un `row_id` réussi (même template, même digest) est sauté ;
+  - **journal append-only** `data/derived/extractions_raw.jsonl`, `flush` + `fsync` par
+    ligne ; une ligne par **tentative** (prompt complet, sortie brute, modèle, digest,
+    version, date UTC, paramètres, tentative, latence, méta de réponse, statut, erreur) ;
+  - 3 tentatives maximum, pauses 5 s puis 15 s ;
+  - `format = "json"`, `think = false`, `keep_alive = "30m"`, `temperature = 0`,
+    `seed = 42`, `num_ctx = 8192`, `num_predict = 400` ;
+  - parseur tolérant (fences Markdown, clés manquantes, code non conforme, catégorie de
+    preuve hors liste), drapeau `multi_label_detecte` si plusieurs codes ;
+  - `data/derived/extractions.csv` réécrit atomiquement, y compris après interruption.
+- **Contrôles exécutés sans appel au modèle** :
+  - `py_compile` : syntaxe OK ;
+  - `uv run python src/02_extract.py --limit 3` : simulation, serveur joignable, digest
+    **identique**, prompt affiché, **aucun appel** ;
+  - parseur testé sur 6 réponses synthétiques (JSON propre, fences, codes multiples,
+    champs vides, absence de JSON, catégorie inconnue) : comportement attendu ;
+  - journal/reprise testés en dossier temporaire : 2 `row_id` réussis sur 3 lignes,
+    CSV correct, refus d'un template et d'un digest différents.
+- **Aucune extraction lancée.** `data/raw/` intact, `extractions_raw.jsonl` inexistant.
