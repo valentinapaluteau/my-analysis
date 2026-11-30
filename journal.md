@@ -676,3 +676,29 @@ Aucun nouvel appel au modèle dans cette étape : uniquement de la documentation
 - **Séquence validée par l'annotatrice** : elle lance les 2 textes supplémentaires
   (rows 4 et 5) ; si row 5 ne fabrique pas de code, le lancement des 207 restants suit.
 - **Aucune extraction supplémentaire lancée par l'agent.** `data/raw/` intact.
+
+## 2026-11-30 (suite) — Contrôle des textes 4 et 5 : critère d'arrêt satisfait
+
+Commande exécutée par l'annotatrice :
+
+    caffeinate -i ~/.local/bin/uv run python src/02_extract.py --execute --rows 4,5
+
+**2 réussi(s), 0 échec.**
+
+| row | code écrit dans le texte ? | code extrait | nom extrait | preuve | verdict |
+|---|---|---|---|---|---|
+| 4 | oui (label EC3.5.1.98) | `3.5.1.98` | `Histone deacetylase 4 (HDAC4)` | `alignement` | code **exact** ; row hors échantillon annoté, donc pas de comparaison nom/preuve |
+| 5 | **non** (3 codes au label) | **`non trouvé`** | `mRNA capping enzyme large subunit (E1)` | `aucune` | **exact** contre l'annotation : nom identique, `preuve_presente = non`, code correctement absent |
+
+- **Row 5 est le cas critique** : aucun des trois codes du label n'est écrit dans le texte.
+  Le modèle a répondu `non trouvé` au lieu d'inventer un code. C'est exactement le
+  comportement exigé par le prompt.
+- **Critère d'arrêt du plan satisfait** : aucun code inventé → feu vert pour les 207
+  textes restants.
+- **État du journal** : 5 lignes, 5 `row_id` réussis (1 à 5), 0 échec, 0 drapeau de parse.
+- Latences : 59,5 s (row 4) et 30,7 s (row 5).
+- **`plan.md`** : ligne « Date de l'exécution » précisée (2026-11-30, lancement vers
+  21:10 UTC) et règle ajoutée pour le passage après minuit : la date de référence est
+  celle du lancement, chaque ligne du JSONL porte son horodatage UTC, aucune mise à jour
+  en cours de route.
+- **Aucune extraction supplémentaire lancée par l'agent.** `data/raw/` intact.

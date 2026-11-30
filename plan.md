@@ -89,7 +89,7 @@ Contraintes :
 | Template | `harmony` |
 | Capacités | completion, tools, thinking (`low` / `medium` / `high`) |
 | Endpoint | `http://localhost:11434/api/generate` |
-| Date de l'exécution | **2026-11-30 (UTC)** — à mettre à jour si le lancement est reporté |
+| Date de l'exécution | **2026-11-30 (UTC)**, lancement vers **21:10 UTC** (22:10 heure locale) |
 | Température | **0** (imposée par le script : le défaut du modèle est **1**) |
 | Seed | 42 (`options.seed`) |
 | Passes | 1 |
@@ -156,9 +156,12 @@ Contraintes :
   chargement initial) → **2 h à 2 h 30** pour les 207 restants.
 - **Commande de lancement complet** :
   `nohup caffeinate -i uv run python src/02_extract.py --execute > data/derived/extraction_run.log 2>&1 &`
-- **Date** : le lancement complet doit avoir lieu le **2026-11-30 (UTC)** ; les horodatages
-  par appel font foi dans le JSONL. Si le lancement glisse après minuit UTC, mettre à jour
-  la ligne « Date de l'exécution » **avant** de lancer.
+- **Date** : le lancement complet a lieu le **2026-11-30 vers 21:10 UTC** (22:10 heure
+  locale). L'exécution peut se poursuivre **après 00:00 heure locale** (23:00 UTC) et même
+  après 00:00 UTC si elle est plus lente que prévu : la date de référence est celle du
+  **lancement**, et chaque ligne du JSONL porte son propre horodatage UTC. Aucune mise à
+  jour n'est nécessaire en cours de route ; seule une reprise un autre jour exigerait de
+  mettre à jour la ligne « Date de l'exécution ».
 
 ### Traitement des réponses « non trouvé »
 
