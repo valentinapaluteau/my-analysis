@@ -1,0 +1,32 @@
+section,variable,value,n,note
+dataset,enregistrements,212,,aucun filtre appliqué
+dataset,champs_attendus,"input, task, rubrics, kind, solution, label",,6 champs
+dataset,champs_inattendus_ou_manquants,0,,
+dataset,types_inattendus,0,,
+dataset,chaines_vides,0,,
+dataset,label_non_conforme,0,,"format ECd.d.d.d, séparateur virgule"
+dataset,rubriques_non_conformes,0,,attendu : dimension + evidence
+dataset,doublons_input,0,,groupes de valeurs identiques (aucune suppression)
+dataset,doublons_solution,0,,groupes de valeurs identiques (aucune suppression)
+longueur_solution,min,328,,
+longueur_solution,mediane,1717.5,,
+longueur_solution,moyenne,1819,,
+longueur_solution,max,4469,,
+label,multi_label,13,,plusieurs codes : premier retenu + drapeau
+label,avec_code_explicite,195,,code exact présent dans solution
+label,sans_code_explicite,17,,
+label,total,212,,contrôle : = enregistrements
+classe_ec,classe_1,25,,premier chiffre du label
+classe_ec,classe_2,82,,premier chiffre du label
+classe_ec,classe_3,65,,premier chiffre du label
+classe_ec,classe_4,7,,premier chiffre du label
+classe_ec,classe_5,15,,premier chiffre du label
+classe_ec,classe_6,15,,premier chiffre du label
+classe_ec,classe_7,3,,premier chiffre du label
+echantillon,lignes,200,,
+echantillon,avec_code,183,,
+echantillon,sans_code,17,,
+echantillon,hors_echantillon,12,,
+echantillon,strate_incoherente,0,,doit être 0
+reponderation,poids_avec,0.9198,,attendu par plan.md : 195/212 = 0.9198
+reponderation,poids_sans,0.0802,,attendu par plan.md : 17/212 = 0.0802

@@ -533,3 +533,38 @@ corrections exécutés dans la foulée, entrée rédigée le 2026-11-30.
   `plan.md`, et `02_extract.py` ne peut pas être testé. Scripts `01_load.py`,
   `02_extract.py`, `03_score.py`, `04_errors.py` **pas encore écrits**.
 - Tout ce qui suit `1f0dbf8` est commité dans ce lot (voir `git log`).
+
+## 2026-11-30 (suite) — Ollama installé, digest consigné, `01_load.py`
+
+- **Ollama installé par l'utilisatrice** : version **0.40.19**. Modèle `gpt-oss:20b`
+  téléchargé (13 Go, 13 793 441 566 octets).
+- **Digest complet relevé** sur l'API locale (`http://localhost:11434/api/tags`, appel de
+  lecture, **aucune génération**) :
+  `f38aa0c53da5f8c49d08c43a99df24ff53167fe68e24664a7777288e7656fdfe`
+  (identifiant court `f38aa0c53da5`). Relevé le 2026-11-30 20:37 UTC.
+- **`plan.md`, section « Modèle d'extraction » complétée avant toute extraction** :
+  digest, date d'exécution (2026-11-30 UTC), version d'Ollama 0.40.19, architecture
+  `gpt-oss` 20.9 B, quantification **MXFP4**, contexte 131 072, embedding 2880, template
+  `harmony`, capacités (completion, tools, thinking `low`/`medium`/`high`).
+- **Deux points relevés dans `ollama show` et consignés** :
+  1. **`temperature 1` est le paramètre par défaut du modèle** : le script devra envoyer
+     `options.temperature = 0` **explicitement**, sinon la température 0 du plan ne serait
+     pas appliquée.
+  2. **Thinking** (`default medium`) : laisser actif ou désactiver **n'est pas tranché**.
+     Cela change la latence, la longueur des réponses et la reproductibilité ; le choix
+     doit être écrit dans `plan.md` avant `02_extract.py`.
+- **`src/01_load.py`** écrit et exécuté : `~/.local/bin/uv run python src/01_load.py`.
+  Lecture seule de `data/raw/FunctionEC_212.json`, sortie `results/01_overview.csv`
+  (31 lignes). Aucun filtre, aucune suppression.
+- **Contrôles, tous conformes aux attentes de `plan.md`** :
+  - 212 enregistrements, 6 champs, 0 champ inattendu, 0 type inattendu, 0 chaîne vide,
+    0 `label` non conforme, 0 rubrique non conforme ;
+  - 0 doublon de `input`, 0 doublon de `solution` (signalés, **jamais supprimés**) ;
+  - longueur de `solution` : min 328, médiane 1717,5, moyenne 1819, max 4469 ;
+  - **13 multi-label** ; **195 avec code explicite / 17 sans** (attendu 195/17) ;
+  - classes EC : 1=25, 2=82, 3=65, 4=7, 5=15, 6=15, 7=3 — **classes 4 et 7 sous
+    10 enregistrements**, à signaler dans les résultats par classe ;
+  - échantillon : 200 lignes (183 avec code, 17 sans), 12 hors échantillon,
+    **0 strate incohérente** entre `05_sample.csv`/`08_sample_160.csv` et le recalcul ;
+  - poids de repondération recalculés : **0,9198** et **0,0802** (= 195/212 et 17/212).
+- **Aucune extraction lancée.** `data/raw/` intact. `02_extract.py` pas encore écrit.

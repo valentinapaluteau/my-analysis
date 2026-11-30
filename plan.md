@@ -79,16 +79,33 @@ Contraintes :
 |---|---|
 | Fournisseur | **Ollama, en local** (aucun service externe) |
 | Modèle | **`gpt-oss:20b`** |
-| Digest | **à compléter avant extraction** (`ollama show gpt-oss:20b`) |
+| Digest | **`f38aa0c53da5f8c49d08c43a99df24ff53167fe68e24664a7777288e7656fdfe`** (relevé le 2026-11-30 via `http://localhost:11434/api/tags`) |
+| Identifiant court (`ollama list`) | `f38aa0c53da5` |
+| Version d'Ollama | **0.40.19** |
+| Architecture / paramètres | `gpt-oss`, **20.9 B** |
+| Quantification | **MXFP4** |
+| Taille sur disque | 13 793 441 566 octets (≈ 13 Go) |
+| Contexte | 131 072 jetons ; longueur d'embedding 2880 |
+| Template | `harmony` |
+| Capacités | completion, tools, thinking (`low` / `medium` / `high`) |
 | Endpoint | `http://localhost:11434/api/generate` |
-| Date de l'exécution | **à compléter avant extraction** (UTC) |
-| Température | 0 |
+| Date de l'exécution | **2026-11-30 (UTC)** — à mettre à jour si le lancement est reporté |
+| Température | **0** (imposée par le script : le défaut du modèle est **1**) |
 | Seed | 42 (`options.seed`) |
 | Passes | 1 |
 | Clé API | **aucune** |
 | Matériel | Apple M2, 16 Go de RAM (le modèle occupe ≈ 13 Go) |
 
-- Le digest et la date sont **obligatoirement** renseignés ici avant le lancement.
+- Le digest et la date sont **renseignés ci-dessus avant toute extraction** (exigence du
+  projet) ; toute extraction lancée avec un autre digest doit être signalée comme
+  non reproductible.
+- **Température** : `ollama show` indique `temperature 1` comme paramètre par défaut du
+  modèle. Le script doit donc envoyer **explicitement** `options.temperature = 0`, sans
+  quoi la valeur 0 du plan ne serait pas appliquée.
+- **Thinking** : le modèle a un mode de raisonnement (`default medium`). Le choix de le
+  laisser actif ou de le désactiver **n'est pas encore tranché** ; il doit l'être avant
+  d'écrire `02_extract.py`, car il change la latence, la longueur des réponses et la
+  reproductibilité. Une fois tranché, la valeur doit être écrite ici.
 - Les poids sont **fixes** : contrairement à une API, le modèle ne peut pas être redirigé
   vers une version plus récente. La reproductibilité dépend du digest journalisé et de la
   version d'Ollama.
