@@ -150,11 +150,13 @@ Contraintes :
   `--num-predict` plus élevé. L'écart est journalisé dans le JSONL (champ `parameters`)
   et dans `journal.md` ; le texte reste compté dans l'analyse. **Aucun texte n'est
   abandonné.**
-- **Thinking, réserve** : `"think": false` réduit fortement le raisonnement mais ne
-  l'élimine pas totalement. Sur les 215 premières tentatives, **1** a généré 400 jetons
-  avec une réponse vide (`done_reason = length`) : des jetons ont été produits sans être
-  retournés. Le champ `thinking_chars` est journalisé depuis le 2026-12-01 pour le
-  vérifier. À mentionner dans le compte-rendu.
+- **Thinking, réserve confirmée** : `"think": false` est bien envoyé, mais le modèle
+  produit quand même du raisonnement. Sur la reprise du row 160, Ollama a retourné
+  **1022 caractères** dans le champ `thinking` (`done_reason = stop`, `eval_count = 405`)
+  alors que `think = false`. Sur les 215 premières tentatives, **1** a généré 400 jetons
+  avec une réponse vide. Le champ `thinking_chars` est journalisé depuis le 2026-12-01.
+  Conséquence à dire dans le compte-rendu : le raisonnement n'est **pas** totalement
+  désactivé, seulement réduit ; cela ajoute de la variance, pas un biais connu.
 - **Séquence de validation** (décidée le 2026-11-30) :
   1. **3 textes** (rows 1–3) — faits le 2026-11-30 : 3/3 exact sur les quatre colonnes,
      aucun raisonnement parasite, JSON propre. Détails dans `journal.md`.

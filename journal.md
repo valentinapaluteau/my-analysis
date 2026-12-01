@@ -759,3 +759,25 @@ Commande exécutée par l'annotatrice :
   `data/derived/extractions.csv` (211 lignes). **Il manque le row 160** : une requête
   unique avec `--num-predict 1000` est proposée, en attente d'accord explicite.
 - **Aucun appel au modèle effectué par l'agent dans cette étape.** `data/raw/` intact.
+
+## 2026-12-01 — Row 160 récupéré : 212 textes sur 212
+
+- **Commande approuvée et exécutée** :
+  `caffeinate -i uv run python src/02_extract.py --execute --rows 160 --num-predict 1000`.
+- **Résultat** : tentative 1 `ok`, **87,8 s**, `eval_count = 405`,
+  `done_reason = stop`, JSON **complet**.
+- **Extrait** : `code_ec = 3.1.3.86` (le premier des trois cités),
+  `classe_ec = 3`, `nom_enzyme = INPP5D (Inositol polyphosphate-5-phosphatase D)`,
+  `type_preuve = autre`, `multi_label_detecte = true`.
+- **Réserves confirmées sur `think: false`** : Ollama a retourné **1022 caractères** dans
+  le champ `thinking` pour cet appel, malgré `think = false`. Le raisonnement n'est donc
+  **pas** totalement désactivé, seulement réduit. C'est consigné dans `plan.md` et devra
+  être dit dans le compte-rendu (variance, pas biais connu).
+- **Nuance de comparaison, row 160** : le label est `EC3.1.3.36,EC3.1.3.86`, donc la
+  classe vraie est le **premier** code, `3.1.3.36` ; le modèle a retenu `3.1.3.86`, que
+  le texte présente comme « Primary EC number ». Conséquence : `code_ec` **faux** face au
+  label, `classe_ec` **juste**. À traiter explicitement dans `03_score.py` (même logique
+  que le row 165).
+- **État final** : **212 `row_id` réussis sur 212**, `extractions.csv` **212 lignes**
+  (`row_id` 1 à 212 dans l'ordre), 0 manquant.
+- Coût total : 133 min environ pour le lancement complet, plus 1,5 min pour le row 160.
