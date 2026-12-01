@@ -1,9 +1,9 @@
 # Mistakes log
 
-This is the second graded deliverable: the record of where the agent went wrong and how it
-was found. The brief marks this axis **Reflection (30 %)** and asks for three things per
-mistake: **what went wrong**, **why it went wrong**, and **what that implies for relying on
-the agent next time**.
+This is the **second hand-in**: the record of where the agent went wrong and how it was
+found. The brief marks this axis **Reflection (30 %)** and asks for four things per
+mistake: **what went wrong**, **how it was found**, **why it went wrong**, and **what that
+implies for relying on the agent next time**. The first hand-in is `analysis.md`.
 
 Every entry therefore has the same five fields:
 
