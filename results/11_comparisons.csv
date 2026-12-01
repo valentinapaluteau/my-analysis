@@ -1,0 +1,4 @@
+comparison,n,rate_a,rate_b,diff,ci_low,ci_high,method,note
+code_ec − nom_enzyme,200,0.865000,0.860000,0.005000,-0.065000,0.075000,bootstrap_apparie_10000,"McNemar exact : a juste/b faux = 27, b juste/a faux = 26, p = 1"
+code_ec − type_preuve (6 cat.),200,0.865000,0.520000,0.345000,0.265000,0.425000,bootstrap_apparie_10000,"McNemar exact : a juste/b faux = 79, b juste/a faux = 10, p = 1.874e-14"
+nom_enzyme − type_preuve (6 cat.),200,0.860000,0.520000,0.340000,0.255000,0.420000,bootstrap_apparie_10000,"McNemar exact : a juste/b faux = 80, b juste/a faux = 12, p = 1.716e-13"

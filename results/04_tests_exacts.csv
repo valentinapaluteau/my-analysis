@@ -1,0 +1,7 @@
+comparison,group_a,n_a,errors_a,rate_a,group_b,n_b,errors_b,rate_b,odds_ratio,p_fisher,note
+code_explicite,oui,195,11,0.0564,non,17,17,1.0000,0,4.182e-18,17/17 erreurs sans code écrit : séparation
+multi_label,oui,13,8,0.6154,non,199,20,0.1005,14.32,2.855e-05,
+classe_reelle = 3,oui,65,15,0.2308,non,147,13,0.0884,3.092,0.007604,
+classe_reelle = 1,oui,25,1,0.0400,non,187,27,0.1444,0.2469,0.2122,
+longueur > médiane,oui,106,22,0.2075,non,106,6,0.0566,4.365,0.001897,
+ambiguite (≥ 2 codes ou classes),oui,24,10,0.4167,non,188,18,0.0957,6.746,0.0001877,

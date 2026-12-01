@@ -1,0 +1,43 @@
+section,variable,value,n,note
+journal,lignes_tentatives,216,216,
+journal,tentatives_ok,212,216,
+journal,tentatives_parse_error,4,216,
+journal,row_id_reussis,212,212,
+journal,row_id_manquants,0,212,[]
+journal,rows_avec_plusieurs_tentatives,1,212,[55]
+journal,modeles_distincts,1,216,gpt-oss:20b
+journal,digests_distincts,1,216,f38aa0c53da5f8c49d08c43a99df24ff53167fe68e24664a7777288e7656fdfe
+journal,versions_ollama,1,216,0.40.19
+journal,hash_prompt,1,216,7e97e2721f159f80a9ac4ffab4c1f8aba24a9440a841b4861c69b27ae9ec9138
+parametres,temperature|seed|num_ctx|num_predict|think|format,0|42|8192|400|False|json,215,
+parametres,temperature|seed|num_ctx|num_predict|think|format,0|42|8192|1000|False|json,1,
+parametres,lignes_avec_num_predict_different_de_400,1,216,row_id [160] ; exception documentée (texte tronqué à 400 jetons)
+thinking,lignes_avec_champ_thinking_chars,1,216,champ ajouté au script le 2026-12-01 : les tentatives antérieures ne l'ont pas
+thinking,tentatives_avec_thinking_non_vide,1,1,raisonnement renvoyé malgré think=false ; row_id [160]
+thinking,caracteres_thinking_max,1022,1,
+latence,latence_min_s,18.9,212,
+latence,latence_mediane_s,34.7,212,
+latence,latence_max_s,110.6,212,
+latence,latence_moyenne_s,37.8,212,
+dates,premier_appel_utc,2026-11-30T20:55:05Z,216,
+dates,dernier_appel_utc,2026-12-01T06:53:03Z,216,
+csv,lignes,212,212,
+csv,multi_label_detecte,16,212,
+csv,code_non_trouve,16,212,
+csv,nom_non_trouve,1,212,
+csv,parse_ok_false,0,212,
+csv,parse_flags_non_vides,16,212,{'multi_label_detecte': 16}
+csv,classe_ec=(vide),16,212,
+csv,classe_ec=1,24,212,
+csv,classe_ec=2,76,212,
+csv,classe_ec=3,58,212,
+csv,classe_ec=4,6,212,
+csv,classe_ec=5,15,212,
+csv,classe_ec=6,15,212,
+csv,classe_ec=7,2,212,
+csv,type_preuve=alignement,104,212,
+csv,type_preuve=aucune,24,212,
+csv,type_preuve=autre,25,212,
+csv,type_preuve=domaine,29,212,
+csv,type_preuve=motif,19,212,
+csv,type_preuve=site_actif,11,212,

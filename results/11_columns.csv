@@ -1,0 +1,23 @@
+metric,group,n,correct,rate,ci_low,ci_high,ci_method,note
+code_ec_copier,echantillon_200_non_repondere,200,173,0.865000,0.810709,0.905534,wilson,échantillon stratifié : non représentatif du dataset
+code_ec_copier,avec_code,183,173,0.945355,0.902347,0.970051,wilson,
+code_ec_copier,sans_code,17,0,0.000000,0.000000,0.184318,wilson,
+code_ec_copier,repondere_dataset_212,200,174,0.869548,0.839391,0.894680,bootstrap_stratifie_10000,(195/212)×0.9454 + (17/212)×0.0000
+nom_enzyme_interpreter,echantillon_200_non_repondere,200,172,0.860000,0.805101,0.901330,wilson,échantillon stratifié : non représentatif du dataset
+nom_enzyme_interpreter,avec_code,183,155,0.846995,0.787751,0.891969,wilson,
+nom_enzyme_interpreter,sans_code,17,17,1.000000,0.815682,1.000000,wilson,
+nom_enzyme_interpreter,repondere_dataset_212,200,172,0.859264,0.809001,0.904500,bootstrap_stratifie_10000,(195/212)×0.8470 + (17/212)×1.0000
+type_preuve_6cat,echantillon_200_non_repondere,200,104,0.520000,0.451038,0.588208,wilson,échantillon stratifié : non représentatif du dataset
+type_preuve_6cat,avec_code,183,97,0.530055,0.457870,0.601004,wilson,
+type_preuve_6cat,sans_code,17,7,0.411765,0.216111,0.639946,wilson,
+type_preuve_6cat,repondere_dataset_212,200,104,0.520569,0.450201,0.590009,bootstrap_stratifie_10000,(195/212)×0.5301 + (17/212)×0.4118
+type_preuve_5cat_sensibilite,echantillon_200_non_repondere,200,105,0.525000,0.455974,0.593084,wilson,échantillon stratifié : non représentatif du dataset
+type_preuve_5cat_sensibilite,avec_code,183,98,0.535519,0.463272,0.606305,wilson,
+type_preuve_5cat_sensibilite,sans_code,17,7,0.411765,0.216111,0.639946,wilson,
+type_preuve_5cat_sensibilite,repondere_dataset_212,200,105,0.525595,0.455227,0.595345,bootstrap_stratifie_10000,(195/212)×0.5355 + (17/212)×0.4118
+type_preuve_6cat,type_preuve_ref=alignement,75,67,0.893333,0.803386,0.944951,wilson,
+type_preuve_6cat,type_preuve_ref=domaine,11,6,0.545455,0.280092,0.787287,wilson,
+type_preuve_6cat,type_preuve_ref=motif,9,8,0.888889,0.565000,0.980109,wilson,groupe < 10 : taux instable
+type_preuve_6cat,type_preuve_ref=site_actif,3,2,0.666667,0.207660,0.938508,wilson,groupe < 10 : taux instable
+type_preuve_6cat,type_preuve_ref=autre,12,3,0.250000,0.088942,0.532305,wilson,
+type_preuve_6cat,type_preuve_ref=aucune,90,18,0.200000,0.130424,0.294137,wilson,
