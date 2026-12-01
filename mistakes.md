@@ -283,8 +283,10 @@ read term by term before being used.
 
 **What went wrong.** The first version of the name comparison stripped parentheses only on
 the reference side. `Glucose-1-phosphate thymidylyltransferase (EC 2.7.7.24)` was therefore
-counted as an error, and so were about 40 names that differ from the reference only by an
-identifier, a gloss or a species qualifier.
+counted as an error, and so were dozens of names that differ from the reference only by an
+identifier, a gloss or a species qualifier. Measured on the 200 annotated texts, the
+matcher scored **45.5 %** where the fixed rule scores **86.0 %** — a 40-point
+understatement, in the direction that makes the model look worse.
 
 **How it was found.** The script prints every name it judges incorrect; reading 40 of them
 made the pattern obvious within a minute.
@@ -293,7 +295,8 @@ made the pattern obvious within a minute.
 The test data (the model's answers) has a different shape from the reference strings.
 
 **What it implies.** A comparison rule can be right in principle and wrong in
-implementation, and the bias runs in one direction (here, understating accuracy). Printing
+implementation, and the bias runs in one direction (here, understating accuracy by 40
+points). Printing
 the rejects is what makes such a bias visible; a single aggregate number would have hidden
 it.
 

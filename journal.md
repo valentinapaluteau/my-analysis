@@ -936,3 +936,62 @@ Commande exécutée par l'annotatrice :
 - Taux d'erreur par quintile de longueur : 4,8 % → 4,7 % → 14,3 % → 16,3 % → 26,2 %.
   La relation n'est pas monotone au début, elle l'est ensuite.
 - **Aucun appel au modèle. `data/raw/` intact.**
+
+## 2026-12-01 (fin) — `report.md`, relecture des chiffres, corrections
+
+### `report.md` — écrit en anglais
+
+Structure **Analysis → Verification → Reflection** (50 / 20 / 30), comme demandé par le
+brief. Chaque tableau nomme le fichier de `results/` et le script qui l'a produit.
+Sections : résumé (5 points), question et design, analyse en 9 sous-sections (extraction,
+nombre principal, sélection entre codes, explicitation, multi-label/longueur/ambiguïté,
+copier vs interpréter, classes EC, plafond, ce que les chiffres ne disent pas),
+vérification, réflexion, limites, reproduction.
+
+### Relecture chiffre par chiffre (tous relus contre `results/`)
+
+- Vérifiés et **exacts** : 184/212 [81,6 ; 90,7] ; 195/212 ; −5,2 pts [−8,5 ; −2,4]
+  p = 0,00098 ; 194/18 → 94,8 % / 0 % ; 172/24 → 98,8 % / 58,3 % ; multi-label
+  13/5 (38,5 %) contre 199/179 (89,9 %) ; Fisher OR 14,3 p = 2,9e-05 ; longueur OR 4,4
+  p = 0,0019 ; ambiguïté OR 6,7 p = 0,00019 ; quintiles 4,8 / 4,7 / 14,3 / 16,3 / 26,2 % ;
+  code 173/200, nom 172/200, type_preuve 104/200 ; comparaisons appariées +0,5 / +34,5 /
+  +34,0 pts ; matrices de confusion ; 0/17 au plafond ; 6 désaccords texte/label = 2,8 pts.
+- **Trois erreurs trouvées et corrigées** :
+  1. l'IC du multi-label dans le tableau de régression était recopié d'un autre modèle :
+     `[4,6 ; 89,4]` → **`[5,4 ; 76,5]`** (exp des bornes log-odds 1,6845 et 4,3377) ;
+     l'OR du résumé passe de 15,6 (modèle avec classe 3) à **20,3** (modèle retenu).
+  2. « the run took about 133 minutes » : 133,6 min est le **temps modèle cumulé**, pas la
+     durée écoulée (≈ 10 h entre le premier et le dernier appel). Les deux sont maintenant
+     écrits, avec la source.
+  3. « slightly lower » pour les noms sur les textes avec code : 84,7 % contre 94,5 %
+     n'est pas « légèrement » plus bas. Corrigé.
+- **Corrigé aussi** : « 216 attempts : 4 failed on JSON truncation » → 4 échecs de parsing
+  (1 réponse vide row 55, 3 JSON tronqués row 160), et « 17 texts that do not contain the
+  reference code » → « contain none of the label's codes » (17 = aucun code du label ;
+  18 = premier code absent).
+- **Mesure ajoutée** : la première version du comparateur de noms donnait **91/200
+  (45,5 %)** au lieu de 172/200 (86,0 %), soit **40 points** de sous-estimation, pas 20.
+  Recalculé en réimplémentant l'ancienne règle sur les mêmes fichiers ; le chiffre est
+  maintenant dans `mistakes.md` (entrée 12) et dans la réflexion du rapport.
+- **Sources ajoutées** aux tableaux 2.4 et 2.7, et aux lignes 1–2 du tableau 2.5.
+
+### `plan.md` — décisions 24 à 28
+
+Nombre principal (code à 4 niveaux, premier code, 212) ; règle d'implémentation des noms
+(containment) ; régression en séparation → modèle déclaré non estimable + modèle réduit +
+tests exacts ; liste des fichiers de résultats supplémentaires du 2026-12-01 ; rappel
+qu'aucune analyse causale, imputation ou suppression n'est faite.
+
+### Reproductibilité
+
+Pipeline complet relancé sans appel au modèle, dans l'ordre : `02b`, `03`, `04`, `11`,
+`12`, `13`, `14`. **Aucun fichier de `results/` n'a changé** (git ne voit aucune
+modification) et `14_verify.py` repasse **15/15**. Les chiffres du rapport sont donc
+reproductibles à partir des données et du code.
+
+### Reste à faire (non bloquant)
+
+- **Recalcul humain** du nombre principal depuis `results/14_headline_check_export.csv`
+  (Numbers : `COUNTIF(D2:D213;1)/212` → attendu 184/212) ; à consigner dans
+  `verification.md` §3 et ici.
+- Session fraîche avec GLM-5.3-Flash Free (sortie de séance, non notée).

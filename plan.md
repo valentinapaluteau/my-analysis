@@ -650,3 +650,27 @@ fusions, comparaison de l'**ensemble** des composants.
     `data/derived/manual_annotation_corrections.csv` et appliquées par
     `07_import_annotations.py` après vérification de l'ancienne valeur. La row 40 est
     confirmée : nom hypothétique → pas de nom, preuve `motif` conservée.
+24. **Nombre principal (2026-12-01)** : exactitude du **code EC à 4 niveaux**, comparée
+    au **premier code** du `label`, sur les **212** enregistrements. Le taux repondéré de
+    l'échantillon de 200 est un **contrôle de cohérence**, pas le nombre de tête.
+25. **Implémentation de la comparaison des noms (2026-12-01)** : le nom extrait est
+    correct s'il **contient tous les mots** du nom de référence (ordre libre), après
+    retrait des parenthèses, des gloques `also known as` / `also called` / `a.k.a.` /
+    `formerly` et des qualificatifs `from …`. Un nom **plus vague** est incorrect
+    (`kinase` ≠ `histidine kinase`) ; un nom plus précis, avec identifiant ou espèce
+    entre parenthèses, reste correct (règle 5 ci-dessus). Le script imprime la liste des
+    noms rejetés, relue un par un.
+26. **Régression (2026-12-01)** : la spécification prévue est en **séparation parfaite**
+    (`code_explicite = non` → 17 erreurs sur 17). Le script la déclare **non estimable**
+    (`status = separation`) au lieu de publier des coefficients artificiels, estime un
+    **modèle réduit** (longueur + multi-label) et ajoute les **tests exacts** prévus en
+    cas de peu d'événements. L'indicatrice « classe 3 » est une **sensibilité**, pas le
+    modèle principal.
+27. **Fichiers de résultats supplémentaires (2026-12-01)**, tous descriptifs et sans
+    appel au modèle : `02b_extraction_summary.csv` (comptages et latences),
+    `04_tests_exacts.csv` (Fisher), `11_comparisons.csv` (comparaisons appariées),
+    `11_type_preuve_confusion.csv` (matrice de confusion), `13_figure_data.csv` (nombres
+    tracés), `14_verification.csv` (15 contrôles), `14_headline_check_export.csv`
+    (212 lignes pour un recalcul humain). Aucun ne remplace un fichier prévu.
+28. **Ce qui n'est pas fait** : aucune analyse causale, aucune imputation, aucune
+    suppression de ligne, aucun nouvel appel au modèle sans accord explicite.
