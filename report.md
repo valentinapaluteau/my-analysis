@@ -283,7 +283,9 @@ and it fails by choosing badly among candidates, not by knowing enzymology.
 ## 3. Verification (20 %)
 
 The full record is in `verification.md`; the machine-readable version is
-`results/14_verification.csv` (15 checks, all passing), produced by `src/14_verify.py`.
+`results/14_verification.csv` (**15 automated checks, all passing**, produced by
+`src/14_verify.py`). The last row of the table below is the one check done outside the
+agent.
 
 | Check | Against what | Result |
 |---|---|---|
