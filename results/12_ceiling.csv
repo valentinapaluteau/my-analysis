@@ -1,0 +1,7 @@
+metric,n,count,rate,ci_low,ci_high,ci_method,note
+textes_sans_code_explicite,212,17,0.080189,0.050666,0.124654,wilson,sous-ensemble défini par has_explicit_code (05_sample.py)
+code_correct_sans_code,17,0,0.000000,0.000000,0.184318,wilson,"point 4 : si > 0, le modèle dépasse le texte"
+code_non_trouve_sans_code,17,16,0.941176,0.730180,0.989540,wilson,réponse correcte du point de vue de l'extraction
+autre_code_ecrit_dans_le_texte,17,1,0.058824,0.010460,0.269820,wilson,le texte nomme un autre code que celui du label
+code_invente_sans_code,17,0,0.000000,0.000000,0.184318,wilson,absent du texte ET du label
+code_correct_avec_code,195,184,0.943590,0.901827,0.968213,wilson,référence : plafond observé quand le code est écrit

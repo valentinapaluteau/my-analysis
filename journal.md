@@ -864,3 +864,75 @@ Commande exécutée par l'annotatrice :
   `results/03_comparisons.csv` (5 lignes),
   `results/03_text_label_disagreements.csv` (12 lignes).
 - **Aucun appel au modèle. `data/raw/` intact.**
+
+## 2026-12-01 (suite) — `04_errors`, `02b`, `11_interpreting`, `12_ceiling`, `13_figures`
+
+### `04_errors.py` — erreurs structurées ?
+
+- 28 erreurs de code sur 212. **Le modèle prévu par le plan n'est pas estimable** :
+  `code_explicite = non` donne **17 erreurs sur 17** → **séparation parfaite**. Le script
+  le détecte (`status = separation`) et le dit ; il n'affiche pas un coefficient
+  artificiellement énorme comme s'il était valide.
+- Même sans `code_explicite`, le modèle avec les 6 indicatrices de classe **ne converge
+  pas** (classes 5 et 6 sans aucune erreur → séparation quasi complète). Consigné.
+- **Modèle retenu** (`log longueur` + `multi_label`) : **AUC 0,809**, pseudo-R² 0,206,
+  28 événements, 9,3 événements par paramètre. Longueur : OR **8,46** par unité de log
+  [2,62 ; 27,3], p = 0,00035. Multi-label : OR **15,6** [4,0 ; 60,1], p = 7,1e-05.
+- Avec « classe 3 » en plus : OR 2,44 [0,97 ; 6,13], p = 0,057, AUC 0,815.
+- **Tests exacts** (`04_tests_exacts.csv`) : multi-label OR 14,3 (p = 2,9e-05) ;
+  classe 3 OR 3,1 (p = 0,0076) ; longueur > médiane OR 4,4 (p = 0,0019) ;
+  ambiguïté OR 6,7 (p = 0,00019) ; classe 1 OR 0,25 (p = 0,21).
+- **Choix faits sans demander** : (a) modèle de secours sans `code_explicite` ;
+  (b) modèle final longueur + multi-label ; (c) ajout d'une indicatrice « classe 3 » ;
+  (d) fichier `04_tests_exacts.csv` et tests de Fisher (le plan les autorise en cas de
+  peu d'événements, section « Puissance et limites ») ; (e) test sur `ambiguite`, non
+  prévu à l'étape 4. Tous sont signalés dans la colonne `note`.
+
+### `02b_extraction_summary.py` — chiffres de l'extraction
+
+- 216 tentatives, 212 `ok`, 4 `parse_error`, **212/212 `row_id`**, 1 seule ligne avec
+  `num_predict = 1000` (row 160), 1 seul modèle / digest / version / hash de prompt.
+- Latences : min 18,9 s, médiane 34,7 s, max 110,6 s, moyenne 37,8 s.
+- `thinking_chars` n'existe que sur **1 ligne** (row 160, 1022 caractères) : le champ a
+  été ajouté au script le 2026-12-01, les 215 tentatives antérieures ne le portent pas.
+  Le script le dit au lieu de laisser croire que tout a été vérifié.
+
+### `11_interpreting.py` — copier vs interpréter
+
+- **Comparaison des noms** : règle du plan appliquée strictement, avec une décision
+  d'implémentation à valider : le nom du modèle doit **contenir tous les mots** du nom de
+  référence (ordre libre), après retrait des parenthèses, des gloques « also known as » et
+  des qualificatifs « from … ». Conséquence : un nom **plus vague** est incorrect
+  (`kinase` ≠ `histidine kinase`), un nom plus précis ou suivi d'un identifiant reste
+  correct. Les 28 noms jugés incorrects ont été relus un par un.
+- Sur les 200 textes : **code 173/200**, **nom 172/200**, **type_preuve 104/200 (52,0 %)**,
+  5 catégories 105/200 (52,5 %).
+- Repondéré : code **86,95 %**, nom **85,93 %**, type_preuve **52,06 %**.
+- **Le nom n'est pas moins fiable que le code** : écart +0,5 point [−6,5 ; +7,5],
+  McNemar p = 1. La théorie 3 est donc **fausse pour le nom** et **vraie pour le type de
+  preuve** (+34,5 points, p = 1,9e-14).
+- **Le type de preuve est le point Faible** : sur les **90** textes annotés « aucune »,
+  le modèle n'en trouve aucune dans **18** seulement ; il répond « alignement » 26 fois,
+  « autre » 21 fois, « domaine » 16 fois. Il **fabrique une preuve** là où l'annotatrice
+  n'en voit pas.
+- Cas vérifié à la main : **row 18**, texte de 1160 caractères qui décrit une réaction
+  chimique sans aucun alignement ; le modèle répond `alignement`. L'annotation « aucune »
+  est la bonne.
+- Groupes < 10 : `motif` (9) et `site_actif` (3) signalés.
+- **Choix faits sans demander** : fichier `11_comparisons.csv` (différences appariées) et
+  `11_type_preuve_confusion.csv` (matrice de confusion), utiles à l'interprétation.
+
+### `12_ceiling.py` — plafond
+
+- 17 textes sans code : **0 code correct**, **16 « non trouvé »**, 1 autre code réellement
+  écrit (row 165), **0 invention**. Le point 4 de « ce qui me contredirait » n'est **pas**
+  déclenché.
+- Référence : 184/195 = 94,4 % quand le code est écrit.
+
+### `13_figures.py` — figures
+
+- 4 PNG dans `results/` (groupe, classe, copier/interpréter, longueur) + les nombres
+  tracés dans `results/13_figure_data.csv`.
+- Taux d'erreur par quintile de longueur : 4,8 % → 4,7 % → 14,3 % → 16,3 % → 26,2 %.
+  La relation n'est pas monotone au début, elle l'est ensuite.
+- **Aucun appel au modèle. `data/raw/` intact.**
