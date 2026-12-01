@@ -1006,3 +1006,49 @@ reproductibles à partir des données et du code.
   `label` (celles-ci restent couvertes par les contrôles 7, 8 et 13 de `14_verify.py`).
 - Consigné dans `verification.md` §3 et dans le tableau du rapport (§3) ; les deux phrases
   « prepared and still to be done » ont été remplacées.
+
+## 2026-12-01 — Deux rendus au lieu de trois (décision de l'utilisatrice)
+
+Le brief dit : « At the end you hand in two things: your analysis, and a record of where
+the agent went wrong and how you found out. » Trois fichiers avaient été préparés ; ils
+sont ramenés à **deux rendus**.
+
+| Rendu | Fichier | Axes |
+|---|---|---|
+| 1. L'analyse | `analysis.md` | Analysis 50 % + Verification 20 % (§3 + annexe A) |
+| 2. La trace des erreurs | `mistakes.md` | Reflection 30 % |
+
+### Ce qui a changé
+
+- `report.md` → **`analysis.md`** (`git mv`).
+- `verification.md` → **`annexes/verification.md`**, avec un en-tête « copie de travail,
+  non rendue séparément ». L'utilisatrice a demandé d'en **garder une copie**.
+- **Annexe A** ajoutée à `analysis.md` : le journal de vérification complet (A.1 les 15
+  contrôles automatiques, A.2 les contrôles par lecture, A.3 les contrôles hors agent,
+  A.4 ce qui n'est pas vérifié, A.5 ce que la vérification a changé).
+- **§4 Reflection retirée** de `analysis.md` : elle dupliquait l'axe 30 %, qui est le
+  second rendu. Une phrase renvoie à `mistakes.md`. Les sections suivantes sont
+  renumérotées (Limitations §4, Reproduction §5).
+- `mistakes.md` : contenu inchangé, mais c'est désormais **le rendu 2** ; son résumé final
+  (quatre motifs récurrents + conséquence pratique) porte la réflexion.
+- `plan.md` : tableau des **deux rendus** à la place de l'ancienne liste de livrables ;
+  « Livrable 1 » pointe sur `analysis.md`, la vérification est sa §3 + annexe A.
+- `AGENTS.md` : la règle sur le rapport final est remplacée par la règle des **deux
+  rendus** (analysis.md + mistakes.md ; `annexes/` n'est pas rendu).
+- `annexes/defence_sheet.md` : note de travail pour l'utilisatrice — 12 affirmations à
+  pouvoir défendre (source, ce qui les contredirait), questions probables, passages qui
+  sont de l'interprétation et non des faits, décision sur la déclaration d'usage de l'IA,
+  contrôles avant envoi. **Non rendue.**
+
+### Aucun chiffre modifié
+
+Aucune analyse, aucun appel au modèle, aucune ligne de `results/` touchée. Contrôles
+relancés : `14_verify.py` 15/15, `data/raw/` intact.
+
+### Liste d'envoi
+
+1. `analysis.md` (analyse + vérification).
+2. `mistakes.md` (trace des erreurs).
+
+Ne pas rendre : `annexes/`, `journal.md`, `plan.md`, `codebook.md`, `src/`, `data/`,
+`results/`. Deadline : **6 décembre 2026**.

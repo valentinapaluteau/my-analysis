@@ -1,8 +1,13 @@
-# Verification
+# Verification log (working annex)
 
-The brief marks verification at **20 %**: what was checked, how, and against what; evidence
-that the agent's output was tested rather than accepted. This document lists every check,
-including the ones that failed or that are still open.
+> **Working copy, not a separate submission.** The content of this file is merged into
+> `analysis.md` as **Appendix A**; the two hand-ins are `analysis.md` and `mistakes.md`.
+> This file is kept so the checks can be read and updated in one place, and so the git
+> history of the verification work stays visible.
+
+The brief marks verification at **20 %** as part of the analysis: what was checked, how,
+and against what; evidence that the agent's output was tested rather than accepted. This
+file lists every check, including the ones that failed or that are still open.
 
 Two rules govern this file:
 
@@ -127,7 +132,7 @@ Verification was not a formality: four results changed because of it.
    would have been reported as an invention; it is a text/label disagreement.
 3. **A model that cannot be estimated.** The regression specified in `plan.md` has perfect
    separation (`code_explicite = non` gives 17 errors out of 17). Reporting its coefficients
-   would have produced an odds ratio of 3.7e-13 with p = 0.9996 — meaningless. The script
+   would have produced an odds ratio of 2.7e-21 with p = 0.9994 — meaningless. The script
    detects the separation and reports a reduced model instead.
 4. **A matcher that was too strict.** The first name comparison marked
    `Glucose-1-phosphate thymidylyltransferase (EC 2.7.7.24)` wrong because of the EC suffix.
@@ -135,5 +140,5 @@ Verification was not a formality: four results changed because of it.
    the 28 remaining rejects were read one by one.
 
 The mirror image also holds: the checks that passed (digest, prompt hash, 212/212, no
-invented code, Wilson intervals) are the reason the numbers in the report can be quoted at
+invented code, Wilson intervals) are the reason the numbers in the analysis can be quoted at
 all.

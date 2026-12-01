@@ -45,16 +45,27 @@ noté : rien de ce qui est produit pendant les séances ne l'est.
 | **Reflection** | Ce qui a mal tourné, **pourquoi**, et ce que cela implique pour la confiance à accorder à l'agent la fois suivante | **30 %** |
 | **Verification** | Ce qui a été vérifié, **comment**, et **contre quoi** ; preuve que la sortie de l'agent a été testée et non acceptée | **20 %** |
 
+Le brief demande de rendre **deux choses** : « your analysis, and a record of where the
+agent went wrong and how you found out ». Les trois axes notés se répartissent donc ainsi :
+
+| Rendu | Fichier | Axes notés |
+|---|---|---|
+| **1. L'analyse** | `analysis.md` (anglais) | Analysis 50 % + Verification 20 % (§3 et annexe A) |
+| **2. La trace des erreurs de l'agent** | `mistakes.md` (anglais) | Reflection 30 % (quoi, comment découvert, pourquoi, implication) |
+
 Conséquences pour ce projet :
 
-- **Livrable 1 — l'analyse** : `report.md`, en **anglais**, structure
-  Analysis → Verification → Reflection, dans cet ordre et avec ces poids.
+- **Livrable 1 — l'analyse** : `analysis.md`, en **anglais**. L'analyse vient d'abord ;
+  la vérification (ce qui a été contrôlé, comment, contre quoi) est sa §3 et son
+  **annexe A**, parce que c'est la preuve que la sortie de l'agent a été testée. Le
+  journal de vérification détaillé reste dans `annexes/verification.md` : copie de
+  travail, **non rendue séparément**.
 - **Livrable 2 — la trace des erreurs de l'agent** : `mistakes.md`, avec pour chaque
   entrée *ce qui a mal tourné*, *comment on l'a découvert* (l'axe Verification) et
   *pourquoi / ce que cela implique* (l'axe Reflection). Un simple journal ne suffit pas.
-- **Deadline : 6 décembre 2026.** Rendu visé au plus tôt, dès que les trois axes sont
-  couverts. Aucune limite de pages n'est donnée dans le brief.
-- **Chaque chiffre du rapport** vient d'un fichier de `results/`, et le script qui l'a
+- **Deadline : 6 décembre 2026.** Rendu visé au plus tôt, dès que les deux rendus sont
+  complets. Aucune limite de pages n'est donnée dans le brief.
+- **Chaque chiffre de l'analyse** vient d'un fichier de `results/`, et le script qui l'a
   produit est nommé (règle déjà présente dans `AGENTS.md`).
 - **Sorties de séance, non notées** (à faire si le temps le permet, sans retarder les
   trois axes) : nombre principal recalculé sans l'agent ; même question relancée en

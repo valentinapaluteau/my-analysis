@@ -224,10 +224,10 @@ assumed a switch meant what its name says and did not verify on a real response.
 
 **What it implies.** Model parameters are not guarantees. Any claim of the form "we
 disabled X" needs a check on the output, not on the request. Here the effect is extra
-variance, not a known bias — but the report must not claim reasoning was off.
+variance, not a known bias — but the analysis must not claim reasoning was off.
 
 **Rule adopted.** `thinking_chars` logged from 2026-12-01; the limitation is stated in
-`plan.md` and in the report.
+`plan.md` and in the analysis.
 
 ---
 
@@ -301,7 +301,7 @@ the rejects is what makes such a bias visible; a single aggregate number would h
 it.
 
 **Rule adopted.** Print the rejected cases; read them; state the direction of the bias in
-the report (the name figure is a lower bound under this matcher for parenthetical answers).
+the analysis (the name figure is a lower bound under this matcher for parenthetical answers).
 
 ---
 
