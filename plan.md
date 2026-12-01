@@ -145,6 +145,16 @@ Contraintes :
   seulement échoué est retenté.
 - **Robustesse** : 3 tentatives par texte, pauses 5 s puis 15 s ; sortie contrainte en
   JSON (`format = "json"`) ; `keep_alive = "30m"` ; timeout 900 s par appel.
+- **Exception documentée** : si un texte dépasse le plafond de 400 jetons
+  (`done_reason = length`, JSON tronqué) après 3 tentatives, il est relancé **seul** avec
+  `--num-predict` plus élevé. L'écart est journalisé dans le JSONL (champ `parameters`)
+  et dans `journal.md` ; le texte reste compté dans l'analyse. **Aucun texte n'est
+  abandonné.**
+- **Thinking, réserve** : `"think": false` réduit fortement le raisonnement mais ne
+  l'élimine pas totalement. Sur les 215 premières tentatives, **1** a généré 400 jetons
+  avec une réponse vide (`done_reason = length`) : des jetons ont été produits sans être
+  retournés. Le champ `thinking_chars` est journalisé depuis le 2026-12-01 pour le
+  vérifier. À mentionner dans le compte-rendu.
 - **Séquence de validation** (décidée le 2026-11-30) :
   1. **3 textes** (rows 1–3) — faits le 2026-11-30 : 3/3 exact sur les quatre colonnes,
      aucun raisonnement parasite, JSON propre. Détails dans `journal.md`.
@@ -153,11 +163,11 @@ Contraintes :
      pas écrit dans le texte, arrêt et révision du prompt avant tout lancement complet.
   3. **207 textes restants**, la nuit, avec `caffeinate -i` et `nohup`.
 - **Débit observé** : ≈ 3 jetons/s, **31 à 64 s par texte** une fois le modèle chargé
-  (49 s de chargement initial) → **2 h 30 à 3 h 30** pour les 207 restants. Le log
-  d'exécution peut rester vide un moment : Python bufferise sa sortie quand elle est
-  redirigée. Le **JSONL fait foi** (écrit et `fsync` après chaque appel) ; le script est
-  réglé en sortie ligne par ligne depuis le 2026-11-30, mais le lancement en cours a
-  démarré avant ce réglage.
+  (49 s de chargement initial). **Réalisé** : 207 textes en **132,8 min** (≈ 38 s par
+  texte), du 2026-11-30 21:09:58 UTC à 23:22:45 UTC. Le log d'exécution peut rester vide
+  un moment : Python bufferise sa sortie quand elle est redirigée. Le **JSONL fait foi**
+  (écrit et `fsync` après chaque appel) ; le script est réglé en sortie ligne par ligne
+  depuis le 2026-11-30, mais le lancement en cours a démarré avant ce réglage.
 - **Commande de lancement complet** :
   `nohup caffeinate -i uv run python src/02_extract.py --execute > data/derived/extraction_run.log 2>&1 &`
 - **Date** : le lancement complet a lieu le **2026-11-30 vers 21:10 UTC** (22:10 heure

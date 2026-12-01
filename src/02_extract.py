@@ -408,6 +408,9 @@ def call_model(prompt: str, timeout: float) -> tuple[str, dict]:
         "prompt_eval_count": response.get("prompt_eval_count"),
         "total_duration_ns": response.get("total_duration"),
         "load_duration_ns": response.get("load_duration"),
+        # `think: false` ne garantit pas que le modèle n'émette aucun jeton de
+        # raisonnement : ce champ permet de le détecter a posteriori.
+        "thinking_chars": len(response.get("thinking") or ""),
     }
     return response.get("response", ""), meta
 
@@ -467,6 +470,8 @@ def write_csv(lines: list[dict]) -> None:
 # Principal
 # --------------------------------------------------------------------------- #
 def main() -> None:
+    global NUM_PREDICT
+
     # Sortie écrite ligne par ligne même quand stdout part dans un fichier.
     # Sans cela, Python bufferise par blocs (~8 Ko) et le log reste vide pendant
     # des dizaines de minutes, alors que le JSONL est déjà à jour.
@@ -478,11 +483,26 @@ def main() -> None:
     parser.add_argument("--rows", type=str, default=None, help="row_id précis, ex. 10,14,40")
     parser.add_argument("--timeout", type=float, default=900.0, help="délai max par appel (s)")
     parser.add_argument(
+        "--num-predict",
+        type=int,
+        default=NUM_PREDICT,
+        help="plafond de jetons générés (défaut : 400 ; à n'augmenter que pour un texte bloqué, "
+        "en le consignant dans le journal)",
+    )
+    parser.add_argument(
         "--allow-version-mismatch",
         action="store_true",
         help="journaliser un écart de version d'Ollama au lieu de s'arrêter",
     )
     args = parser.parse_args()
+
+    # Permet d'augmenter le plafond pour un seul texte bloqué, sans changer le défaut.
+    if args.num_predict != NUM_PREDICT:
+        print(
+            f"ATTENTION : num_predict = {args.num_predict} au lieu de {NUM_PREDICT}. "
+            "Écart à consigner dans le journal et dans plan.md."
+        )
+        NUM_PREDICT = args.num_predict
 
     data = load_raw()
     print(f"Textes lus    : {len(data)} (lecture seule de {RAW})")

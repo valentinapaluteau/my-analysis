@@ -724,3 +724,38 @@ Commande exécutée par l'annotatrice :
 - **Surveillance recommandée** : `wc -l data/derived/extractions_raw.jsonl` (doit passer
   de 6 à 212), et non `tail` du log, vide par intermittence.
 - **Aucune intervention sur le processus.** `data/raw/` intact.
+
+## 2026-12-01 — Fin du lancement complet : 211 textes sur 212
+
+- **Exécution terminée le 2026-11-30 à 23:22:45 UTC**, soit **132,8 min** (≈ 38 s par
+  texte). Bilan affiché par le script : `206 réussi(s), 1 échec(s)`, plus les 5 textes
+  déjà faits avant le lancement → **211 `row_id` réussis sur 212**.
+- **Journal** : 215 lignes = 211 `ok` + 4 `parse_error` (1 pour le row 55, 3 pour le
+  row 160). Un seul digest, une seule version d'Ollama, un seul hash de prompt sur
+  l'ensemble des lignes.
+- **Row 55** : tentative 1 vide (`eval_count = 400`, `done_reason = length`), tentative 2
+  réussie. Aucune donnée perdue : c'est le rôle des 3 tentatives.
+- **Row 160 : non extrait, cause identifiée.** Le texte cite **trois** codes EC
+  (`3.1.3.86`, `3.1.3.56`, `3.1.3.36`) et un nom long ; les 3 tentatives atteignent
+  `eval_count = 400` avec `done_reason = length`, donc un **JSON tronqué**
+  (`json_absent`). Le plafond de 400 jetons est trop bas pour ce texte.
+- **Row 165, cas à connaître** : le texte écrit **EC 2.7.11.1** alors que le label est
+  **EC2.7.11.26**. Le modèle a recopié `2.7.11.1`, c'est-à-dire **ce qui est écrit**, pas
+  le label. Ce n'est **pas** une invention : le texte nomme un autre code. Ce sera compté
+  comme erreur à la comparaison, à juste titre, mais il faudra le dire.
+- **16 des 17 textes sans code explicite** ont reçu `non trouvé` ; le 17e est le row 165
+  ci-dessus (code différent réellement écrit). **Aucun code inventé** : le critère n° 4
+  du plan n'est pas déclenché.
+- **Row 40** : `nom_enzyme = non trouvé`, ce qui est **correct** (nom seulement
+  hypothétique, décision d'annotation confirmée).
+- **15 lignes** portent `multi_label_detecte` ; **0** `parse_ok = False` parmi les 211.
+- Classes extraites : 1=24, 2=76, 3=57, 4=6, 5=15, 6=15, 7=2, vide=16.
+- Latences : min 19 s, médiane 35 s, max 111 s.
+- **Script** : ajout de `--num-predict` (défaut 400, à n'augmenter que pour un texte
+  bloqué, avec consigne écrite) et journalisation de `thinking_chars`.
+- **`plan.md`** : exception documentée pour un texte bloqué, réserve sur `think=false`
+  (1 tentative sur 215 avec 400 jetons générés et réponse vide), durée réelle consignée.
+- **Données enregistrées** : `data/derived/extractions_raw.jsonl` (215 lignes),
+  `data/derived/extractions.csv` (211 lignes). **Il manque le row 160** : une requête
+  unique avec `--num-predict 1000` est proposée, en attente d'accord explicite.
+- **Aucun appel au modèle effectué par l'agent dans cette étape.** `data/raw/` intact.
