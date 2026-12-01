@@ -1,0 +1,6 @@
+comparison,group_a,n_a,rate_a,group_b,n_b,rate_b,diff,ci_low,ci_high,method,note
+code_ec_4niveaux : code_explicite oui − non,oui,195,0.943590,non,17,0.000000,0.943590,0.754600,0.968213,newcombe,"Newcombe (score, non apparié) ; contradiction si IC contient 0 ou écart < 5 pts"
+code_ec_4niveaux : multi_label oui − non,oui,13,0.384615,non,199,0.899497,-0.514882,-0.725248,-0.250035,newcombe,
+classe_ec : code_explicite oui − non,oui,195,0.994872,non,17,0.058824,0.936048,0.723764,0.984595,newcombe,"Newcombe (score, non apparié) ; contradiction si IC contient 0 ou écart < 5 pts"
+classe_ec : multi_label oui − non,oui,13,0.923077,non,199,0.919598,0.003479,-0.254524,0.081775,newcombe,
+code_ec_4niveaux − classe_ec (apparié),code_ec_4niveaux,212,0.867925,classe_ec,212,0.919811,-0.051887,-0.084906,-0.023585,bootstrap_apparie_10000,"McNemar exact : code juste/classe fausse = 0, classe juste/code faux = 11, p = 0.0009766"

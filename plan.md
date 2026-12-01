@@ -32,6 +32,42 @@ la façon dont le texte exprime l'information. Plus précisément :
    écrit dans le texte. Ce ne serait plus de l'extraction, mais le modèle qui utilise ses
    connaissances externes ou une fuite d'information, et il faudrait le signaler.
 
+## Projet final : ce qui est noté (brief du 2026-11-05)
+
+Le brief *Individual AI Project Brief* (20595 Business Analytics, Abhinav Pandey,
+5 novembre 2026) a été lu le **2026-12-01** (texte intégral fourni par l'utilisatrice ;
+accès au fichier des Downloads consigné dans `journal.md`). Seul le **projet final** est
+noté : rien de ce qui est produit pendant les séances ne l'est.
+
+| Axe noté | Ce qui est attendu | Poids |
+|---|---|---|
+| **Analysis** | L'analyse convient aux données et à la question, et les résultats sont interprétés correctement | **50 %** |
+| **Reflection** | Ce qui a mal tourné, **pourquoi**, et ce que cela implique pour la confiance à accorder à l'agent la fois suivante | **30 %** |
+| **Verification** | Ce qui a été vérifié, **comment**, et **contre quoi** ; preuve que la sortie de l'agent a été testée et non acceptée | **20 %** |
+
+Conséquences pour ce projet :
+
+- **Livrable 1 — l'analyse** : `report.md`, en **anglais**, structure
+  Analysis → Verification → Reflection, dans cet ordre et avec ces poids.
+- **Livrable 2 — la trace des erreurs de l'agent** : `mistakes.md`, avec pour chaque
+  entrée *ce qui a mal tourné*, *comment on l'a découvert* (l'axe Verification) et
+  *pourquoi / ce que cela implique* (l'axe Reflection). Un simple journal ne suffit pas.
+- **Deadline : 6 décembre 2026.** Rendu visé au plus tôt, dès que les trois axes sont
+  couverts. Aucune limite de pages n'est donnée dans le brief.
+- **Chaque chiffre du rapport** vient d'un fichier de `results/`, et le script qui l'a
+  produit est nommé (règle déjà présente dans `AGENTS.md`).
+- **Sorties de séance, non notées** (à faire si le temps le permet, sans retarder les
+  trois axes) : nombre principal recalculé sans l'agent ; même question relancée en
+  session fraîche ou avec l'autre modèle gratuit ; analyse faite deux fois (pas à pas
+  puis en autonomie) ; liste des choix faits sans l'utilisatrice.
+- **Modèles autorisés** (brief p. 5) : GLM-5.3-Flash Free, DeepSeek V4.1 Flash Free,
+  GPT-OSS en local (Ollama), Google AI Studio, GitHub Copilot après désactivation de
+  l'entraînement. Le projet utilise **GPT-OSS 20B en local** pour l'extraction : aucun
+  texte ne quitte le laptop, aucune donnée personnelle n'est envoyée.
+- **Fidélité au brief sur les idées** : le projet relève de l'idée 3, « Text into a table ».
+  Le brief demande explicitement de savoir *comment vérifier le travail de l'agent* et
+  *ce qui pourrait mal tourner* : ce sont les deux axes notés à 20 % et 30 %.
+
 ## Données
 
 - Source : `data/raw/FunctionEC_212.json` (lecture seule, jamais modifié).
@@ -217,9 +253,27 @@ Calculées **dans un script séparé, après** l'extraction (sauf mention contra
    paramètres, tentative et latence** dans `data/derived/extractions_raw.jsonl` ; écrire
    `data/derived/extractions.csv`. Gérer l'interruption et la reprise ; aucune clé API.
    **Ne pas lancer sans accord explicite.**
-3. **`03_score.py`** — comparer à `label` : exactitude globale avec intervalle de
-   confiance, par classe EC, et par groupe `code_explicite` (oui/non).
-   Signaler tout groupe de moins de 10 enregistrements. Écrire `results/03_accuracy.csv`.
+3. **`03_score.py`** — comparer à `label`, **sans aucun appel au modèle**. Règles :
+   - **Nombre principal** : exactitude du **code EC à 4 niveaux** (décision du 2026-12-01),
+     comparé au **premier code** du `label` (règle du projet), sur les **212**
+     enregistrements. C'est le chiffre de tête du rapport.
+   - **Secondaire** : exactitude de la **classe EC** (premier chiffre), même règle.
+   - **Désaccords texte/label** : si le code extrait est écrit dans `solution` mais
+     diffère du premier code du `label`, il est **compté en erreur** (la référence reste
+     le `label`) **et listé à part** dans `results/03_text_label_disagreements.csv`.
+   - **Sensibilité multi-label** : « le code extrait correspond à **n'importe quel** code
+     du `label` », rapportée seulement comme contrôle de robustesse.
+   - **Groupes** : global, par classe EC réelle (1–7), par `code_explicite` (oui/non).
+     Tout groupe de **moins de 10** est signalé dans la colonne `note` (classes 4 et 7).
+   - **Repondération** : `(195/212) × p_avec + (17/212) × p_sans`, **jamais** de moyenne
+     simple sur les 200, avec **bootstrap stratifié** (10 000 tirages, graine 42).
+   - **IC à 95 %** : **Wilson** pour chaque proportion ; bootstrap stratifié pour le taux
+     repondéré.
+   - **« non trouvé »** : taux rapporté séparément (code et nom) ; ce n'est pas une
+     valeur manquante mais une réponse, comptée en erreur pour le code.
+   - **Sorties** : `results/03_accuracy.csv`, `results/03_comparisons.csv` (différences
+     entre groupes avec IC), `results/03_text_label_disagreements.csv`.
+   - **Aucune suppression de ligne**, aucun test causal, aucune régression (c'est `04`).
 4. **`04_errors.py`** — régression logistique de l'erreur (oui/non) sur `code_explicite`,
    `log(longueur)`, `multi_label`, `classe_reelle` ; rapporter coefficients, IC, AUC,
    pseudo-R², et le nombre d'erreurs (événements). Écrire `results/04_model.csv`.
@@ -331,7 +385,7 @@ taux_repondere = (195/212) × p_avec + (17/212) × p_sans
 **Interdiction explicite** : ne pas calculer de moyenne simple sur les 200
 (`(183×p_avec + 17×p_sans)/200`), qui sur-pondère les cas sans code et fausse le taux.
 
-**Intervalle de confiance** : bootstrap **stratifié** — 1000 rééchantillonnages avec
+**Intervalle de confiance** : bootstrap **stratifié** — 10 000 rééchantillonnages avec
 remise **à l'intérieur de chaque strate**, poids `N_avec/N` et `N_sans/N` maintenus
 fixes, graine 42.
 
@@ -553,7 +607,7 @@ fusions, comparaison de l'**ensemble** des composants.
     `label`.
 12. Repondération des colonnes mesurées sur les 200 textes : formule
     `(N_avec/N) × p_avec + (N_sans/N) × p_sans` ; IC par bootstrap stratifié
-    (1000 tirages, graine 42). Aucune moyenne simple sur les 200.
+    (10 000 tirages, graine 42). Aucune moyenne simple sur les 200.
 13. Le code EC n'est pas repondéré (mesuré sur les 212).
 14. Les lecteurs d'annotation (`annotation_reader.html` pour les 40,
     `annotation_reader_160.html` pour les 160) sont générés depuis les feuilles

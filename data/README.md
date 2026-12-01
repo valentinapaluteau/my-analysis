@@ -132,6 +132,12 @@ Détail par ligne (valeurs brutes et normalisées, alias, corrections, drapeaux)
   (`code_ec`, `classe_ec`, `nom_enzyme`, `type_preuve`, `multi_label_detecte`,
   `parse_ok`, `parse_flags`, tentative, latence, date, modèle, digest, version, hash du
   template). Réécrit de façon atomique par `src/02_extract.py`.
-- **État au 2026-11-30** : essai de validation sur **3 textes** (rows 1–3), 3/3 exact ;
-  le reste n'est pas encore extrait. Le script reprend automatiquement là où il s'est
-  arrêté.
+- **État au 2026-12-01** : **212 textes sur 212** extraits (212 lignes dans
+  `extractions.csv`, 216 lignes dans le JSONL : 212 `ok` + 4 tentatives échouées
+  conservées). Un seul digest, une seule version d'Ollama et un seul hash de prompt sur
+  l'ensemble des lignes. Le row 160 a été relancé **seul** avec `--num-predict 1000`
+  (plafond de 400 jetons trop bas pour ce texte) : exception documentée dans `plan.md`
+  et `journal.md`, visible dans le champ `parameters` de sa ligne JSONL.
+- Colonnes dérivées à la comparaison, **jamais** pendant l'extraction : `label` fournit
+  le **premier** code et sa classe ; ces valeurs ne sont créées que dans
+  `src/03_score.py`.

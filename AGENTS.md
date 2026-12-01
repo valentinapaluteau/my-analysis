@@ -28,6 +28,8 @@ Extract facts from the explanation text in `data/raw/FunctionEC_212.json` into a
 - The extraction script must handle interruption and resume, and log every call: prompt, raw output, model name, digest, date, parameters, attempt and latency.
 - The manual annotation is the reference, made before seeing any model output, by a single non-expert annotator. Doubtful cases are recorded in `notes`; this is a declared limitation.
 - Keep `journal.md` up to date: after each completed step, add a dated entry (what was done, the commands, the results).
+- The final report (`report.md`) is written **in English**, in the order **Analysis → Verification → Reflection**, and follows the weights in the brief (50% / 30% / 20%): the analysis and its correct interpretation first, then what was checked and against what, then what went wrong and why. Every number quoted in it names the `results/` file and the script that produced it.
+- Every mistake found goes into `mistakes.md` as **what went wrong, how it was found, why it happened, and what it implies** for trusting the agent next time. A bare list of incidents is not enough.
 
 ## Files and folders
 - Code goes in `src/`, numbered in the order it runs (`01_load.py`, `02_extract.py`, ...).

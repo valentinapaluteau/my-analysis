@@ -1,0 +1,33 @@
+metric,group,n,correct,rate,ci_low,ci_high,ci_method,note
+code_ec_4niveaux,tous,212,184,0.867925,0.815736,0.907017,wilson,
+code_ec_4niveaux,code_explicite=oui,195,184,0.943590,0.901827,0.968213,wilson,
+code_ec_4niveaux,code_explicite=non,17,0,0.000000,0.000000,0.184318,wilson,
+code_ec_4niveaux,multi_label=oui,13,5,0.384615,0.177097,0.644771,wilson,
+code_ec_4niveaux,multi_label=non,199,179,0.899497,0.849869,0.933995,wilson,
+code_ec_4niveaux,classe_reelle=1,25,24,0.960000,0.804559,0.992904,wilson,
+code_ec_4niveaux,classe_reelle=2,82,72,0.878049,0.789870,0.932391,wilson,
+code_ec_4niveaux,classe_reelle=3,65,50,0.769231,0.653553,0.854862,wilson,
+code_ec_4niveaux,classe_reelle=4,7,6,0.857143,0.486872,0.974320,wilson,"groupe < 10 : taux instable, ne pas interpréter seul"
+code_ec_4niveaux,classe_reelle=5,15,15,1.000000,0.796117,1.000000,wilson,"100 % : résultat inhabituel, à vérifier avant de conclure"
+code_ec_4niveaux,classe_reelle=6,15,15,1.000000,0.796117,1.000000,wilson,"100 % : résultat inhabituel, à vérifier avant de conclure"
+code_ec_4niveaux,classe_reelle=7,3,2,0.666667,0.207660,0.938508,wilson,"groupe < 10 : taux instable, ne pas interpréter seul"
+classe_ec,tous,212,195,0.919811,0.875346,0.949334,wilson,
+classe_ec,code_explicite=oui,195,194,0.994872,0.971528,0.999094,wilson,
+classe_ec,code_explicite=non,17,1,0.058824,0.010460,0.269820,wilson,
+classe_ec,multi_label=oui,13,12,0.923077,0.666860,0.986290,wilson,
+classe_ec,multi_label=non,199,183,0.919598,0.873397,0.949906,wilson,
+classe_ec,classe_reelle=1,25,24,0.960000,0.804559,0.992904,wilson,
+classe_ec,classe_reelle=2,82,75,0.914634,0.834125,0.958033,wilson,
+classe_ec,classe_reelle=3,65,58,0.892308,0.793987,0.946846,wilson,
+classe_ec,classe_reelle=4,7,6,0.857143,0.486872,0.974320,wilson,"groupe < 10 : taux instable, ne pas interpréter seul"
+classe_ec,classe_reelle=5,15,15,1.000000,0.796117,1.000000,wilson,"100 % : résultat inhabituel, à vérifier avant de conclure"
+classe_ec,classe_reelle=6,15,15,1.000000,0.796117,1.000000,wilson,"100 % : résultat inhabituel, à vérifier avant de conclure"
+classe_ec,classe_reelle=7,3,2,0.666667,0.207660,0.938508,wilson,"groupe < 10 : taux instable, ne pas interpréter seul"
+code_ec_sensibilite_nimporte_quel_code,tous,212,190,0.896226,0.847883,0.930466,wilson,"contrôle de robustesse, pas le nombre principal"
+taux_code_non_trouve,tous,212,0,0.075472,0.046987,0.119068,wilson,"réponse du modèle, comptée en erreur pour le code"
+taux_code_non_trouve,code_explicite=non,17,0,0.941176,0.730180,0.989540,wilson,
+taux_code_non_trouve,code_explicite=oui,195,0,0.000000,0.000000,0.019319,wilson,
+taux_nom_non_trouve,tous,212,0,0.004717,0.000833,0.026231,wilson,"1 seul cas, correct (nom seulement hypothétique)"
+code_invente,tous,212,0,0.000000,0.000000,0.017798,wilson,code extrait absent du texte ET de tout code du label ; 0 attendu
+code_ec_4niveaux,repondere_echantillon_200,200,,0.869548,0.839391,0.894680,bootstrap_stratifie_10000,contrôle de cohérence : (195/212)×0.9454 + (17/212)×0.0000 ; aucune moyenne simple sur 200
+classe_ec,repondere_echantillon_200,200,,0.919502,0.904732,0.933962,bootstrap_stratifie_10000,contrôle de cohérence : (195/212)×0.9945 + (17/212)×0.0588 ; aucune moyenne simple sur 200

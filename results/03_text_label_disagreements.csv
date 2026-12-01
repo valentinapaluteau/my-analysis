@@ -1,0 +1,13 @@
+row_id,code_extrait,premier_code_label,tous_les_codes_label,code_est_dans_le_label,code_extrait_ecrit_dans_texte,classe_extraite,classe_reelle,note
+17,2.7.7.4,2.7.1.25,"2.7.1.25,2.7.7.4",oui,oui,2,2,"code présent dans le label mais pas en premier : erreur selon la règle du premier code, correct si l'on accepte n'importe quel code"
+57,2.7.7.50,2.1.1.56,2.1.1.56,non,oui,2,2,"le texte écrit ce code, le label en retient un autre : compté en erreur face au label, mais le modèle n'a rien inventé"
+76,3.1.3.16,3.1.3.48,"3.1.3.48,3.1.3.16",oui,oui,3,3,"code présent dans le label mais pas en premier : erreur selon la règle du premier code, correct si l'on accepte n'importe quel code"
+85,3.2.1.182,3.2.1.21,3.2.1.21,non,oui,3,3,"le texte écrit ce code, le label en retient un autre : compté en erreur face au label, mais le modèle n'a rien inventé"
+94,3.1.3.16,3.1.3.48,"3.1.3.48,3.1.3.16",oui,oui,3,3,"code présent dans le label mais pas en premier : erreur selon la règle du premier code, correct si l'on accepte n'importe quel code"
+110,3.2.1.91,3.2.1.8,"3.2.1.8,3.2.1.91",oui,oui,3,3,"code présent dans le label mais pas en premier : erreur selon la règle du premier code, correct si l'on accepte n'importe quel code"
+125,3.1.3.27,3.1.3.48,"3.1.3.48,3.1.3.16",non,oui,3,3,"le texte écrit ce code, le label en retient un autre : compté en erreur face au label, mais le modèle n'a rien inventé"
+134,3.6.1.56,3.6.1.55,3.6.1.55,non,oui,3,3,"le texte écrit ce code, le label en retient un autre : compté en erreur face au label, mais le modèle n'a rien inventé"
+135,2.4.99.28,3.4.16.4,3.4.16.4,non,oui,2,3,"le texte écrit ce code, le label en retient un autre : compté en erreur face au label, mais le modèle n'a rien inventé"
+160,3.1.3.86,3.1.3.36,"3.1.3.36,3.1.3.86",oui,oui,3,3,"code présent dans le label mais pas en premier : erreur selon la règle du premier code, correct si l'on accepte n'importe quel code"
+165,2.7.11.1,2.7.11.26,2.7.11.26,non,oui,2,2,"le texte écrit ce code, le label en retient un autre : compté en erreur face au label, mais le modèle n'a rien inventé"
+208,3.4.21.91,3.6.4.13,"3.6.4.13,2.1.1.56,3.6.1.15,2.7.7.48,3.4.21.91,2.1.1.57",oui,oui,3,3,"code présent dans le label mais pas en premier : erreur selon la règle du premier code, correct si l'on accepte n'importe quel code"

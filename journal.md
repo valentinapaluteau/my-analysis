@@ -781,3 +781,86 @@ Commande exécutée par l'annotatrice :
 - **État final** : **212 `row_id` réussis sur 212**, `extractions.csv` **212 lignes**
   (`row_id` 1 à 212 dans l'ordre), 0 manquant.
 - Coût total : 133 min environ pour le lancement complet, plus 1,5 min pour le row 160.
+
+## 2026-12-01 — Brief du professeur, mise à jour des documents, `03_score.py`
+
+### Lecture du brief (accès hors dossier)
+
+- L'utilisatrice a de nouveau fourni le brief du cours : fichier
+  `/Users/valentina/Downloads/Individual-AI-Project-Brief 1 (3).pdf`, puis le **texte
+  intégral collé dans la conversation**. Le PDF n'a pas pu être lu par l'agent (modèle
+  sans support PDF, aucun outil PDF installé, polices compressées) : l'extraction locale
+  n'a rendu que 191 caractères de ponctuation. **Accès hors dossier consigné ici**,
+  conformément à `AGENTS.md` ; aucun autre fichier des Downloads n'a été ouvert.
+- Contenu retenu : trois axes notés (**Analysis 50 %**, **Reflection 30 %**,
+  **Verification 20 %**), deadline au **6 décembre 2026**, aucun format ni nombre de
+  pages imposé, sorties de séance **non notées**.
+
+### Décisions de l'utilisatrice (2026-12-01)
+
+1. Nombre principal : **exactitude du code EC à 4 niveaux**.
+2. IC : Wilson par proportion, **bootstrap stratifié à 10 000 tirages** (graine 42).
+3. Multi-label : comparaison au **premier code** uniquement ; la sensibilité « n'importe
+   quel code » reste un contrôle secondaire.
+4. Rapport final : **en anglais**.
+5. Deadline : 6 décembre, rendu visé au plus tôt.
+6. Session fraîche : **GLM-5.3-Flash Free**, choisi pour la fiabilité plutôt que la
+   vitesse (à faire plus tard, non noté).
+
+### Mises à jour des documents
+
+- **`plan.md`** : nouvelle section « Projet final : ce qui est noté » (poids, deadline,
+  langue, livrables, sorties non notées, modèles autorisés, idée 3 du brief) ;
+  étape 3 (`03_score.py`) **détaillée** (premier code, Wilson, bootstrap, repondération,
+  trois fichiers de sortie, signalement des groupes < 10, désaccords texte/label) ;
+  bootstrap passé de 1 000 à **10 000** tirages aux deux endroits (décision du jour).
+- **`AGENTS.md`** : deux règles ajoutées — le rapport final est en anglais, dans l'ordre
+  Analysis → Verification → Reflection, avec les poids du brief ; chaque erreur de
+  `mistakes.md` doit dire **ce qui a mal tourné, comment on l'a trouvé, pourquoi, et ce
+  que cela implique**.
+- **`data/README.md`** : état de l'extraction mis à jour (212/212, exception row 160).
+
+### `src/03_score.py` — écrit et exécuté (aucun appel au modèle)
+
+- Lit `data/raw/FunctionEC_212.json` (lecture seule), `extractions.csv` et
+  `manual_annotation_200.csv` (uniquement pour définir l'échantillon de 200).
+- **Contrôles imprimés** : 212 enregistrements lus, 212 extractions, 0 manquant,
+  **0 ligne supprimée**, 200 `row_id` annotés.
+- **Résultat principal** : code EC à 4 niveaux **184/212 = 86,8 %**
+  [81,6 ; 90,7]. Classe EC : **195/212 = 92,0 %** [87,5 ; 94,9].
+- **Par `code_explicite`** : avec code **184/195 = 94,4 %** ; sans code **0/17**.
+  Classe : 194/195 = 99,5 % contre 1/17 = 5,9 %.
+- **Multi-label** : code **5/13 = 38,5 %** contre 89,9 % pour les non multi-label.
+  Classe : 92,3 % contre 92,0 % (pas de différence).
+- **Par classe réelle** (code) : 1 = 96,0 % (24/25), 2 = 87,8 % (72/82),
+  3 = **76,9 %** (50/65, le plus bas), 4 = 85,7 % (6/7), 5 = **100 %** (15/15),
+  6 = **100 %** (15/15), 7 = 66,7 % (2/3). Classes 4 et 7 (< 10) signalées.
+  **Les 100 % des classes 5 et 6 sont signalés comme inhabituels** : à vérifier avant
+  d'en tirer quoi que ce soit.
+- **Repondération (contrôle)** : 0,9198 × 0,9454 + 0,0802 × 0,0000 = **86,95 %**
+  [83,9 ; 89,5], très proche du taux direct de 86,8 % : la stratification ne change pas
+  la conclusion.
+- **« non trouvé »** : code 16/212 = 7,5 % (16/17 des sans-code) ; nom 1/212 = 0,5 %
+  (row 40, correct).
+- **Codes inventés** : **0/212** — le critère 4 de « ce qui me contredirait » n'est
+  **pas** déclenché.
+- **Désaccords texte/label** : **12** lignes, dont **6 multi-label** (le modèle a choisi
+  un autre code **présent dans le label** : rows 17, 76, 94, 110, 160, 208) et **6 vrais
+  désaccords** (rows 57, 85, 125, 134, 135, 165). Tous comptés en **erreur** face au
+  `label` ; aucun n'est une invention.
+- **Comparaisons** (`03_comparisons.csv`) : écart explicite oui−non = **+94,4 pts**
+  [75,5 ; 96,8] pour le code ; multi-label oui−non = **−51,5 pts** [−72,5 ; −25,0] ;
+  code − classe (apparié) = **−5,2 pts** [−8,5 ; −2,4], McNemar exact p = 0,00098
+  (0 cas code juste/classe fausse, 11 cas classe juste/code faux).
+- **Vérification indépendante** : recalcul à part, code différent, sans importer le
+  script → **184/212** et **195/212** identiques ; 28 erreurs de code listées une à une
+  (16 « non trouvé » + 12 désaccords), 17 erreurs de classe (16 « non trouvé » +
+  row 135, 2.4.99.28 contre 3.4.16.4).
+- **Choix fait sans demander** (à valider) : ajout de la comparaison appariée
+  code − classe (bootstrap + McNemar) et de la comparaison multi-label dans
+  `03_comparisons.csv` ; ce sont des comparaisons d'exactitude avec IC, dans l'esprit de
+  l'étape 3, mais elles ne sont pas listées mot pour mot dans `plan.md`.
+- Fichiers écrits : `results/03_accuracy.csv` (32 lignes),
+  `results/03_comparisons.csv` (5 lignes),
+  `results/03_text_label_disagreements.csv` (12 lignes).
+- **Aucun appel au modèle. `data/raw/` intact.**
