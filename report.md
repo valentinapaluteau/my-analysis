@@ -296,6 +296,7 @@ The full record is in `verification.md`; the machine-readable version is
 | Prompt contains only the solution | raw JSON | 0 exceptions |
 | Extraction script never reads `label` | source code | 0 occurrences |
 | 212/212 rows, one digest, one prompt | JSONL log | confirmed |
+| Headline recounted by hand (Numbers) | `results/14_headline_check_export.csv` | 0.8679245 = 184/212, identical |
 
 Four failures were found **by checking**, and they changed the results:
 
@@ -313,7 +314,9 @@ Four failures were found **by checking**, and they changed the results:
 
 The checks that **cannot** be automated are listed in `verification.md` §4. The strongest
 one — the headline recomputed by hand in Numbers from
-`results/14_headline_check_export.csv` — is prepared and still to be done.
+`results/14_headline_check_export.csv` — has been done: the user obtained
+**0.86792452830188 (184/212)**, identical to the figure produced by the agent's code.
+That check validates the arithmetic, not the parsing of the extracted codes.
 
 ---
 

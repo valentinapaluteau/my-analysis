@@ -71,11 +71,15 @@ times (`results/11_type_preuve_confusion.csv`).
 
 The strongest check is the one the agent cannot influence.
 
-**Headline recalculated by hand (prepared, not yet done).**
+**Headline recalculated by hand (done, 2026-12-01).**
 `src/14_verify.py` exports `results/14_headline_check_export.csv` (212 rows: `row_id`,
-`code_extrait`, `premier_code_label`, `code_identique`, class columns). The user
-recomputes `COUNTIF(D2:D213,1)/212` in Numbers. This is the only check that does not run
-the agent's code at all.
+`code_extrait`, `premier_code_label`, `code_identique`, class columns). The user opened it
+in Numbers, where column D holds 1 when the extracted code equals the first label code,
+and computed `COUNTIF(D2:D213;1)/212`. Result: **0.86792452830188**, i.e. **184/212**,
+identical to `results/03_accuracy.csv`. This is the only check that does not run the
+agent's code at all; it took one formula and confirmed the headline, but it does **not**
+validate the parsing of the 212 extracted codes, only the arithmetic over the exported
+column.
 
 **Same question in a fresh session with the other recommended model (not yet done).**
 The brief asks for the same question re-run in a fresh session or with the other free

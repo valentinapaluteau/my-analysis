@@ -995,3 +995,14 @@ reproductibles à partir des données et du code.
   (Numbers : `COUNTIF(D2:D213;1)/212` → attendu 184/212) ; à consigner dans
   `verification.md` §3 et ici.
 - Session fraîche avec GLM-5.3-Flash Free (sortie de séance, non notée).
+
+## 2026-12-01 — Recalcul humain du nombre principal (fait)
+
+- L'utilisatrice a ouvert `results/14_headline_check_export.csv` dans Numbers et calculé
+  `COUNTIF(D2:D213;1)/212` sur la colonne `code_identique`.
+- **Résultat : 0,86792452830188 = 184/212**, identique à `results/03_accuracy.csv`.
+- C'est le seul contrôle qui n'exécute aucun code de l'agent. Il valide l'**arithmétique**
+  sur la colonne exportée, pas l'analyse des 212 sorties brutes ni la comparaison au
+  `label` (celles-ci restent couvertes par les contrôles 7, 8 et 13 de `14_verify.py`).
+- Consigné dans `verification.md` §3 et dans le tableau du rapport (§3) ; les deux phrases
+  « prepared and still to be done » ont été remplacées.

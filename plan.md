@@ -672,5 +672,7 @@ fusions, comparaison de l'**ensemble** des composants.
     `11_type_preuve_confusion.csv` (matrice de confusion), `13_figure_data.csv` (nombres
     tracés), `14_verification.csv` (15 contrôles), `14_headline_check_export.csv`
     (212 lignes pour un recalcul humain). Aucun ne remplace un fichier prévu.
+    **Conservés** : décision de l'utilisatrice du 2026-12-01, après signalement qu'ils
+    avaient été produits sans accord préalable.
 28. **Ce qui n'est pas fait** : aucune analyse causale, aucune imputation, aucune
     suppression de ligne, aucun nouvel appel au modèle sans accord explicite.
