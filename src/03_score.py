@@ -176,6 +176,12 @@ def main() -> None:
             bool(CODE_RE.match(rec_out["code_ec"]))
             and rec_out["code_ec"] in rec_out["solution"]
         )
+        # Variante plus stricte de `code_explicite` : c'est le PREMIER code du label,
+        # celui qui sert de référence, qui est écrit (ou non) dans le texte.
+        rec_out["premier_dans_texte"] = first in rec_out["solution"]
+        # Nombre de codes EC distincts écrits dans le texte : 0, 1, ou 2 et plus.
+        codes_texte = set(re.findall(r"\b\d+\.\d+\.\d+\.\d+\b", rec_out["solution"]))
+        rec_out["nb_codes_texte"] = len(codes_texte)
         records.append(rec_out)
 
     print("\nContrôles de cohérence")
@@ -234,6 +240,24 @@ def main() -> None:
         for c in CLASSES:
             sub = [r for r in records if r["classe_reelle"] == c]
             add(metric, f"classe_reelle={c}", sub, flag, note=small(len(sub)))
+        # Décomposition : le PREMIER code du label est-il écrit dans le texte ?
+        for lab, sub in (
+            ("premier_code_ecrit=oui", [r for r in records if r["premier_dans_texte"]]),
+            ("premier_code_ecrit=non", [r for r in records if not r["premier_dans_texte"]]),
+        ):
+            add(metric, lab, sub, flag, note=small(len(sub)))
+        # Nombre de codes EC distincts écrits dans le texte.
+        for lab, sub in (
+            ("codes_ec_dans_texte=0", [r for r in records if r["nb_codes_texte"] == 0]),
+            ("codes_ec_dans_texte=1", [r for r in records if r["nb_codes_texte"] == 1]),
+            ("codes_ec_dans_texte=2+", [r for r in records if r["nb_codes_texte"] >= 2]),
+        ):
+            note = small(len(sub))
+            if flag == "code_ok" and sub and all(r[flag] for r in sub):
+                note = (note + " ; " if note else "") + (
+                    "100 % : résultat inhabituel, à vérifier avant de conclure"
+                )
+            add(metric, lab, sub, flag, note=note)
 
     # Sensibilité multi-label : le code extrait est l'un quelconque des codes du label.
     add("code_ec_sensibilite_nimporte_quel_code", "tous", records, "code_ok_any",
@@ -348,6 +372,13 @@ def main() -> None:
             [r for r in records if not r["multi_label"]],
             flag,
             note=small(sum(1 for r in records if r["multi_label"])),
+        )
+        add_comp(
+            f"{metric} : premier code du label écrit oui − non",
+            [r for r in records if r["premier_dans_texte"]],
+            [r for r in records if not r["premier_dans_texte"]],
+            flag,
+            note="variante stricte de code_explicite (premier code seulement)",
         )
 
     # Comparaison appariée code vs classe sur les mêmes 212 enregistrements.

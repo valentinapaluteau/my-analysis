@@ -1,0 +1,16 @@
+check,what,against,observed,expected,pass,evidence
+raw_intact,data/raw/FunctionEC_212.json,git HEAD + sha256,sha256=1512456cab4115b6… ; git status=vide,aucune modification,oui,git status -- data/raw
+structure,"212 enregistrements, 6 champs, label EC formaté",plan.md + 01_load.py,"212 enregistrements, champs=True","212, champs=True",oui,results/01_overview.csv
+labels,format de tous les labels,"regex ECx.x.x.x(,EC…)",212/212,212/212,oui,results/01_overview.csv
+extractions_completes,une ligne par enregistrement,row_id 1..212,"212 lignes, ordre=True",212 lignes ordonnées,oui,data/derived/extractions.csv
+journal_modele,"un seul modèle, digest, version, prompt",plan.md (digest consigné),"1 digest, 1 version, 1 prompt",1 / 1 / 1,oui,results/02b_extraction_summary.csv
+journal_rows,row_id réussis,212 attendus,212/212,212/212,oui,results/02b_extraction_summary.csv
+code_recompte,exactitude du code EC à 4 niveaux,recalcul indépendant,184/212,184/212,oui,results/03_accuracy.csv
+classe_recomptee,exactitude de la classe EC,recalcul indépendant,195/212,195/212,oui,results/03_accuracy.csv
+wilson,IC de Wilson maison vs statsmodels,proportion_confint(method='wilson'),écart max = 1.11e-16,< 1e-9,oui,src/03_score.py
+bootstrap_deterministe,même graine → mêmes tirages,seed 42,identique,identique,oui,src/03_score.py
+figures_coherentes,nombres des figures = tableaux,03_accuracy.csv,"3 points comparés, identiques=True",identiques,oui,results/13_figure_data.csv
+type_preuve_recompte,exactitude du type de preuve,recalcul indépendant,104/200,104/200,oui,results/11_columns.csv
+aucun_code_invente,code extrait écrit dans le texte ou présent dans le label,lecture du JSON brut,0 invention(s) [],0,oui,results/12_ceiling.csv
+prompt_sans_label,le prompt contient la solution et rien d'autre du label,JSON brut,0 prompt(s) sans la solution,0,oui,data/derived/extractions_raw.jsonl
+script_sans_label,02_extract.py ne lit jamais le champ label,lecture du code,0 ligne(s) hors commentaire,0,oui,src/02_extract.py

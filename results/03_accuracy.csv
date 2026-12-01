@@ -11,6 +11,11 @@ code_ec_4niveaux,classe_reelle=4,7,6,0.857143,0.486872,0.974320,wilson,"groupe <
 code_ec_4niveaux,classe_reelle=5,15,15,1.000000,0.796117,1.000000,wilson,"100 % : résultat inhabituel, à vérifier avant de conclure"
 code_ec_4niveaux,classe_reelle=6,15,15,1.000000,0.796117,1.000000,wilson,"100 % : résultat inhabituel, à vérifier avant de conclure"
 code_ec_4niveaux,classe_reelle=7,3,2,0.666667,0.207660,0.938508,wilson,"groupe < 10 : taux instable, ne pas interpréter seul"
+code_ec_4niveaux,premier_code_ecrit=oui,194,184,0.948454,0.907729,0.971763,wilson,
+code_ec_4niveaux,premier_code_ecrit=non,18,0,0.000000,0.000000,0.175879,wilson,
+code_ec_4niveaux,codes_ec_dans_texte=0,16,0,0.000000,0.000000,0.193608,wilson,
+code_ec_4niveaux,codes_ec_dans_texte=1,172,170,0.988372,0.958601,0.996805,wilson,
+code_ec_4niveaux,codes_ec_dans_texte=2+,24,14,0.583333,0.388347,0.755324,wilson,
 classe_ec,tous,212,195,0.919811,0.875346,0.949334,wilson,
 classe_ec,code_explicite=oui,195,194,0.994872,0.971528,0.999094,wilson,
 classe_ec,code_explicite=non,17,1,0.058824,0.010460,0.269820,wilson,
@@ -23,6 +28,11 @@ classe_ec,classe_reelle=4,7,6,0.857143,0.486872,0.974320,wilson,"groupe < 10 : t
 classe_ec,classe_reelle=5,15,15,1.000000,0.796117,1.000000,wilson,"100 % : résultat inhabituel, à vérifier avant de conclure"
 classe_ec,classe_reelle=6,15,15,1.000000,0.796117,1.000000,wilson,"100 % : résultat inhabituel, à vérifier avant de conclure"
 classe_ec,classe_reelle=7,3,2,0.666667,0.207660,0.938508,wilson,"groupe < 10 : taux instable, ne pas interpréter seul"
+classe_ec,premier_code_ecrit=oui,194,193,0.994845,0.971385,0.999089,wilson,
+classe_ec,premier_code_ecrit=non,18,2,0.111111,0.031020,0.327998,wilson,
+classe_ec,codes_ec_dans_texte=0,16,0,0.000000,0.000000,0.193608,wilson,
+classe_ec,codes_ec_dans_texte=1,172,172,1.000000,0.978154,1.000000,wilson,"100 % : résultat inhabituel, à vérifier avant de conclure"
+classe_ec,codes_ec_dans_texte=2+,24,23,0.958333,0.797582,0.992607,wilson,
 code_ec_sensibilite_nimporte_quel_code,tous,212,190,0.896226,0.847883,0.930466,wilson,"contrôle de robustesse, pas le nombre principal"
 taux_code_non_trouve,tous,212,0,0.075472,0.046987,0.119068,wilson,"réponse du modèle, comptée en erreur pour le code"
 taux_code_non_trouve,code_explicite=non,17,0,0.941176,0.730180,0.989540,wilson,
