@@ -1,0 +1,34 @@
+row_id,column,first_run,fresh_run
+32,nom_enzyme,peptidyl-prolyl cis-trans isomerase,peptidyl-prolyl cis-trans isomerase (EC 5.2.1.8)
+50,nom_enzyme,Ornithine transcarbamylase (OTC),"Ornithine transcarbamylase (OTC), also known as Ornithine carbamoyltransferase"
+69,nom_enzyme,"Focal Adhesion Kinase 1 (FAK1), also known as Protein Tyrosine Kinase 2 (PTK2)",Focal Adhesion Kinase 1 (FAK1)
+88,nom_enzyme,SynPTP,SynPTP (also known as Wzb or slr0328)
+91,nom_enzyme,RNA-dependent RNA polymerase,RNA-dependent RNA polymerase (RdRp)
+96,nom_enzyme,"Adenylyl-sulfate kinase (EC 2.7.1.25), also known as APS kinase",Adenylyl-sulfate kinase (EC 2.7.1.25)
+116,nom_enzyme,triose-phosphate isomerase (TIM/TPI),triose-phosphate isomerase
+126,nom_enzyme,"Macrophage colony-stimulating factor 1 receptor (CSF1R), a receptor tyrosine kinase",Macrophage colony-stimulating factor 1 receptor (CSF1R)
+177,nom_enzyme,carbonic anhydrase,Carbonic anhydrase
+179,nom_enzyme,dihydrofolate reductase (DHFR),dihydrofolate reductase
+11,type_preuve,alignement,motif
+18,type_preuve,alignement,autre
+42,type_preuve,aucune,domaine
+45,type_preuve,autre,alignement
+46,type_preuve,domaine,autre
+47,type_preuve,alignement,autre
+50,type_preuve,aucune,autre
+62,type_preuve,domaine,alignement
+83,type_preuve,domaine,autre
+89,type_preuve,motif,alignement
+92,type_preuve,alignement,autre
+107,type_preuve,autre,alignement
+123,type_preuve,autre,alignement
+127,type_preuve,motif,site_actif
+131,type_preuve,alignement,autre
+144,type_preuve,alignement,aucune
+156,type_preuve,alignement,autre
+168,type_preuve,autre,domaine
+174,type_preuve,aucune,alignement
+186,type_preuve,motif,aucune
+189,type_preuve,autre,alignement
+193,type_preuve,alignement,autre
+205,type_preuve,domaine,alignement

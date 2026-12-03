@@ -1,34 +1,34 @@
-"""11_interpreting.py — colonnes « copier » vs colonnes « interpréter » (aucun appel au modèle).
+"""11_interpreting.py — "copy" columns vs "interpret" columns (no model call).
 
-Rôle
+Role
 ----
-Étape 11 de `plan.md`. Sur les **200 textes annotés à la main** (référence faite avant
-tout résultat de modèle), on compare trois colonnes :
+Step 11 of `plan.md`. On the **200 manually annotated texts** (reference made before any
+model result), three columns are compared:
 
-| Type | Colonne | Référence |
+| Type | Column | Reference |
 |---|---|---|
-| copier | `code_ec` | premier code du `label` |
-| interpréter | `nom_enzyme` | `nom_enzyme_ref` + alias explicites (`name_aliases.csv`) |
-| interpréter | `type_preuve` | `type_preuve_ref` (codebook §8) |
+| copy | `code_ec` | first code of the `label` |
+| interpret | `nom_enzyme` | `nom_enzyme_ref` + explicit aliases (`name_aliases.csv`) |
+| interpret | `type_preuve` | `type_preuve_ref` (codebook §8) |
 
-L'échantillon est **stratifié** (17 sans code + 183 avec code) : tout taux global est
-**repondéré** `(195/212) × p_avec + (17/212) × p_sans`, jamais la moyenne simple des 200.
-Le taux non repondéré est affiché, mais étiqueté « échantillon, non représentatif ».
+The sample is **stratified** (17 without code + 183 with code): any overall rate is
+**reweighted** `(195/212) × p_with + (17/212) × p_without`, never the plain mean of the
+200. The unweighted rate is shown, but labelled "sample, not representative".
 
-Sorties
+Outputs
 -------
-- `results/11_columns.csv` : exactitude par colonne, par strate, repondérée, avec IC.
-  `type_preuve` est donné en **6 catégories** (principal) et en **5 catégories**
-  (sensibilité : `motif` + `site_actif` fusionnés).
-- `results/11_comparisons.csv` : différences appariées copier − interpréter.
-- `results/11_type_preuve_confusion.csv` : matrice de confusion de `type_preuve`.
+- `results/11_columns.csv`: accuracy per column, per stratum, reweighted, with CI.
+  `type_preuve` is given in **6 categories** (main) and in **5 categories**
+  (sensitivity: `motif` + `site_actif` merged).
+- `results/11_comparisons.csv`: paired differences copy − interpret.
+- `results/11_type_preuve_confusion.csv`: confusion matrix of `type_preuve`.
 
-Comparaison des noms
---------------------
-Règle de `plan.md` (section « Règle de comparaison des noms d'enzymes ») : casse et
-ponctuation ignorées, `protein`/`protéine` ignoré, article initial ignoré, alias
-explicites acceptés, forme sans parenthèses et contenu des parenthèses acceptés, fusions
-complètes (tous les composants requis). Tout autre écart = incorrect.
+Comparing names
+---------------
+Rule of `plan.md` (section "Règle de comparaison des noms d'enzymes"): case and
+punctuation ignored, `protein`/`protéine` ignored, leading article ignored, explicit
+aliases accepted, form without parentheses and content of the parentheses accepted, full
+fusions (all components required). Any other difference = incorrect.
 """
 
 from __future__ import annotations

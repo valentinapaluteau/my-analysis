@@ -1,0 +1,28 @@
+/* CSS for the PDF renderings of analysis.md and mistakes.md (pandoc + Chrome). */
+@page { size: A4; margin: 18mm 16mm; }
+html { font-size: 10.5pt; }
+body {
+  font-family: "Charter", "Iowan Old Style", Georgia, serif;
+  line-height: 1.45;
+  color: #111;
+  max-width: 100%;
+  margin: 0;
+}
+h1, h2, h3, h4 { font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; line-height: 1.2; }
+h1 { font-size: 19pt; margin: 0 0 6pt; }
+h2 { font-size: 14pt; margin: 18pt 0 6pt; page-break-after: avoid; }
+h3 { font-size: 11.5pt; margin: 14pt 0 4pt; page-break-after: avoid; }
+h4 { font-size: 10.5pt; margin: 12pt 0 3pt; page-break-after: avoid; }
+p { margin: 0 0 6pt; text-align: left; }
+ul, ol { margin: 0 0 6pt 18pt; padding: 0; }
+li { margin: 0 0 3pt; }
+code, pre { font-family: "SF Mono", Menlo, Consolas, monospace; font-size: 8.8pt; }
+code { background: #f2f2f2; padding: 0 2pt; border-radius: 2pt; }
+pre { background: #f6f6f6; padding: 6pt 8pt; overflow-x: auto; page-break-inside: avoid; }
+table { border-collapse: collapse; width: 100%; margin: 6pt 0 10pt; font-size: 8.6pt; page-break-inside: auto; }
+th, td { border: 0.5pt solid #bbb; padding: 3pt 4pt; vertical-align: top; text-align: left; }
+th { background: #eee; font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; }
+tr { page-break-inside: avoid; }
+blockquote { margin: 6pt 0 6pt 10pt; padding-left: 8pt; border-left: 2pt solid #ccc; color: #333; }
+hr { border: none; border-top: 0.5pt solid #999; margin: 14pt 0; }
+a { color: #0b4f9e; text-decoration: none; }

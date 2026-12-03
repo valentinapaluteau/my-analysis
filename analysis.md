@@ -28,6 +28,11 @@ agent went wrong is the second file, `mistakes.md`.*
    **0 times**.
 5. Most errors are **not random**: longer texts (OR 8.3 per log-unit), multi-label records
    (OR 20.3) and texts mentioning several EC codes carry most of the error.
+6. The extraction was **re-run in an independent session**: it returns the same EC code on
+   **212/212 records**, hence the same 184/212. The interpretive columns are less stable —
+   33 rows change on the name or the evidence type — but the measured name score does not
+   move (172/200) and the evidence type moves by 1.5 points, far below the 34.5-point gap
+   between the two kinds of column (§3.1).
 
 All numbers below come from a file in `results/`; the script that produced each file is
 named next to it.
@@ -304,6 +309,52 @@ agent.
 | 212/212 rows, one digest, one prompt | JSONL log | confirmed |
 | Headline recounted by hand (Numbers) | `results/14_headline_check_export.csv` | 0.8679245 = 184/212, identical |
 
+### 3.1 The whole extraction re-run in an independent session
+
+A second extraction of the same 212 texts was made on 2–3 December 2026 by a session that
+had not seen the first results, with a **byte-identical copy** of `02_extract.py`, the same
+model digest, the same frozen prompt (sha256 `7e97e272…`) and the same parameters. It is
+compared column by column with the first run by `src/15_fresh_run.py`, which reuses the name
+and evidence-type comparators of `11_interpreting.py` instead of re-implementing them
+(`results/15_fresh_run.csv`).
+
+| On the same 212 records | First run | Independent session |
+|---|---|---|
+| EC code exact (headline) | **184/212 = 86.8 %** | **184/212 = 86.8 %** |
+| EC class exact | 195/212 = 92.0 % | 195/212 = 92.0 % |
+| Enzyme name correct (200 annotated) | 172/200 = 86.0 % | 172/200 = 86.0 % |
+| Evidence type correct (200 annotated) | 104/200 = 52.0 % | 101/200 = 50.5 % |
+| Rows with the **same** code | — | **212/212** |
+| Rows with the **same** class | — | **212/212** |
+| Rows with the **same** name | — | 202/212 (95.3 %) |
+| Rows with the **same** evidence type | — | 189/212 (89.2 %) |
+
+Source: `results/15_fresh_run.csv`, produced by `src/15_fresh_run.py`; the 33 differing rows
+are listed in `results/15_fresh_run_diffs.csv`.
+
+Three things follow, and they matter more than the agreement itself.
+
+1. **The headline is stable.** At temperature 0 the two runs return the **same EC code on
+   212 of 212 records**, hence the same 184/212. The number in §2.2 is not an accident of one
+   session. This tests stability, **not** model dependence: it is one model, on one machine,
+   with one prompt.
+2. **The "copy" columns are deterministic; the "interpret" ones are not.** The 33 rows that
+   differ are *all* in the name (10) or the evidence type (23). The name differences are
+   surface variants (`… isomerase` vs `… isomerase (EC 5.2.1.8)`), which the comparison rule
+   treats as equivalent — which is why the name score does not move at all (172/200 in both).
+   The evidence type moves from 104 to 101 out of 200, i.e. **−1.5 points of run-to-run
+   noise** on that column.
+3. **That noise does not threaten the main conclusion.** The gap between the copy and the
+   interpret columns is 34.5 points (§2.6); the run-to-run noise on the same column is
+   1.5 points, twenty-three times smaller. The instability is real — one row in nine changes
+   label on the evidence type — but it is not what produces the gap.
+
+A limit, stated plainly: this is a **replication of one model on one machine**, not a second
+estimate of accuracy, and it says nothing about how a different model would behave. The two
+texts that hit the 400-token cap (rows 55 and 160) failed **again, in the same way**, in the
+second run; they were re-run alone with a higher cap, as in the first run, and then gave the
+same answers. A failure caused by the text is reproducible too.
+
 Four failures were found **by checking**, and they changed the results:
 
 1. **A truncated record.** Row 160 hit the 400-token cap three times and returned broken
@@ -341,6 +392,9 @@ and the record of failures as two separate things, so the record is not repeated
   each one can only increase measured accuracy.
 - **One run, one prompt, temperature 0.** Temperature 0 does not guarantee bit-identical
   output. Reproducibility rests on the digest, the Ollama version and the logged parameters.
+  The independent re-run (§3.1) returns the same code on 212/212 records but changes the
+  evidence type on 23 of 212, so a single run of that column carries about **1.5 points** of
+  run-to-run noise; nothing here measures a *different* model.
 - **Small groups.** Classes 4 (n = 7) and 7 (n = 3), `motif` (n = 9) and `site_actif`
   (n = 3) are below 10 and flagged wherever they appear.
 - **No causal claim.** All statements about length, multi-label or ambiguity are
@@ -426,6 +480,13 @@ plausible numbers. Check 7 was first done by a **separate script written without
 17 class errors one by one, which is how the row 135 class error
 (`2.4.99.28` against `3.4.16.4`) was seen to be a real error rather than a parsing bug.
 
+**One check is outside `14_verify.py`** because it needs a second run of the model, not a
+second computation: `src/15_fresh_run.py` compares the independent session with the first
+one and writes `results/15_fresh_run.csv` and `results/15_fresh_run_diffs.csv`. It is
+reported in §3.1; its result is 212/212 identical codes and 184/212 in both runs. It is not
+in the "15 checks" count because it cannot be replayed without re-calling the model, and the
+point of the 15 is that they can be replayed at any time from the data on disk.
+
 ### A.2 Checks done by reading, not by code
 
 | What | How | Against what | Result |
@@ -477,7 +538,11 @@ same agent wrote both implementations and both read the same files.
   understated by at most 6/212 = 2.8 points.
 - **Perfect determinism.** Temperature 0 and a fixed seed do not guarantee bit-identical
   output; the claim is reproducibility of the *setup* (digest, version, parameters), not of
-  every token.
+  every token. §3.1 measures what actually varies: nothing on the code, 23 rows out of 212
+  on the evidence type.
+- **A different model.** Only `gpt-oss:20b` was run. The independent session reuses the same
+  weights, so §3.1 says nothing about whether another model would extract the same codes,
+  and the accuracy must not be read as a property of "the model" in general.
 - **The 100 % groups.** Classes 5 and 6 are at 15/15. They are flagged in
   `results/03_accuracy.csv`; 15 records is small and a single error would move the rate by
   6.7 points.

@@ -86,15 +86,64 @@ agent's code at all; it took one formula and confirmed the headline, but it does
 validate the parsing of the 212 extracted codes, only the arithmetic over the exported
 column.
 
-**Same question in a fresh session with the other recommended model (not yet done).**
-The brief asks for the same question re-run in a fresh session or with the other free
-model, with the differences explained. Planned with **GLM-5.3-Flash Free**, chosen for
-reliability rather than speed. This is a session output and is **not graded**; it does not
-block the report.
+**The whole extraction re-run in an independent session (done, 2026-12-03).** See §3.1
+below. This is the session output the brief asks for (same question, fresh session), and it
+is **not graded**; it does not change the headline, it shows that the headline reproduces.
 
 **Independent re-implementation (done).** Checks 7, 8 and 12 were computed by separate
 code paths, not by the scoring script. This is weaker than a human recount, because the
 same agent wrote both implementations and both read the same files.
+
+---
+
+## 3.1 The whole extraction re-run in an independent session (2026-12-03)
+
+The brief asks for the question to be re-run in a fresh session, with the differences
+explained. A second extraction of the **212 texts** was made on 2–3 December 2026 by a
+session that had not seen the first results, with:
+
+- a **byte-identical copy of `src/02_extract.py`** (sha256
+  `42050b4b2fc201828e2717ff4541692f400c9cd24d6d65c5b43e282fad402f16`);
+- the **same model digest** `f38aa0c53da5f8c49d08c43a99df24ff53167fe68e24664a7777288e7656fdfe`,
+  same Ollama version 0.40.19;
+- the **same frozen prompt**, sha256 `7e97e2721f159f80a9ac4ffab4c1f8aba24a9440a841b4861c69b27ae9ec9138`;
+- the same parameters (T = 0, seed 42, `num_ctx` 8192, `num_predict` 400, `think=false`,
+  `format=json`);
+- its own output directory (`fresh_run/data/derived/`), so the first run was never touched.
+
+The comparison is made by `src/15_fresh_run.py`, which **reuses the name and evidence-type
+comparators of `11_interpreting.py`** rather than re-implementing them, and writes
+`results/15_fresh_run.csv` (12 rows) and `results/15_fresh_run_diffs.csv` (33 rows).
+
+| On the same 212 records | First run | Independent session |
+|---|---|---|
+| EC code exact (headline) | **184/212 = 86.8 %** | **184/212 = 86.8 %** |
+| EC class exact | 195/212 = 92.0 % | 195/212 = 92.0 % |
+| Enzyme name correct (200 annotated) | 172/200 = 86.0 % | 172/200 = 86.0 % |
+| Evidence type correct (200 annotated) | 104/200 = 52.0 % | 101/200 = 50.5 % |
+| Rows with the **same** code | — | **212/212** |
+| Rows with the **same** class | — | **212/212** |
+| Rows with the **same** name | — | 202/212 = 95.3 % |
+| Rows with the **same** evidence type | — | 189/212 = 89.2 % |
+
+**What it shows.** The headline reproduces **exactly**, because the extracted code is
+identical on every record. The 33 differences are *all* in the name (10) or the evidence
+type (23); none in the code or the class. The name differences are surface variants
+(`… isomerase` vs `… isomerase (EC 5.2.1.8)`, `also known as …` clauses) that the
+comparison rule treats as equivalent, which is why the name score does not move. The
+evidence type moves by **1.5 points**, which is the run-to-run noise of that column.
+
+**What it does not show.** This is one model on one machine with one prompt: it says
+nothing about a different model, and it is not a second estimate of accuracy. The two texts
+that hit the 400-token cap (rows **55** and **160**) failed **again, in the same way**
+(`done_reason = length`, `eval_count = 400`) in the second run; both were re-run alone with
+`--num-predict 1000` (the documented exception in `plan.md`, approved by the user) and then
+returned the **same answers** as in the first run. The failure is a property of the text and
+is reproducible.
+
+**Why this check is not one of the 15.** `14_verify.py` replays computations from data on
+disk; this one needs a second run of the model, so it cannot be replayed without calling it
+again. It is reported separately, in the analysis (§3.1) and here.
 
 ---
 
@@ -109,7 +158,8 @@ same agent wrote both implementations and both read the same files.
   understated by at most 6/212 = 2.8 points.
 - **Perfect determinism.** Temperature 0 and a fixed seed do not guarantee bit-identical
   output; the claim is reproducibility of the *setup* (digest, version, parameters), not of
-  every token.
+  every token. §3.1 measures what actually varies: nothing on the code, 23 rows out of 212
+  on the evidence type.
 - **The 100 % groups.** Classes 5 and 6 are at 15/15. They are flagged in
   `results/03_accuracy.csv`; 15 records is small and a single error would move the rate by
   6.7 points.

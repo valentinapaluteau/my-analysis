@@ -1,0 +1,13 @@
+comparison,n,correct,rate,note
+identique_code_ec,212,212,1.000000,"memes deux passages, meme modele et meme prompt"
+identique_classe_ec,212,212,1.000000,"memes deux passages, meme modele et meme prompt"
+identique_nom_enzyme,212,202,0.952830,"memes deux passages, meme modele et meme prompt"
+identique_type_preuve,212,189,0.891509,"memes deux passages, meme modele et meme prompt"
+code_exact_premier_passage,212,184,0.867925,code EC a 4 niveaux contre le premier code du label
+classe_exacte_premier_passage,212,195,0.919811,classe EC (premier chiffre) contre le premier code du label
+nom_exact_premier_passage,200,172,0.860000,"sur les textes annotes presents dans les deux passages, comparateur de 11_interpreting.py"
+type_preuve_exact_premier_passage,200,104,0.520000,sur les textes annotes presents dans les deux passages
+code_exact_session_neuve,212,184,0.867925,code EC a 4 niveaux contre le premier code du label
+classe_exacte_session_neuve,212,195,0.919811,classe EC (premier chiffre) contre le premier code du label
+nom_exact_session_neuve,200,172,0.860000,"sur les textes annotes presents dans les deux passages, comparateur de 11_interpreting.py"
+type_preuve_exact_session_neuve,200,101,0.505000,sur les textes annotes presents dans les deux passages

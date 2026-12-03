@@ -1,0 +1,1036 @@
+<frozen site>:101: RuntimeWarning: Unexpected value in sys.prefix, expected /Users/valentina/my-analysis/.venv, got /Users/valentina/my-analysis/fresh_run/../.venv
+<frozen site>:101: RuntimeWarning: Unexpected value in sys.exec_prefix, expected /Users/valentina/my-analysis/.venv, got /Users/valentina/my-analysis/fresh_run/../.venv
+Textes lus    : 212 (lecture seule de data/raw/FunctionEC_212.json)
+Serveur       : http://localhost:11434
+Modèle        : gpt-oss:20b
+Digest        : f38aa0c53da5f8c49d08c43a99df24ff53167fe68e24664a7777288e7656fdfe
+Attendu       : f38aa0c53da5f8c49d08c43a99df24ff53167fe68e24664a7777288e7656fdfe
+Ollama        : 0.40.19 (attendu 0.40.19)
+Paramètres    : T=0, seed=42, num_ctx=8192, num_predict=400, think=False, format=json, keep_alive=30m
+Template      : sha256=7e97e2721f159f80a9ac4ffab4c1f8aba24a9440a841b4861c69b27ae9ec9138
+Déjà réussis  : 0 | restants : 212
+[1/212] row   1 ok  154.3s  code=2.7.13.3  nom='histidine kinase'
+[2/212] row   2 ok   83.2s  code=4.3.2.2  nom='adenylosuccinate lyase'
+[3/212] row   3 ok   60.7s  code=3.2.1.14  nom='chitinase'
+[4/212] row   4 ok  142.9s  code=3.5.1.98  nom='Histone deacetylase 4 (HDAC4)'
+[5/212] row   5 ok   87.6s  code=non trouvé  nom='mRNA capping enzyme large subunit (E1)'
+[6/212] row   6 ok  200.8s  code=1.5.1.5  nom='FolD (methylenetetrahydrofolate dehydrog'
+[7/212] row   7 ok  125.2s  code=1.1.1.42  nom='Isocitrate dehydrogenase (NADP⁺)'
+[8/212] row   8 ok  105.7s  code=2.7.7.8  nom='Polyribonucleotide nucleotidyltransferas'
+[9/212] row   9 ok   86.1s  code=5.6.2.2  nom='DNA gyrase subunit A (GyrA)'
+[10/212] row  10 ok   65.0s  code=5.2.1.8  nom='peptidyl-prolyl cis-trans isomerase'
+Tableau parsé : data/derived/extractions.csv (10 ligne(s))
+[11/212] row  11 ok   99.7s  code=2.4.2.30  nom='Tankyrase-2 (TNKS2)'
+[12/212] row  12 ok  154.5s  code=non trouvé  nom='ATP synthase F0 subunit C (subunit c)'
+[13/212] row  13 ok   94.9s  code=2.4.2.1  nom='Purine Nucleoside Phosphorylase (PNP)'
+[14/212] row  14 ok  116.9s  code=3.5.1.28  nom='lytic amidase (autolysin)'
+[15/212] row  15 ok  100.0s  code=2.7.11.25  nom='Mitogen-activated protein kinase kinase '
+[16/212] row  16 ok   84.3s  code=6.3.4.4  nom='adenylosuccinate synthetase'
+[17/212] row  17 ok  113.3s  code=2.7.7.4  nom='bifunctional SAT/APS kinase'
+[18/212] row  18 ok  123.0s  code=2.7.4.8  nom='guanylate kinase'
+[19/212] row  19 ok   71.3s  code=2.3.1.48  nom='Esa1p (Essential SAS family acetyltransf'
+[20/212] row  20 ok  119.4s  code=2.7.8.7  nom='holo-[acyl-carrier-protein] synthase'
+Tableau parsé : data/derived/extractions.csv (20 ligne(s))
+[21/212] row  21 ok  133.5s  code=3.1.1.4  nom='Group IIE secretory phospholipase A2 (sP'
+[22/212] row  22 ok   89.5s  code=3.2.1.8  nom='endo-1,4-beta-xylanase'
+[23/212] row  23 ok   87.4s  code=6.3.4.2  nom='CTP synthase'
+[24/212] row  24 ok  108.1s  code=2.7.10.1  nom='Neurotrophic tyrosine kinase receptor ty'
+[25/212] row  25 ok   73.2s  code=3.6.4.13  nom='RNA helicase'
+  [26/212] row 26 tentative 1 : RemoteDisconnected: Remote end closed connection without response
+  [26/212] row 26 tentative 2 : URLError: <urlopen error [Errno 61] Connection refused>
+  [26/212] row 26 tentative 3 : URLError: <urlopen error [Errno 61] Connection refused>
+[26/212] row  26 ÉCHEC après 3 tentatives
+  [27/212] row 27 tentative 1 : URLError: <urlopen error [Errno 61] Connection refused>
+  [27/212] row 27 tentative 2 : URLError: <urlopen error [Errno 61] Connection refused>
+  [27/212] row 27 tentative 3 : URLError: <urlopen error [Errno 61] Connection refused>
+[27/212] row  27 ÉCHEC après 3 tentatives
+  [28/212] row 28 tentative 1 : URLError: <urlopen error [Errno 61] Connection refused>
+  [28/212] row 28 tentative 2 : URLError: <urlopen error [Errno 61] Connection refused>
+  [28/212] row 28 tentative 3 : URLError: <urlopen error [Errno 61] Connection refused>
+[28/212] row  28 ÉCHEC après 3 tentatives
+  [29/212] row 29 tentative 1 : URLError: <urlopen error [Errno 61] Connection refused>
+  [29/212] row 29 tentative 2 : URLError: <urlopen error [Errno 61] Connection refused>
+  [29/212] row 29 tentative 3 : URLError: <urlopen error [Errno 61] Connection refused>
+[29/212] row  29 ÉCHEC après 3 tentatives
+  [30/212] row 30 tentative 1 : URLError: <urlopen error [Errno 61] Connection refused>
+  [30/212] row 30 tentative 2 : URLError: <urlopen error [Errno 61] Connection refused>
+  [30/212] row 30 tentative 3 : URLError: <urlopen error [Errno 61] Connection refused>
+[30/212] row  30 ÉCHEC après 3 tentatives
+Tableau parsé : data/derived/extractions.csv (25 ligne(s))
+  [31/212] row 31 tentative 1 : URLError: <urlopen error [Errno 61] Connection refused>
+  [31/212] row 31 tentative 2 : URLError: <urlopen error [Errno 61] Connection refused>
+  [31/212] row 31 tentative 3 : URLError: <urlopen error [Errno 61] Connection refused>
+[31/212] row  31 ÉCHEC après 3 tentatives
+  [32/212] row 32 tentative 1 : URLError: <urlopen error [Errno 61] Connection refused>
+  [32/212] row 32 tentative 2 : URLError: <urlopen error [Errno 61] Connection refused>
+  [32/212] row 32 tentative 3 : URLError: <urlopen error [Errno 61] Connection refused>
+[32/212] row  32 ÉCHEC après 3 tentatives
+  [33/212] row 33 tentative 1 : URLError: <urlopen error [Errno 61] Connection refused>
+  [33/212] row 33 tentative 2 : URLError: <urlopen error [Errno 61] Connection refused>
+  [33/212] row 33 tentative 3 : URLError: <urlopen error [Errno 61] Connection refused>
+[33/212] row  33 ÉCHEC après 3 tentatives
+  [34/212] row 34 tentative 1 : URLError: <urlopen error [Errno 61] Connection refused>
+  [34/212] row 34 tentative 2 : URLError: <urlopen error [Errno 61] Connection refused>
+  [34/212] row 34 tentative 3 : URLError: <urlopen error [Errno 61] Connection refused>
+[34/212] row  34 ÉCHEC après 3 tentatives
+  [35/212] row 35 tentative 1 : URLError: <urlopen error [Errno 61] Connection refused>
+  [35/212] row 35 tentative 2 : URLError: <urlopen error [Errno 61] Connection refused>
+  [35/212] row 35 tentative 3 : URLError: <urlopen error [Errno 61] Connection refused>
+[35/212] row  35 ÉCHEC après 3 tentatives
+  [36/212] row 36 tentative 1 : URLError: <urlopen error [Errno 61] Connection refused>
+  [36/212] row 36 tentative 2 : URLError: <urlopen error [Errno 61] Connection refused>
+  [36/212] row 36 tentative 3 : URLError: <urlopen error [Errno 61] Connection refused>
+[36/212] row  36 ÉCHEC après 3 tentatives
+  [37/212] row 37 tentative 1 : URLError: <urlopen error [Errno 61] Connection refused>
+  [37/212] row 37 tentative 2 : URLError: <urlopen error [Errno 61] Connection refused>
+  [37/212] row 37 tentative 3 : URLError: <urlopen error [Errno 61] Connection refused>
+[37/212] row  37 ÉCHEC après 3 tentatives
+  [38/212] row 38 tentative 1 : URLError: <urlopen error [Errno 61] Connection refused>
+  [38/212] row 38 tentative 2 : URLError: <urlopen error [Errno 61] Connection refused>
+  [38/212] row 38 tentative 3 : URLError: <urlopen error [Errno 61] Connection refused>
+[38/212] row  38 ÉCHEC après 3 tentatives
+  [39/212] row 39 tentative 1 : URLError: <urlopen error [Errno 61] Connection refused>
+  [39/212] row 39 tentative 2 : URLError: <urlopen error [Errno 61] Connection refused>
+  [39/212] row 39 tentative 3 : URLError: <urlopen error [Errno 61] Connection refused>
+[39/212] row  39 ÉCHEC après 3 tentatives
+  [40/212] row 40 tentative 1 : URLError: <urlopen error [Errno 61] Connection refused>
+  [40/212] row 40 tentative 2 : URLError: <urlopen error [Errno 61] Connection refused>
+  [40/212] row 40 tentative 3 : URLError: <urlopen error [Errno 61] Connection refused>
+[40/212] row  40 ÉCHEC après 3 tentatives
+Tableau parsé : data/derived/extractions.csv (25 ligne(s))
+  [41/212] row 41 tentative 1 : URLError: <urlopen error [Errno 61] Connection refused>
+  [41/212] row 41 tentative 2 : URLError: <urlopen error [Errno 61] Connection refused>
+  [41/212] row 41 tentative 3 : URLError: <urlopen error [Errno 61] Connection refused>
+[41/212] row  41 ÉCHEC après 3 tentatives
+  [42/212] row 42 tentative 1 : URLError: <urlopen error [Errno 61] Connection refused>
+  [42/212] row 42 tentative 2 : URLError: <urlopen error [Errno 61] Connection refused>
+  [42/212] row 42 tentative 3 : URLError: <urlopen error [Errno 61] Connection refused>
+[42/212] row  42 ÉCHEC après 3 tentatives
+  [43/212] row 43 tentative 1 : URLError: <urlopen error [Errno 61] Connection refused>
+  [43/212] row 43 tentative 2 : URLError: <urlopen error [Errno 61] Connection refused>
+  [43/212] row 43 tentative 3 : URLError: <urlopen error [Errno 61] Connection refused>
+[43/212] row  43 ÉCHEC après 3 tentatives
+  [44/212] row 44 tentative 1 : URLError: <urlopen error [Errno 61] Connection refused>
+  [44/212] row 44 tentative 2 : URLError: <urlopen error [Errno 61] Connection refused>
+  [44/212] row 44 tentative 3 : URLError: <urlopen error [Errno 61] Connection refused>
+[44/212] row  44 ÉCHEC après 3 tentatives
+  [45/212] row 45 tentative 1 : URLError: <urlopen error [Errno 61] Connection refused>
+  [45/212] row 45 tentative 2 : URLError: <urlopen error [Errno 61] Connection refused>
+  [45/212] row 45 tentative 3 : URLError: <urlopen error [Errno 61] Connection refused>
+[45/212] row  45 ÉCHEC après 3 tentatives
+  [46/212] row 46 tentative 1 : URLError: <urlopen error [Errno 61] Connection refused>
+  [46/212] row 46 tentative 2 : URLError: <urlopen error [Errno 61] Connection refused>
+  [46/212] row 46 tentative 3 : URLError: <urlopen error [Errno 61] Connection refused>
+[46/212] row  46 ÉCHEC après 3 tentatives
+  [47/212] row 47 tentative 1 : URLError: <urlopen error [Errno 61] Connection refused>
+  [47/212] row 47 tentative 2 : URLError: <urlopen error [Errno 61] Connection refused>
+  [47/212] row 47 tentative 3 : URLError: <urlopen error [Errno 61] Connection refused>
+[47/212] row  47 ÉCHEC après 3 tentatives
+  [48/212] row 48 tentative 1 : URLError: <urlopen error [Errno 61] Connection refused>
+  [48/212] row 48 tentative 2 : URLError: <urlopen error [Errno 61] Connection refused>
+  [48/212] row 48 tentative 3 : URLError: <urlopen error [Errno 61] Connection refused>
+[48/212] row  48 ÉCHEC après 3 tentatives
+  [49/212] row 49 tentative 1 : URLError: <urlopen error [Errno 61] Connection refused>
+  [49/212] row 49 tentative 2 : URLError: <urlopen error [Errno 61] Connection refused>
+  [49/212] row 49 tentative 3 : URLError: <urlopen error [Errno 61] Connection refused>
+[49/212] row  49 ÉCHEC après 3 tentatives
+  [50/212] row 50 tentative 1 : URLError: <urlopen error [Errno 61] Connection refused>
+  [50/212] row 50 tentative 2 : URLError: <urlopen error [Errno 61] Connection refused>
+  [50/212] row 50 tentative 3 : URLError: <urlopen error [Errno 61] Connection refused>
+[50/212] row  50 ÉCHEC après 3 tentatives
+Tableau parsé : data/derived/extractions.csv (25 ligne(s))
+  [51/212] row 51 tentative 1 : URLError: <urlopen error [Errno 61] Connection refused>
+  [51/212] row 51 tentative 2 : URLError: <urlopen error [Errno 61] Connection refused>
+  [51/212] row 51 tentative 3 : URLError: <urlopen error [Errno 61] Connection refused>
+[51/212] row  51 ÉCHEC après 3 tentatives
+  [52/212] row 52 tentative 1 : URLError: <urlopen error [Errno 61] Connection refused>
+  [52/212] row 52 tentative 2 : URLError: <urlopen error [Errno 61] Connection refused>
+  [52/212] row 52 tentative 3 : URLError: <urlopen error [Errno 61] Connection refused>
+[52/212] row  52 ÉCHEC après 3 tentatives
+  [53/212] row 53 tentative 1 : URLError: <urlopen error [Errno 61] Connection refused>
+  [53/212] row 53 tentative 2 : URLError: <urlopen error [Errno 61] Connection refused>
+  [53/212] row 53 tentative 3 : URLError: <urlopen error [Errno 61] Connection refused>
+[53/212] row  53 ÉCHEC après 3 tentatives
+  [54/212] row 54 tentative 1 : URLError: <urlopen error [Errno 61] Connection refused>
+  [54/212] row 54 tentative 2 : URLError: <urlopen error [Errno 61] Connection refused>
+  [54/212] row 54 tentative 3 : URLError: <urlopen error [Errno 61] Connection refused>
+[54/212] row  54 ÉCHEC après 3 tentatives
+  [55/212] row 55 tentative 1 : URLError: <urlopen error [Errno 61] Connection refused>
+  [55/212] row 55 tentative 2 : URLError: <urlopen error [Errno 61] Connection refused>
+  [55/212] row 55 tentative 3 : URLError: <urlopen error [Errno 61] Connection refused>
+[55/212] row  55 ÉCHEC après 3 tentatives
+  [56/212] row 56 tentative 1 : URLError: <urlopen error [Errno 61] Connection refused>
+  [56/212] row 56 tentative 2 : URLError: <urlopen error [Errno 61] Connection refused>
+  [56/212] row 56 tentative 3 : URLError: <urlopen error [Errno 61] Connection refused>
+[56/212] row  56 ÉCHEC après 3 tentatives
+  [57/212] row 57 tentative 1 : URLError: <urlopen error [Errno 61] Connection refused>
+  [57/212] row 57 tentative 2 : URLError: <urlopen error [Errno 61] Connection refused>
+  [57/212] row 57 tentative 3 : URLError: <urlopen error [Errno 61] Connection refused>
+[57/212] row  57 ÉCHEC après 3 tentatives
+  [58/212] row 58 tentative 1 : URLError: <urlopen error [Errno 61] Connection refused>
+  [58/212] row 58 tentative 2 : URLError: <urlopen error [Errno 61] Connection refused>
+  [58/212] row 58 tentative 3 : URLError: <urlopen error [Errno 61] Connection refused>
+[58/212] row  58 ÉCHEC après 3 tentatives
+  [59/212] row 59 tentative 1 : URLError: <urlopen error [Errno 61] Connection refused>
+  [59/212] row 59 tentative 2 : URLError: <urlopen error [Errno 61] Connection refused>
+  [59/212] row 59 tentative 3 : URLError: <urlopen error [Errno 61] Connection refused>
+[59/212] row  59 ÉCHEC après 3 tentatives
+  [60/212] row 60 tentative 1 : URLError: <urlopen error [Errno 61] Connection refused>
+  [60/212] row 60 tentative 2 : URLError: <urlopen error [Errno 61] Connection refused>
+  [60/212] row 60 tentative 3 : URLError: <urlopen error [Errno 61] Connection refused>
+[60/212] row  60 ÉCHEC après 3 tentatives
+Tableau parsé : data/derived/extractions.csv (25 ligne(s))
+  [61/212] row 61 tentative 1 : URLError: <urlopen error [Errno 61] Connection refused>
+  [61/212] row 61 tentative 2 : URLError: <urlopen error [Errno 61] Connection refused>
+  [61/212] row 61 tentative 3 : URLError: <urlopen error [Errno 61] Connection refused>
+[61/212] row  61 ÉCHEC après 3 tentatives
+  [62/212] row 62 tentative 1 : URLError: <urlopen error [Errno 61] Connection refused>
+  [62/212] row 62 tentative 2 : URLError: <urlopen error [Errno 61] Connection refused>
+  [62/212] row 62 tentative 3 : URLError: <urlopen error [Errno 61] Connection refused>
+[62/212] row  62 ÉCHEC après 3 tentatives
+  [63/212] row 63 tentative 1 : URLError: <urlopen error [Errno 61] Connection refused>
+  [63/212] row 63 tentative 2 : URLError: <urlopen error [Errno 61] Connection refused>
+  [63/212] row 63 tentative 3 : URLError: <urlopen error [Errno 61] Connection refused>
+[63/212] row  63 ÉCHEC après 3 tentatives
+  [64/212] row 64 tentative 1 : URLError: <urlopen error [Errno 61] Connection refused>
+  [64/212] row 64 tentative 2 : URLError: <urlopen error [Errno 61] Connection refused>
+  [64/212] row 64 tentative 3 : URLError: <urlopen error [Errno 61] Connection refused>
+[64/212] row  64 ÉCHEC après 3 tentatives
+  [65/212] row 65 tentative 1 : URLError: <urlopen error [Errno 61] Connection refused>
+  [65/212] row 65 tentative 2 : URLError: <urlopen error [Errno 61] Connection refused>
+  [65/212] row 65 tentative 3 : URLError: <urlopen error [Errno 61] Connection refused>
+[65/212] row  65 ÉCHEC après 3 tentatives
+  [66/212] row 66 tentative 1 : URLError: <urlopen error [Errno 61] Connection refused>
+  [66/212] row 66 tentative 2 : URLError: <urlopen error [Errno 61] Connection refused>
+  [66/212] row 66 tentative 3 : URLError: <urlopen error [Errno 61] Connection refused>
+[66/212] row  66 ÉCHEC après 3 tentatives
+  [67/212] row 67 tentative 1 : URLError: <urlopen error [Errno 61] Connection refused>
+  [67/212] row 67 tentative 2 : URLError: <urlopen error [Errno 61] Connection refused>
+  [67/212] row 67 tentative 3 : URLError: <urlopen error [Errno 61] Connection refused>
+[67/212] row  67 ÉCHEC après 3 tentatives
+  [68/212] row 68 tentative 1 : URLError: <urlopen error [Errno 61] Connection refused>
+  [68/212] row 68 tentative 2 : URLError: <urlopen error [Errno 61] Connection refused>
+  [68/212] row 68 tentative 3 : URLError: <urlopen error [Errno 61] Connection refused>
+[68/212] row  68 ÉCHEC après 3 tentatives
+  [69/212] row 69 tentative 1 : URLError: <urlopen error [Errno 61] Connection refused>
+  [69/212] row 69 tentative 2 : URLError: <urlopen error [Errno 61] Connection refused>
+  [69/212] row 69 tentative 3 : URLError: <urlopen error [Errno 61] Connection refused>
+[69/212] row  69 ÉCHEC après 3 tentatives
+  [70/212] row 70 tentative 1 : URLError: <urlopen error [Errno 61] Connection refused>
+  [70/212] row 70 tentative 2 : URLError: <urlopen error [Errno 61] Connection refused>
+  [70/212] row 70 tentative 3 : URLError: <urlopen error [Errno 61] Connection refused>
+[70/212] row  70 ÉCHEC après 3 tentatives
+Tableau parsé : data/derived/extractions.csv (25 ligne(s))
+  [71/212] row 71 tentative 1 : URLError: <urlopen error [Errno 61] Connection refused>
+  [71/212] row 71 tentative 2 : URLError: <urlopen error [Errno 61] Connection refused>
+  [71/212] row 71 tentative 3 : URLError: <urlopen error [Errno 61] Connection refused>
+[71/212] row  71 ÉCHEC après 3 tentatives
+  [72/212] row 72 tentative 1 : URLError: <urlopen error [Errno 61] Connection refused>
+  [72/212] row 72 tentative 2 : URLError: <urlopen error [Errno 61] Connection refused>
+  [72/212] row 72 tentative 3 : URLError: <urlopen error [Errno 61] Connection refused>
+[72/212] row  72 ÉCHEC après 3 tentatives
+  [73/212] row 73 tentative 1 : URLError: <urlopen error [Errno 61] Connection refused>
+  [73/212] row 73 tentative 2 : URLError: <urlopen error [Errno 61] Connection refused>
+  [73/212] row 73 tentative 3 : URLError: <urlopen error [Errno 61] Connection refused>
+[73/212] row  73 ÉCHEC après 3 tentatives
+  [74/212] row 74 tentative 1 : URLError: <urlopen error [Errno 61] Connection refused>
+  [74/212] row 74 tentative 2 : URLError: <urlopen error [Errno 61] Connection refused>
+  [74/212] row 74 tentative 3 : URLError: <urlopen error [Errno 61] Connection refused>
+[74/212] row  74 ÉCHEC après 3 tentatives
+  [75/212] row 75 tentative 1 : URLError: <urlopen error [Errno 61] Connection refused>
+  [75/212] row 75 tentative 2 : URLError: <urlopen error [Errno 61] Connection refused>
+  [75/212] row 75 tentative 3 : URLError: <urlopen error [Errno 61] Connection refused>
+[75/212] row  75 ÉCHEC après 3 tentatives
+  [76/212] row 76 tentative 1 : URLError: <urlopen error [Errno 61] Connection refused>
+  [76/212] row 76 tentative 2 : URLError: <urlopen error [Errno 61] Connection refused>
+  [76/212] row 76 tentative 3 : URLError: <urlopen error [Errno 61] Connection refused>
+[76/212] row  76 ÉCHEC après 3 tentatives
+  [77/212] row 77 tentative 1 : URLError: <urlopen error [Errno 61] Connection refused>
+  [77/212] row 77 tentative 2 : URLError: <urlopen error [Errno 61] Connection refused>
+  [77/212] row 77 tentative 3 : URLError: <urlopen error [Errno 61] Connection refused>
+[77/212] row  77 ÉCHEC après 3 tentatives
+  [78/212] row 78 tentative 1 : URLError: <urlopen error [Errno 61] Connection refused>
+  [78/212] row 78 tentative 2 : URLError: <urlopen error [Errno 61] Connection refused>
+  [78/212] row 78 tentative 3 : URLError: <urlopen error [Errno 61] Connection refused>
+[78/212] row  78 ÉCHEC après 3 tentatives
+  [79/212] row 79 tentative 1 : URLError: <urlopen error [Errno 61] Connection refused>
+  [79/212] row 79 tentative 2 : URLError: <urlopen error [Errno 61] Connection refused>
+  [79/212] row 79 tentative 3 : URLError: <urlopen error [Errno 61] Connection refused>
+[79/212] row  79 ÉCHEC après 3 tentatives
+  [80/212] row 80 tentative 1 : URLError: <urlopen error [Errno 61] Connection refused>
+  [80/212] row 80 tentative 2 : URLError: <urlopen error [Errno 61] Connection refused>
+  [80/212] row 80 tentative 3 : URLError: <urlopen error [Errno 61] Connection refused>
+[80/212] row  80 ÉCHEC après 3 tentatives
+Tableau parsé : data/derived/extractions.csv (25 ligne(s))
+  [81/212] row 81 tentative 1 : URLError: <urlopen error [Errno 61] Connection refused>
+  [81/212] row 81 tentative 2 : URLError: <urlopen error [Errno 61] Connection refused>
+  [81/212] row 81 tentative 3 : URLError: <urlopen error [Errno 61] Connection refused>
+[81/212] row  81 ÉCHEC après 3 tentatives
+  [82/212] row 82 tentative 1 : URLError: <urlopen error [Errno 61] Connection refused>
+  [82/212] row 82 tentative 2 : URLError: <urlopen error [Errno 61] Connection refused>
+  [82/212] row 82 tentative 3 : URLError: <urlopen error [Errno 61] Connection refused>
+[82/212] row  82 ÉCHEC après 3 tentatives
+  [83/212] row 83 tentative 1 : URLError: <urlopen error [Errno 61] Connection refused>
+  [83/212] row 83 tentative 2 : URLError: <urlopen error [Errno 61] Connection refused>
+  [83/212] row 83 tentative 3 : URLError: <urlopen error [Errno 61] Connection refused>
+[83/212] row  83 ÉCHEC après 3 tentatives
+  [84/212] row 84 tentative 1 : URLError: <urlopen error [Errno 61] Connection refused>
+  [84/212] row 84 tentative 2 : URLError: <urlopen error [Errno 61] Connection refused>
+  [84/212] row 84 tentative 3 : URLError: <urlopen error [Errno 61] Connection refused>
+[84/212] row  84 ÉCHEC après 3 tentatives
+  [85/212] row 85 tentative 1 : URLError: <urlopen error [Errno 61] Connection refused>
+  [85/212] row 85 tentative 2 : URLError: <urlopen error [Errno 61] Connection refused>
+  [85/212] row 85 tentative 3 : URLError: <urlopen error [Errno 61] Connection refused>
+[85/212] row  85 ÉCHEC après 3 tentatives
+  [86/212] row 86 tentative 1 : URLError: <urlopen error [Errno 61] Connection refused>
+  [86/212] row 86 tentative 2 : URLError: <urlopen error [Errno 61] Connection refused>
+  [86/212] row 86 tentative 3 : URLError: <urlopen error [Errno 61] Connection refused>
+[86/212] row  86 ÉCHEC après 3 tentatives
+  [87/212] row 87 tentative 1 : URLError: <urlopen error [Errno 61] Connection refused>
+  [87/212] row 87 tentative 2 : URLError: <urlopen error [Errno 61] Connection refused>
+  [87/212] row 87 tentative 3 : URLError: <urlopen error [Errno 61] Connection refused>
+[87/212] row  87 ÉCHEC après 3 tentatives
+  [88/212] row 88 tentative 1 : URLError: <urlopen error [Errno 61] Connection refused>
+  [88/212] row 88 tentative 2 : URLError: <urlopen error [Errno 61] Connection refused>
+  [88/212] row 88 tentative 3 : URLError: <urlopen error [Errno 61] Connection refused>
+[88/212] row  88 ÉCHEC après 3 tentatives
+  [89/212] row 89 tentative 1 : URLError: <urlopen error [Errno 61] Connection refused>
+  [89/212] row 89 tentative 2 : URLError: <urlopen error [Errno 61] Connection refused>
+  [89/212] row 89 tentative 3 : URLError: <urlopen error [Errno 61] Connection refused>
+[89/212] row  89 ÉCHEC après 3 tentatives
+  [90/212] row 90 tentative 1 : URLError: <urlopen error [Errno 61] Connection refused>
+  [90/212] row 90 tentative 2 : URLError: <urlopen error [Errno 61] Connection refused>
+  [90/212] row 90 tentative 3 : URLError: <urlopen error [Errno 61] Connection refused>
+[90/212] row  90 ÉCHEC après 3 tentatives
+Tableau parsé : data/derived/extractions.csv (25 ligne(s))
+  [91/212] row 91 tentative 1 : URLError: <urlopen error [Errno 61] Connection refused>
+  [91/212] row 91 tentative 2 : URLError: <urlopen error [Errno 61] Connection refused>
+  [91/212] row 91 tentative 3 : URLError: <urlopen error [Errno 61] Connection refused>
+[91/212] row  91 ÉCHEC après 3 tentatives
+  [92/212] row 92 tentative 1 : URLError: <urlopen error [Errno 61] Connection refused>
+  [92/212] row 92 tentative 2 : URLError: <urlopen error [Errno 61] Connection refused>
+  [92/212] row 92 tentative 3 : URLError: <urlopen error [Errno 61] Connection refused>
+[92/212] row  92 ÉCHEC après 3 tentatives
+  [93/212] row 93 tentative 1 : URLError: <urlopen error [Errno 61] Connection refused>
+  [93/212] row 93 tentative 2 : URLError: <urlopen error [Errno 61] Connection refused>
+  [93/212] row 93 tentative 3 : URLError: <urlopen error [Errno 61] Connection refused>
+[93/212] row  93 ÉCHEC après 3 tentatives
+  [94/212] row 94 tentative 1 : URLError: <urlopen error [Errno 61] Connection refused>
+  [94/212] row 94 tentative 2 : URLError: <urlopen error [Errno 61] Connection refused>
+  [94/212] row 94 tentative 3 : URLError: <urlopen error [Errno 61] Connection refused>
+[94/212] row  94 ÉCHEC après 3 tentatives
+  [95/212] row 95 tentative 1 : URLError: <urlopen error [Errno 61] Connection refused>
+  [95/212] row 95 tentative 2 : URLError: <urlopen error [Errno 61] Connection refused>
+  [95/212] row 95 tentative 3 : URLError: <urlopen error [Errno 61] Connection refused>
+[95/212] row  95 ÉCHEC après 3 tentatives
+  [96/212] row 96 tentative 1 : URLError: <urlopen error [Errno 61] Connection refused>
+  [96/212] row 96 tentative 2 : URLError: <urlopen error [Errno 61] Connection refused>
+  [96/212] row 96 tentative 3 : URLError: <urlopen error [Errno 61] Connection refused>
+[96/212] row  96 ÉCHEC après 3 tentatives
+  [97/212] row 97 tentative 1 : URLError: <urlopen error [Errno 61] Connection refused>
+  [97/212] row 97 tentative 2 : URLError: <urlopen error [Errno 61] Connection refused>
+  [97/212] row 97 tentative 3 : URLError: <urlopen error [Errno 61] Connection refused>
+[97/212] row  97 ÉCHEC après 3 tentatives
+  [98/212] row 98 tentative 1 : URLError: <urlopen error [Errno 61] Connection refused>
+  [98/212] row 98 tentative 2 : URLError: <urlopen error [Errno 61] Connection refused>
+  [98/212] row 98 tentative 3 : URLError: <urlopen error [Errno 61] Connection refused>
+[98/212] row  98 ÉCHEC après 3 tentatives
+  [99/212] row 99 tentative 1 : URLError: <urlopen error [Errno 61] Connection refused>
+  [99/212] row 99 tentative 2 : URLError: <urlopen error [Errno 61] Connection refused>
+  [99/212] row 99 tentative 3 : URLError: <urlopen error [Errno 61] Connection refused>
+[99/212] row  99 ÉCHEC après 3 tentatives
+  [100/212] row 100 tentative 1 : URLError: <urlopen error [Errno 61] Connection refused>
+  [100/212] row 100 tentative 2 : URLError: <urlopen error [Errno 61] Connection refused>
+  [100/212] row 100 tentative 3 : URLError: <urlopen error [Errno 61] Connection refused>
+[100/212] row 100 ÉCHEC après 3 tentatives
+Tableau parsé : data/derived/extractions.csv (25 ligne(s))
+  [101/212] row 101 tentative 1 : URLError: <urlopen error [Errno 61] Connection refused>
+  [101/212] row 101 tentative 2 : URLError: <urlopen error [Errno 61] Connection refused>
+  [101/212] row 101 tentative 3 : URLError: <urlopen error [Errno 61] Connection refused>
+[101/212] row 101 ÉCHEC après 3 tentatives
+  [102/212] row 102 tentative 1 : URLError: <urlopen error [Errno 61] Connection refused>
+  [102/212] row 102 tentative 2 : URLError: <urlopen error [Errno 61] Connection refused>
+  [102/212] row 102 tentative 3 : URLError: <urlopen error [Errno 61] Connection refused>
+[102/212] row 102 ÉCHEC après 3 tentatives
+  [103/212] row 103 tentative 1 : URLError: <urlopen error [Errno 61] Connection refused>
+  [103/212] row 103 tentative 2 : URLError: <urlopen error [Errno 61] Connection refused>
+  [103/212] row 103 tentative 3 : URLError: <urlopen error [Errno 61] Connection refused>
+[103/212] row 103 ÉCHEC après 3 tentatives
+  [104/212] row 104 tentative 1 : URLError: <urlopen error [Errno 61] Connection refused>
+  [104/212] row 104 tentative 2 : URLError: <urlopen error [Errno 61] Connection refused>
+  [104/212] row 104 tentative 3 : URLError: <urlopen error [Errno 61] Connection refused>
+[104/212] row 104 ÉCHEC après 3 tentatives
+  [105/212] row 105 tentative 1 : URLError: <urlopen error [Errno 61] Connection refused>
+  [105/212] row 105 tentative 2 : URLError: <urlopen error [Errno 61] Connection refused>
+  [105/212] row 105 tentative 3 : URLError: <urlopen error [Errno 61] Connection refused>
+[105/212] row 105 ÉCHEC après 3 tentatives
+  [106/212] row 106 tentative 1 : URLError: <urlopen error [Errno 61] Connection refused>
+  [106/212] row 106 tentative 2 : URLError: <urlopen error [Errno 61] Connection refused>
+  [106/212] row 106 tentative 3 : URLError: <urlopen error [Errno 61] Connection refused>
+[106/212] row 106 ÉCHEC après 3 tentatives
+  [107/212] row 107 tentative 1 : URLError: <urlopen error [Errno 61] Connection refused>
+  [107/212] row 107 tentative 2 : URLError: <urlopen error [Errno 61] Connection refused>
+  [107/212] row 107 tentative 3 : URLError: <urlopen error [Errno 61] Connection refused>
+[107/212] row 107 ÉCHEC après 3 tentatives
+  [108/212] row 108 tentative 1 : URLError: <urlopen error [Errno 61] Connection refused>
+  [108/212] row 108 tentative 2 : URLError: <urlopen error [Errno 61] Connection refused>
+  [108/212] row 108 tentative 3 : URLError: <urlopen error [Errno 61] Connection refused>
+[108/212] row 108 ÉCHEC après 3 tentatives
+  [109/212] row 109 tentative 1 : URLError: <urlopen error [Errno 61] Connection refused>
+  [109/212] row 109 tentative 2 : URLError: <urlopen error [Errno 61] Connection refused>
+  [109/212] row 109 tentative 3 : URLError: <urlopen error [Errno 61] Connection refused>
+[109/212] row 109 ÉCHEC après 3 tentatives
+  [110/212] row 110 tentative 1 : URLError: <urlopen error [Errno 61] Connection refused>
+  [110/212] row 110 tentative 2 : URLError: <urlopen error [Errno 61] Connection refused>
+  [110/212] row 110 tentative 3 : URLError: <urlopen error [Errno 61] Connection refused>
+[110/212] row 110 ÉCHEC après 3 tentatives
+Tableau parsé : data/derived/extractions.csv (25 ligne(s))
+  [111/212] row 111 tentative 1 : URLError: <urlopen error [Errno 61] Connection refused>
+  [111/212] row 111 tentative 2 : URLError: <urlopen error [Errno 61] Connection refused>
+  [111/212] row 111 tentative 3 : URLError: <urlopen error [Errno 61] Connection refused>
+[111/212] row 111 ÉCHEC après 3 tentatives
+  [112/212] row 112 tentative 1 : URLError: <urlopen error [Errno 61] Connection refused>
+  [112/212] row 112 tentative 2 : URLError: <urlopen error [Errno 61] Connection refused>
+  [112/212] row 112 tentative 3 : URLError: <urlopen error [Errno 61] Connection refused>
+[112/212] row 112 ÉCHEC après 3 tentatives
+  [113/212] row 113 tentative 1 : URLError: <urlopen error [Errno 61] Connection refused>
+  [113/212] row 113 tentative 2 : URLError: <urlopen error [Errno 61] Connection refused>
+  [113/212] row 113 tentative 3 : URLError: <urlopen error [Errno 61] Connection refused>
+[113/212] row 113 ÉCHEC après 3 tentatives
+  [114/212] row 114 tentative 1 : URLError: <urlopen error [Errno 61] Connection refused>
+  [114/212] row 114 tentative 2 : URLError: <urlopen error [Errno 61] Connection refused>
+  [114/212] row 114 tentative 3 : URLError: <urlopen error [Errno 61] Connection refused>
+[114/212] row 114 ÉCHEC après 3 tentatives
+  [115/212] row 115 tentative 1 : URLError: <urlopen error [Errno 61] Connection refused>
+  [115/212] row 115 tentative 2 : URLError: <urlopen error [Errno 61] Connection refused>
+  [115/212] row 115 tentative 3 : URLError: <urlopen error [Errno 61] Connection refused>
+[115/212] row 115 ÉCHEC après 3 tentatives
+  [116/212] row 116 tentative 1 : URLError: <urlopen error [Errno 61] Connection refused>
+  [116/212] row 116 tentative 2 : URLError: <urlopen error [Errno 61] Connection refused>
+  [116/212] row 116 tentative 3 : URLError: <urlopen error [Errno 61] Connection refused>
+[116/212] row 116 ÉCHEC après 3 tentatives
+  [117/212] row 117 tentative 1 : URLError: <urlopen error [Errno 61] Connection refused>
+  [117/212] row 117 tentative 2 : URLError: <urlopen error [Errno 61] Connection refused>
+  [117/212] row 117 tentative 3 : URLError: <urlopen error [Errno 61] Connection refused>
+[117/212] row 117 ÉCHEC après 3 tentatives
+  [118/212] row 118 tentative 1 : URLError: <urlopen error [Errno 61] Connection refused>
+  [118/212] row 118 tentative 2 : URLError: <urlopen error [Errno 61] Connection refused>
+  [118/212] row 118 tentative 3 : URLError: <urlopen error [Errno 61] Connection refused>
+[118/212] row 118 ÉCHEC après 3 tentatives
+  [119/212] row 119 tentative 1 : URLError: <urlopen error [Errno 61] Connection refused>
+  [119/212] row 119 tentative 2 : URLError: <urlopen error [Errno 61] Connection refused>
+  [119/212] row 119 tentative 3 : URLError: <urlopen error [Errno 61] Connection refused>
+[119/212] row 119 ÉCHEC après 3 tentatives
+  [120/212] row 120 tentative 1 : URLError: <urlopen error [Errno 61] Connection refused>
+  [120/212] row 120 tentative 2 : URLError: <urlopen error [Errno 61] Connection refused>
+  [120/212] row 120 tentative 3 : URLError: <urlopen error [Errno 61] Connection refused>
+[120/212] row 120 ÉCHEC après 3 tentatives
+Tableau parsé : data/derived/extractions.csv (25 ligne(s))
+  [121/212] row 121 tentative 1 : URLError: <urlopen error [Errno 61] Connection refused>
+  [121/212] row 121 tentative 2 : URLError: <urlopen error [Errno 61] Connection refused>
+  [121/212] row 121 tentative 3 : URLError: <urlopen error [Errno 61] Connection refused>
+[121/212] row 121 ÉCHEC après 3 tentatives
+  [122/212] row 122 tentative 1 : URLError: <urlopen error [Errno 61] Connection refused>
+  [122/212] row 122 tentative 2 : URLError: <urlopen error [Errno 61] Connection refused>
+  [122/212] row 122 tentative 3 : URLError: <urlopen error [Errno 61] Connection refused>
+[122/212] row 122 ÉCHEC après 3 tentatives
+  [123/212] row 123 tentative 1 : URLError: <urlopen error [Errno 61] Connection refused>
+  [123/212] row 123 tentative 2 : URLError: <urlopen error [Errno 61] Connection refused>
+  [123/212] row 123 tentative 3 : URLError: <urlopen error [Errno 61] Connection refused>
+[123/212] row 123 ÉCHEC après 3 tentatives
+  [124/212] row 124 tentative 1 : URLError: <urlopen error [Errno 61] Connection refused>
+  [124/212] row 124 tentative 2 : URLError: <urlopen error [Errno 61] Connection refused>
+  [124/212] row 124 tentative 3 : URLError: <urlopen error [Errno 61] Connection refused>
+[124/212] row 124 ÉCHEC après 3 tentatives
+  [125/212] row 125 tentative 1 : URLError: <urlopen error [Errno 61] Connection refused>
+  [125/212] row 125 tentative 2 : URLError: <urlopen error [Errno 61] Connection refused>
+  [125/212] row 125 tentative 3 : URLError: <urlopen error [Errno 61] Connection refused>
+[125/212] row 125 ÉCHEC après 3 tentatives
+  [126/212] row 126 tentative 1 : URLError: <urlopen error [Errno 61] Connection refused>
+  [126/212] row 126 tentative 2 : URLError: <urlopen error [Errno 61] Connection refused>
+  [126/212] row 126 tentative 3 : URLError: <urlopen error [Errno 61] Connection refused>
+[126/212] row 126 ÉCHEC après 3 tentatives
+  [127/212] row 127 tentative 1 : URLError: <urlopen error [Errno 61] Connection refused>
+  [127/212] row 127 tentative 2 : URLError: <urlopen error [Errno 61] Connection refused>
+  [127/212] row 127 tentative 3 : URLError: <urlopen error [Errno 61] Connection refused>
+[127/212] row 127 ÉCHEC après 3 tentatives
+  [128/212] row 128 tentative 1 : URLError: <urlopen error [Errno 61] Connection refused>
+  [128/212] row 128 tentative 2 : URLError: <urlopen error [Errno 61] Connection refused>
+  [128/212] row 128 tentative 3 : URLError: <urlopen error [Errno 61] Connection refused>
+[128/212] row 128 ÉCHEC après 3 tentatives
+  [129/212] row 129 tentative 1 : URLError: <urlopen error [Errno 61] Connection refused>
+  [129/212] row 129 tentative 2 : URLError: <urlopen error [Errno 61] Connection refused>
+  [129/212] row 129 tentative 3 : URLError: <urlopen error [Errno 61] Connection refused>
+[129/212] row 129 ÉCHEC après 3 tentatives
+  [130/212] row 130 tentative 1 : URLError: <urlopen error [Errno 61] Connection refused>
+  [130/212] row 130 tentative 2 : URLError: <urlopen error [Errno 61] Connection refused>
+  [130/212] row 130 tentative 3 : URLError: <urlopen error [Errno 61] Connection refused>
+[130/212] row 130 ÉCHEC après 3 tentatives
+Tableau parsé : data/derived/extractions.csv (25 ligne(s))
+  [131/212] row 131 tentative 1 : URLError: <urlopen error [Errno 61] Connection refused>
+  [131/212] row 131 tentative 2 : URLError: <urlopen error [Errno 61] Connection refused>
+  [131/212] row 131 tentative 3 : URLError: <urlopen error [Errno 61] Connection refused>
+[131/212] row 131 ÉCHEC après 3 tentatives
+  [132/212] row 132 tentative 1 : URLError: <urlopen error [Errno 61] Connection refused>
+  [132/212] row 132 tentative 2 : URLError: <urlopen error [Errno 61] Connection refused>
+  [132/212] row 132 tentative 3 : URLError: <urlopen error [Errno 61] Connection refused>
+[132/212] row 132 ÉCHEC après 3 tentatives
+  [133/212] row 133 tentative 1 : URLError: <urlopen error [Errno 61] Connection refused>
+  [133/212] row 133 tentative 2 : URLError: <urlopen error [Errno 61] Connection refused>
+  [133/212] row 133 tentative 3 : URLError: <urlopen error [Errno 61] Connection refused>
+[133/212] row 133 ÉCHEC après 3 tentatives
+  [134/212] row 134 tentative 1 : URLError: <urlopen error [Errno 61] Connection refused>
+  [134/212] row 134 tentative 2 : URLError: <urlopen error [Errno 61] Connection refused>
+  [134/212] row 134 tentative 3 : URLError: <urlopen error [Errno 61] Connection refused>
+[134/212] row 134 ÉCHEC après 3 tentatives
+  [135/212] row 135 tentative 1 : URLError: <urlopen error [Errno 61] Connection refused>
+  [135/212] row 135 tentative 2 : URLError: <urlopen error [Errno 61] Connection refused>
+  [135/212] row 135 tentative 3 : URLError: <urlopen error [Errno 61] Connection refused>
+[135/212] row 135 ÉCHEC après 3 tentatives
+  [136/212] row 136 tentative 1 : URLError: <urlopen error [Errno 61] Connection refused>
+  [136/212] row 136 tentative 2 : URLError: <urlopen error [Errno 61] Connection refused>
+  [136/212] row 136 tentative 3 : URLError: <urlopen error [Errno 61] Connection refused>
+[136/212] row 136 ÉCHEC après 3 tentatives
+  [137/212] row 137 tentative 1 : URLError: <urlopen error [Errno 61] Connection refused>
+  [137/212] row 137 tentative 2 : URLError: <urlopen error [Errno 61] Connection refused>
+  [137/212] row 137 tentative 3 : URLError: <urlopen error [Errno 61] Connection refused>
+[137/212] row 137 ÉCHEC après 3 tentatives
+  [138/212] row 138 tentative 1 : URLError: <urlopen error [Errno 61] Connection refused>
+  [138/212] row 138 tentative 2 : URLError: <urlopen error [Errno 61] Connection refused>
+  [138/212] row 138 tentative 3 : URLError: <urlopen error [Errno 61] Connection refused>
+[138/212] row 138 ÉCHEC après 3 tentatives
+  [139/212] row 139 tentative 1 : URLError: <urlopen error [Errno 61] Connection refused>
+  [139/212] row 139 tentative 2 : URLError: <urlopen error [Errno 61] Connection refused>
+  [139/212] row 139 tentative 3 : URLError: <urlopen error [Errno 61] Connection refused>
+[139/212] row 139 ÉCHEC après 3 tentatives
+  [140/212] row 140 tentative 1 : URLError: <urlopen error [Errno 61] Connection refused>
+  [140/212] row 140 tentative 2 : URLError: <urlopen error [Errno 61] Connection refused>
+  [140/212] row 140 tentative 3 : URLError: <urlopen error [Errno 61] Connection refused>
+[140/212] row 140 ÉCHEC après 3 tentatives
+Tableau parsé : data/derived/extractions.csv (25 ligne(s))
+  [141/212] row 141 tentative 1 : URLError: <urlopen error [Errno 61] Connection refused>
+  [141/212] row 141 tentative 2 : URLError: <urlopen error [Errno 61] Connection refused>
+  [141/212] row 141 tentative 3 : URLError: <urlopen error [Errno 61] Connection refused>
+[141/212] row 141 ÉCHEC après 3 tentatives
+  [142/212] row 142 tentative 1 : URLError: <urlopen error [Errno 61] Connection refused>
+  [142/212] row 142 tentative 2 : URLError: <urlopen error [Errno 61] Connection refused>
+  [142/212] row 142 tentative 3 : URLError: <urlopen error [Errno 61] Connection refused>
+[142/212] row 142 ÉCHEC après 3 tentatives
+  [143/212] row 143 tentative 1 : URLError: <urlopen error [Errno 61] Connection refused>
+  [143/212] row 143 tentative 2 : URLError: <urlopen error [Errno 61] Connection refused>
+  [143/212] row 143 tentative 3 : URLError: <urlopen error [Errno 61] Connection refused>
+[143/212] row 143 ÉCHEC après 3 tentatives
+  [144/212] row 144 tentative 1 : URLError: <urlopen error [Errno 61] Connection refused>
+  [144/212] row 144 tentative 2 : URLError: <urlopen error [Errno 61] Connection refused>
+  [144/212] row 144 tentative 3 : URLError: <urlopen error [Errno 61] Connection refused>
+[144/212] row 144 ÉCHEC après 3 tentatives
+  [145/212] row 145 tentative 1 : URLError: <urlopen error [Errno 61] Connection refused>
+  [145/212] row 145 tentative 2 : URLError: <urlopen error [Errno 61] Connection refused>
+  [145/212] row 145 tentative 3 : URLError: <urlopen error [Errno 61] Connection refused>
+[145/212] row 145 ÉCHEC après 3 tentatives
+  [146/212] row 146 tentative 1 : URLError: <urlopen error [Errno 61] Connection refused>
+  [146/212] row 146 tentative 2 : URLError: <urlopen error [Errno 61] Connection refused>
+  [146/212] row 146 tentative 3 : URLError: <urlopen error [Errno 61] Connection refused>
+[146/212] row 146 ÉCHEC après 3 tentatives
+  [147/212] row 147 tentative 1 : URLError: <urlopen error [Errno 61] Connection refused>
+  [147/212] row 147 tentative 2 : URLError: <urlopen error [Errno 61] Connection refused>
+  [147/212] row 147 tentative 3 : URLError: <urlopen error [Errno 61] Connection refused>
+[147/212] row 147 ÉCHEC après 3 tentatives
+  [148/212] row 148 tentative 1 : URLError: <urlopen error [Errno 61] Connection refused>
+  [148/212] row 148 tentative 2 : URLError: <urlopen error [Errno 61] Connection refused>
+  [148/212] row 148 tentative 3 : URLError: <urlopen error [Errno 61] Connection refused>
+[148/212] row 148 ÉCHEC après 3 tentatives
+  [149/212] row 149 tentative 1 : URLError: <urlopen error [Errno 61] Connection refused>
+  [149/212] row 149 tentative 2 : URLError: <urlopen error [Errno 61] Connection refused>
+  [149/212] row 149 tentative 3 : URLError: <urlopen error [Errno 61] Connection refused>
+[149/212] row 149 ÉCHEC après 3 tentatives
+  [150/212] row 150 tentative 1 : URLError: <urlopen error [Errno 61] Connection refused>
+  [150/212] row 150 tentative 2 : URLError: <urlopen error [Errno 61] Connection refused>
+  [150/212] row 150 tentative 3 : URLError: <urlopen error [Errno 61] Connection refused>
+[150/212] row 150 ÉCHEC après 3 tentatives
+Tableau parsé : data/derived/extractions.csv (25 ligne(s))
+  [151/212] row 151 tentative 1 : URLError: <urlopen error [Errno 61] Connection refused>
+  [151/212] row 151 tentative 2 : URLError: <urlopen error [Errno 61] Connection refused>
+  [151/212] row 151 tentative 3 : URLError: <urlopen error [Errno 61] Connection refused>
+[151/212] row 151 ÉCHEC après 3 tentatives
+  [152/212] row 152 tentative 1 : URLError: <urlopen error [Errno 61] Connection refused>
+  [152/212] row 152 tentative 2 : URLError: <urlopen error [Errno 61] Connection refused>
+  [152/212] row 152 tentative 3 : URLError: <urlopen error [Errno 61] Connection refused>
+[152/212] row 152 ÉCHEC après 3 tentatives
+  [153/212] row 153 tentative 1 : URLError: <urlopen error [Errno 61] Connection refused>
+  [153/212] row 153 tentative 2 : URLError: <urlopen error [Errno 61] Connection refused>
+  [153/212] row 153 tentative 3 : URLError: <urlopen error [Errno 61] Connection refused>
+[153/212] row 153 ÉCHEC après 3 tentatives
+  [154/212] row 154 tentative 1 : URLError: <urlopen error [Errno 61] Connection refused>
+  [154/212] row 154 tentative 2 : URLError: <urlopen error [Errno 61] Connection refused>
+  [154/212] row 154 tentative 3 : URLError: <urlopen error [Errno 61] Connection refused>
+[154/212] row 154 ÉCHEC après 3 tentatives
+  [155/212] row 155 tentative 1 : URLError: <urlopen error [Errno 61] Connection refused>
+  [155/212] row 155 tentative 2 : URLError: <urlopen error [Errno 61] Connection refused>
+  [155/212] row 155 tentative 3 : URLError: <urlopen error [Errno 61] Connection refused>
+[155/212] row 155 ÉCHEC après 3 tentatives
+  [156/212] row 156 tentative 1 : URLError: <urlopen error [Errno 61] Connection refused>
+  [156/212] row 156 tentative 2 : URLError: <urlopen error [Errno 61] Connection refused>
+  [156/212] row 156 tentative 3 : URLError: <urlopen error [Errno 61] Connection refused>
+[156/212] row 156 ÉCHEC après 3 tentatives
+  [157/212] row 157 tentative 1 : URLError: <urlopen error [Errno 61] Connection refused>
+  [157/212] row 157 tentative 2 : URLError: <urlopen error [Errno 61] Connection refused>
+  [157/212] row 157 tentative 3 : URLError: <urlopen error [Errno 61] Connection refused>
+[157/212] row 157 ÉCHEC après 3 tentatives
+  [158/212] row 158 tentative 1 : URLError: <urlopen error [Errno 61] Connection refused>
+  [158/212] row 158 tentative 2 : URLError: <urlopen error [Errno 61] Connection refused>
+  [158/212] row 158 tentative 3 : URLError: <urlopen error [Errno 61] Connection refused>
+[158/212] row 158 ÉCHEC après 3 tentatives
+  [159/212] row 159 tentative 1 : URLError: <urlopen error [Errno 61] Connection refused>
+  [159/212] row 159 tentative 2 : URLError: <urlopen error [Errno 61] Connection refused>
+  [159/212] row 159 tentative 3 : URLError: <urlopen error [Errno 61] Connection refused>
+[159/212] row 159 ÉCHEC après 3 tentatives
+  [160/212] row 160 tentative 1 : URLError: <urlopen error [Errno 61] Connection refused>
+  [160/212] row 160 tentative 2 : URLError: <urlopen error [Errno 61] Connection refused>
+  [160/212] row 160 tentative 3 : URLError: <urlopen error [Errno 61] Connection refused>
+[160/212] row 160 ÉCHEC après 3 tentatives
+Tableau parsé : data/derived/extractions.csv (25 ligne(s))
+  [161/212] row 161 tentative 1 : URLError: <urlopen error [Errno 61] Connection refused>
+  [161/212] row 161 tentative 2 : URLError: <urlopen error [Errno 61] Connection refused>
+  [161/212] row 161 tentative 3 : URLError: <urlopen error [Errno 61] Connection refused>
+[161/212] row 161 ÉCHEC après 3 tentatives
+  [162/212] row 162 tentative 1 : URLError: <urlopen error [Errno 61] Connection refused>
+  [162/212] row 162 tentative 2 : URLError: <urlopen error [Errno 61] Connection refused>
+  [162/212] row 162 tentative 3 : URLError: <urlopen error [Errno 61] Connection refused>
+[162/212] row 162 ÉCHEC après 3 tentatives
+  [163/212] row 163 tentative 1 : URLError: <urlopen error [Errno 61] Connection refused>
+  [163/212] row 163 tentative 2 : URLError: <urlopen error [Errno 61] Connection refused>
+  [163/212] row 163 tentative 3 : URLError: <urlopen error [Errno 61] Connection refused>
+[163/212] row 163 ÉCHEC après 3 tentatives
+  [164/212] row 164 tentative 1 : URLError: <urlopen error [Errno 61] Connection refused>
+  [164/212] row 164 tentative 2 : URLError: <urlopen error [Errno 61] Connection refused>
+  [164/212] row 164 tentative 3 : URLError: <urlopen error [Errno 61] Connection refused>
+[164/212] row 164 ÉCHEC après 3 tentatives
+  [165/212] row 165 tentative 1 : URLError: <urlopen error [Errno 61] Connection refused>
+  [165/212] row 165 tentative 2 : URLError: <urlopen error [Errno 61] Connection refused>
+  [165/212] row 165 tentative 3 : URLError: <urlopen error [Errno 61] Connection refused>
+[165/212] row 165 ÉCHEC après 3 tentatives
+  [166/212] row 166 tentative 1 : URLError: <urlopen error [Errno 61] Connection refused>
+  [166/212] row 166 tentative 2 : URLError: <urlopen error [Errno 61] Connection refused>
+  [166/212] row 166 tentative 3 : URLError: <urlopen error [Errno 61] Connection refused>
+[166/212] row 166 ÉCHEC après 3 tentatives
+  [167/212] row 167 tentative 1 : URLError: <urlopen error [Errno 61] Connection refused>
+  [167/212] row 167 tentative 2 : URLError: <urlopen error [Errno 61] Connection refused>
+  [167/212] row 167 tentative 3 : URLError: <urlopen error [Errno 61] Connection refused>
+[167/212] row 167 ÉCHEC après 3 tentatives
+  [168/212] row 168 tentative 1 : URLError: <urlopen error [Errno 61] Connection refused>
+  [168/212] row 168 tentative 2 : URLError: <urlopen error [Errno 61] Connection refused>
+  [168/212] row 168 tentative 3 : URLError: <urlopen error [Errno 61] Connection refused>
+[168/212] row 168 ÉCHEC après 3 tentatives
+  [169/212] row 169 tentative 1 : URLError: <urlopen error [Errno 61] Connection refused>
+  [169/212] row 169 tentative 2 : URLError: <urlopen error [Errno 61] Connection refused>
+  [169/212] row 169 tentative 3 : URLError: <urlopen error [Errno 61] Connection refused>
+[169/212] row 169 ÉCHEC après 3 tentatives
+  [170/212] row 170 tentative 1 : URLError: <urlopen error [Errno 61] Connection refused>
+  [170/212] row 170 tentative 2 : URLError: <urlopen error [Errno 61] Connection refused>
+  [170/212] row 170 tentative 3 : URLError: <urlopen error [Errno 61] Connection refused>
+[170/212] row 170 ÉCHEC après 3 tentatives
+Tableau parsé : data/derived/extractions.csv (25 ligne(s))
+  [171/212] row 171 tentative 1 : URLError: <urlopen error [Errno 61] Connection refused>
+  [171/212] row 171 tentative 2 : URLError: <urlopen error [Errno 61] Connection refused>
+  [171/212] row 171 tentative 3 : URLError: <urlopen error [Errno 61] Connection refused>
+[171/212] row 171 ÉCHEC après 3 tentatives
+  [172/212] row 172 tentative 1 : URLError: <urlopen error [Errno 61] Connection refused>
+  [172/212] row 172 tentative 2 : URLError: <urlopen error [Errno 61] Connection refused>
+  [172/212] row 172 tentative 3 : URLError: <urlopen error [Errno 61] Connection refused>
+[172/212] row 172 ÉCHEC après 3 tentatives
+  [173/212] row 173 tentative 1 : URLError: <urlopen error [Errno 61] Connection refused>
+  [173/212] row 173 tentative 2 : URLError: <urlopen error [Errno 61] Connection refused>
+  [173/212] row 173 tentative 3 : URLError: <urlopen error [Errno 61] Connection refused>
+[173/212] row 173 ÉCHEC après 3 tentatives
+  [174/212] row 174 tentative 1 : URLError: <urlopen error [Errno 61] Connection refused>
+  [174/212] row 174 tentative 2 : URLError: <urlopen error [Errno 61] Connection refused>
+  [174/212] row 174 tentative 3 : URLError: <urlopen error [Errno 61] Connection refused>
+[174/212] row 174 ÉCHEC après 3 tentatives
+  [175/212] row 175 tentative 1 : URLError: <urlopen error [Errno 61] Connection refused>
+  [175/212] row 175 tentative 2 : URLError: <urlopen error [Errno 61] Connection refused>
+  [175/212] row 175 tentative 3 : URLError: <urlopen error [Errno 61] Connection refused>
+[175/212] row 175 ÉCHEC après 3 tentatives
+  [176/212] row 176 tentative 1 : URLError: <urlopen error [Errno 61] Connection refused>
+  [176/212] row 176 tentative 2 : URLError: <urlopen error [Errno 61] Connection refused>
+  [176/212] row 176 tentative 3 : URLError: <urlopen error [Errno 61] Connection refused>
+[176/212] row 176 ÉCHEC après 3 tentatives
+  [177/212] row 177 tentative 1 : URLError: <urlopen error [Errno 61] Connection refused>
+  [177/212] row 177 tentative 2 : URLError: <urlopen error [Errno 61] Connection refused>
+  [177/212] row 177 tentative 3 : URLError: <urlopen error [Errno 61] Connection refused>
+[177/212] row 177 ÉCHEC après 3 tentatives
+  [178/212] row 178 tentative 1 : URLError: <urlopen error [Errno 61] Connection refused>
+  [178/212] row 178 tentative 2 : URLError: <urlopen error [Errno 61] Connection refused>
+  [178/212] row 178 tentative 3 : URLError: <urlopen error [Errno 61] Connection refused>
+[178/212] row 178 ÉCHEC après 3 tentatives
+  [179/212] row 179 tentative 1 : URLError: <urlopen error [Errno 61] Connection refused>
+  [179/212] row 179 tentative 2 : URLError: <urlopen error [Errno 61] Connection refused>
+  [179/212] row 179 tentative 3 : URLError: <urlopen error [Errno 61] Connection refused>
+[179/212] row 179 ÉCHEC après 3 tentatives
+  [180/212] row 180 tentative 1 : URLError: <urlopen error [Errno 61] Connection refused>
+  [180/212] row 180 tentative 2 : URLError: <urlopen error [Errno 61] Connection refused>
+  [180/212] row 180 tentative 3 : URLError: <urlopen error [Errno 61] Connection refused>
+[180/212] row 180 ÉCHEC après 3 tentatives
+Tableau parsé : data/derived/extractions.csv (25 ligne(s))
+  [181/212] row 181 tentative 1 : URLError: <urlopen error [Errno 61] Connection refused>
+  [181/212] row 181 tentative 2 : URLError: <urlopen error [Errno 61] Connection refused>
+  [181/212] row 181 tentative 3 : URLError: <urlopen error [Errno 61] Connection refused>
+[181/212] row 181 ÉCHEC après 3 tentatives
+  [182/212] row 182 tentative 1 : URLError: <urlopen error [Errno 61] Connection refused>
+  [182/212] row 182 tentative 2 : URLError: <urlopen error [Errno 61] Connection refused>
+  [182/212] row 182 tentative 3 : URLError: <urlopen error [Errno 61] Connection refused>
+[182/212] row 182 ÉCHEC après 3 tentatives
+  [183/212] row 183 tentative 1 : URLError: <urlopen error [Errno 61] Connection refused>
+  [183/212] row 183 tentative 2 : URLError: <urlopen error [Errno 61] Connection refused>
+  [183/212] row 183 tentative 3 : URLError: <urlopen error [Errno 61] Connection refused>
+[183/212] row 183 ÉCHEC après 3 tentatives
+  [184/212] row 184 tentative 1 : URLError: <urlopen error [Errno 61] Connection refused>
+  [184/212] row 184 tentative 2 : URLError: <urlopen error [Errno 61] Connection refused>
+  [184/212] row 184 tentative 3 : URLError: <urlopen error [Errno 61] Connection refused>
+[184/212] row 184 ÉCHEC après 3 tentatives
+  [185/212] row 185 tentative 1 : URLError: <urlopen error [Errno 61] Connection refused>
+  [185/212] row 185 tentative 2 : URLError: <urlopen error [Errno 61] Connection refused>
+  [185/212] row 185 tentative 3 : URLError: <urlopen error [Errno 61] Connection refused>
+[185/212] row 185 ÉCHEC après 3 tentatives
+  [186/212] row 186 tentative 1 : URLError: <urlopen error [Errno 61] Connection refused>
+  [186/212] row 186 tentative 2 : URLError: <urlopen error [Errno 61] Connection refused>
+  [186/212] row 186 tentative 3 : URLError: <urlopen error [Errno 61] Connection refused>
+[186/212] row 186 ÉCHEC après 3 tentatives
+  [187/212] row 187 tentative 1 : URLError: <urlopen error [Errno 61] Connection refused>
+  [187/212] row 187 tentative 2 : URLError: <urlopen error [Errno 61] Connection refused>
+  [187/212] row 187 tentative 3 : URLError: <urlopen error [Errno 61] Connection refused>
+[187/212] row 187 ÉCHEC après 3 tentatives
+  [188/212] row 188 tentative 1 : URLError: <urlopen error [Errno 61] Connection refused>
+  [188/212] row 188 tentative 2 : URLError: <urlopen error [Errno 61] Connection refused>
+  [188/212] row 188 tentative 3 : URLError: <urlopen error [Errno 61] Connection refused>
+[188/212] row 188 ÉCHEC après 3 tentatives
+  [189/212] row 189 tentative 1 : URLError: <urlopen error [Errno 61] Connection refused>
+  [189/212] row 189 tentative 2 : URLError: <urlopen error [Errno 61] Connection refused>
+  [189/212] row 189 tentative 3 : URLError: <urlopen error [Errno 61] Connection refused>
+[189/212] row 189 ÉCHEC après 3 tentatives
+  [190/212] row 190 tentative 1 : URLError: <urlopen error [Errno 61] Connection refused>
+  [190/212] row 190 tentative 2 : URLError: <urlopen error [Errno 61] Connection refused>
+  [190/212] row 190 tentative 3 : URLError: <urlopen error [Errno 61] Connection refused>
+[190/212] row 190 ÉCHEC après 3 tentatives
+Tableau parsé : data/derived/extractions.csv (25 ligne(s))
+  [191/212] row 191 tentative 1 : URLError: <urlopen error [Errno 61] Connection refused>
+  [191/212] row 191 tentative 2 : URLError: <urlopen error [Errno 61] Connection refused>
+  [191/212] row 191 tentative 3 : URLError: <urlopen error [Errno 61] Connection refused>
+[191/212] row 191 ÉCHEC après 3 tentatives
+  [192/212] row 192 tentative 1 : URLError: <urlopen error [Errno 61] Connection refused>
+  [192/212] row 192 tentative 2 : URLError: <urlopen error [Errno 61] Connection refused>
+  [192/212] row 192 tentative 3 : URLError: <urlopen error [Errno 61] Connection refused>
+[192/212] row 192 ÉCHEC après 3 tentatives
+  [193/212] row 193 tentative 1 : URLError: <urlopen error [Errno 61] Connection refused>
+  [193/212] row 193 tentative 2 : URLError: <urlopen error [Errno 61] Connection refused>
+  [193/212] row 193 tentative 3 : URLError: <urlopen error [Errno 61] Connection refused>
+[193/212] row 193 ÉCHEC après 3 tentatives
+  [194/212] row 194 tentative 1 : URLError: <urlopen error [Errno 61] Connection refused>
+  [194/212] row 194 tentative 2 : URLError: <urlopen error [Errno 61] Connection refused>
+  [194/212] row 194 tentative 3 : URLError: <urlopen error [Errno 61] Connection refused>
+[194/212] row 194 ÉCHEC après 3 tentatives
+  [195/212] row 195 tentative 1 : URLError: <urlopen error [Errno 61] Connection refused>
+  [195/212] row 195 tentative 2 : URLError: <urlopen error [Errno 61] Connection refused>
+  [195/212] row 195 tentative 3 : URLError: <urlopen error [Errno 61] Connection refused>
+[195/212] row 195 ÉCHEC après 3 tentatives
+  [196/212] row 196 tentative 1 : URLError: <urlopen error [Errno 61] Connection refused>
+  [196/212] row 196 tentative 2 : URLError: <urlopen error [Errno 61] Connection refused>
+  [196/212] row 196 tentative 3 : URLError: <urlopen error [Errno 61] Connection refused>
+[196/212] row 196 ÉCHEC après 3 tentatives
+  [197/212] row 197 tentative 1 : URLError: <urlopen error [Errno 61] Connection refused>
+  [197/212] row 197 tentative 2 : URLError: <urlopen error [Errno 61] Connection refused>
+  [197/212] row 197 tentative 3 : URLError: <urlopen error [Errno 61] Connection refused>
+[197/212] row 197 ÉCHEC après 3 tentatives
+  [198/212] row 198 tentative 1 : URLError: <urlopen error [Errno 61] Connection refused>
+  [198/212] row 198 tentative 2 : URLError: <urlopen error [Errno 61] Connection refused>
+  [198/212] row 198 tentative 3 : URLError: <urlopen error [Errno 61] Connection refused>
+[198/212] row 198 ÉCHEC après 3 tentatives
+  [199/212] row 199 tentative 1 : URLError: <urlopen error [Errno 61] Connection refused>
+  [199/212] row 199 tentative 2 : URLError: <urlopen error [Errno 61] Connection refused>
+  [199/212] row 199 tentative 3 : URLError: <urlopen error [Errno 61] Connection refused>
+[199/212] row 199 ÉCHEC après 3 tentatives
+  [200/212] row 200 tentative 1 : URLError: <urlopen error [Errno 61] Connection refused>
+  [200/212] row 200 tentative 2 : URLError: <urlopen error [Errno 61] Connection refused>
+  [200/212] row 200 tentative 3 : URLError: <urlopen error [Errno 61] Connection refused>
+[200/212] row 200 ÉCHEC après 3 tentatives
+Tableau parsé : data/derived/extractions.csv (25 ligne(s))
+  [201/212] row 201 tentative 1 : URLError: <urlopen error [Errno 61] Connection refused>
+  [201/212] row 201 tentative 2 : URLError: <urlopen error [Errno 61] Connection refused>
+  [201/212] row 201 tentative 3 : URLError: <urlopen error [Errno 61] Connection refused>
+[201/212] row 201 ÉCHEC après 3 tentatives
+  [202/212] row 202 tentative 1 : URLError: <urlopen error [Errno 61] Connection refused>
+  [202/212] row 202 tentative 2 : URLError: <urlopen error [Errno 61] Connection refused>
+  [202/212] row 202 tentative 3 : URLError: <urlopen error [Errno 61] Connection refused>
+[202/212] row 202 ÉCHEC après 3 tentatives
+  [203/212] row 203 tentative 1 : URLError: <urlopen error [Errno 61] Connection refused>
+  [203/212] row 203 tentative 2 : URLError: <urlopen error [Errno 61] Connection refused>
+  [203/212] row 203 tentative 3 : URLError: <urlopen error [Errno 61] Connection refused>
+[203/212] row 203 ÉCHEC après 3 tentatives
+  [204/212] row 204 tentative 1 : URLError: <urlopen error [Errno 61] Connection refused>
+  [204/212] row 204 tentative 2 : URLError: <urlopen error [Errno 61] Connection refused>
+  [204/212] row 204 tentative 3 : URLError: <urlopen error [Errno 61] Connection refused>
+[204/212] row 204 ÉCHEC après 3 tentatives
+  [205/212] row 205 tentative 1 : URLError: <urlopen error [Errno 61] Connection refused>
+  [205/212] row 205 tentative 2 : URLError: <urlopen error [Errno 61] Connection refused>
+  [205/212] row 205 tentative 3 : URLError: <urlopen error [Errno 61] Connection refused>
+[205/212] row 205 ÉCHEC après 3 tentatives
+  [206/212] row 206 tentative 1 : URLError: <urlopen error [Errno 61] Connection refused>
+  [206/212] row 206 tentative 2 : URLError: <urlopen error [Errno 61] Connection refused>
+  [206/212] row 206 tentative 3 : URLError: <urlopen error [Errno 61] Connection refused>
+[206/212] row 206 ÉCHEC après 3 tentatives
+  [207/212] row 207 tentative 1 : URLError: <urlopen error [Errno 61] Connection refused>
+  [207/212] row 207 tentative 2 : URLError: <urlopen error [Errno 61] Connection refused>
+  [207/212] row 207 tentative 3 : URLError: <urlopen error [Errno 61] Connection refused>
+[207/212] row 207 ÉCHEC après 3 tentatives
+  [208/212] row 208 tentative 1 : URLError: <urlopen error [Errno 61] Connection refused>
+  [208/212] row 208 tentative 2 : URLError: <urlopen error [Errno 61] Connection refused>
+  [208/212] row 208 tentative 3 : URLError: <urlopen error [Errno 61] Connection refused>
+[208/212] row 208 ÉCHEC après 3 tentatives
+  [209/212] row 209 tentative 1 : URLError: <urlopen error [Errno 61] Connection refused>
+  [209/212] row 209 tentative 2 : URLError: <urlopen error [Errno 61] Connection refused>
+  [209/212] row 209 tentative 3 : URLError: <urlopen error [Errno 61] Connection refused>
+[209/212] row 209 ÉCHEC après 3 tentatives
+  [210/212] row 210 tentative 1 : URLError: <urlopen error [Errno 61] Connection refused>
+  [210/212] row 210 tentative 2 : URLError: <urlopen error [Errno 61] Connection refused>
+  [210/212] row 210 tentative 3 : URLError: <urlopen error [Errno 61] Connection refused>
+[210/212] row 210 ÉCHEC après 3 tentatives
+Tableau parsé : data/derived/extractions.csv (25 ligne(s))
+  [211/212] row 211 tentative 1 : URLError: <urlopen error [Errno 61] Connection refused>
+  [211/212] row 211 tentative 2 : URLError: <urlopen error [Errno 61] Connection refused>
+  [211/212] row 211 tentative 3 : URLError: <urlopen error [Errno 61] Connection refused>
+[211/212] row 211 ÉCHEC après 3 tentatives
+  [212/212] row 212 tentative 1 : URLError: <urlopen error [Errno 61] Connection refused>
+  [212/212] row 212 tentative 2 : URLError: <urlopen error [Errno 61] Connection refused>
+  [212/212] row 212 tentative 3 : URLError: <urlopen error [Errno 61] Connection refused>
+[212/212] row 212 ÉCHEC après 3 tentatives
+Tableau parsé : data/derived/extractions.csv (25 ligne(s))
+
+Bilan : 25 réussi(s), 187 échec(s), 120.4 min. Reprise possible en relançant la même commande.
+Les échecs restent dans le journal avec leur statut ; ils seront retentés.
+<frozen site>:101: RuntimeWarning: Unexpected value in sys.prefix, expected /Users/valentina/my-analysis/.venv, got /Users/valentina/my-analysis/fresh_run/../.venv
+<frozen site>:101: RuntimeWarning: Unexpected value in sys.exec_prefix, expected /Users/valentina/my-analysis/.venv, got /Users/valentina/my-analysis/fresh_run/../.venv
+Textes lus    : 212 (lecture seule de data/raw/FunctionEC_212.json)
+Journal       : 586 ligne(s) déjà présentes
+Serveur       : http://localhost:11434
+Modèle        : gpt-oss:20b
+Digest        : f38aa0c53da5f8c49d08c43a99df24ff53167fe68e24664a7777288e7656fdfe
+Attendu       : f38aa0c53da5f8c49d08c43a99df24ff53167fe68e24664a7777288e7656fdfe
+Ollama        : 0.40.19 (attendu 0.40.19)
+Paramètres    : T=0, seed=42, num_ctx=8192, num_predict=400, think=False, format=json, keep_alive=30m
+Template      : sha256=7e97e2721f159f80a9ac4ffab4c1f8aba24a9440a841b4861c69b27ae9ec9138
+Déjà réussis  : 25 | restants : 187
+[1/187] row  26 ok  172.1s  code=3.5.1.28  nom='Sporulation-specific N-acetylmuramoyl-L-'
+[2/187] row  27 ok   70.1s  code=3.1.1.1  nom='Carboxylesterase (SshEstI)'
+[3/187] row  28 ok   97.3s  code=1.3.1.9  nom='enoyl-[acyl-carrier-protein] reductase ('
+[4/187] row  29 ok   36.9s  code=3.1.3.48  nom='Tyrosine-protein phosphatase non-recepto'
+[5/187] row  30 ok   46.2s  code=1.11.1.6  nom='catalase (KatA, DR1998)'
+[6/187] row  31 ok   31.5s  code=2.7.4.3  nom='Adenylate kinase (AK)'
+[7/187] row  32 ok   53.0s  code=5.2.1.8  nom='peptidyl-prolyl cis-trans isomerase (EC '
+[8/187] row  33 ok   55.7s  code=2.7.11.1  nom='FAM20C (extracellular serine/threonine p'
+[9/187] row  34 ok   47.8s  code=2.4.2.10  nom='Orotate phosphoribosyltransferase 1'
+[10/187] row  35 ok   59.0s  code=2.5.1.7  nom='UDP-N-acetylglucosamine 1-carboxyvinyltr'
+Tableau parsé : data/derived/extractions.csv (35 ligne(s))
+[11/187] row  36 ok  143.6s  code=3.6.5.2  nom='Small GTPase of the Rho family (EC 3.6.5'
+[12/187] row  37 ok   85.6s  code=5.6.2.2  nom='DNA topoisomerase (ATP-hydrolyzing)'
+[13/187] row  38 ok  124.4s  code=2.1.1.361  nom='N-lysine methyltransferase KMT5A (also k'
+[14/187] row  39 ok   46.0s  code=2.3.1.12  nom='Dihydrolipoyllysine-residue acetyltransf'
+[15/187] row  40 ok   33.4s  code=non trouvé  nom='non trouvé'
+[16/187] row  41 ok   40.4s  code=6.1.1.17  nom='Glutamate--tRNA ligase (Glutamyl-tRNA sy'
+[17/187] row  42 ok   42.0s  code=3.4.25.1  nom='proteasome subunit beta type-6'
+[18/187] row  43 ok   35.6s  code=non trouvé  nom='Geranyl diphosphate synthase small subun'
+[19/187] row  44 ok   33.8s  code=3.2.1.4  nom='Cellulase (Endo-1,4-β-glucanase)'
+[20/187] row  45 ok   50.7s  code=1.9.3.1  nom='Cytochrome c oxidase (Complex IV, EC 1.9'
+Tableau parsé : data/derived/extractions.csv (45 ligne(s))
+[21/187] row  46 ok   51.2s  code=1.7.2.1  nom='copper-containing nitrite reductase (Cu-'
+[22/187] row  47 ok   79.9s  code=3.2.1.169  nom='O-GlcNAcase'
+[23/187] row  48 ok   42.4s  code=2.7.7.24  nom='Glucose-1-phosphate thymidylyltransferas'
+[24/187] row  49 ok   31.5s  code=3.5.2.6  nom='Beta-lactamase HcpB'
+[25/187] row  50 ok   69.0s  code=2.1.3.3  nom='Ornithine transcarbamylase (OTC), also k'
+[26/187] row  51 ok  173.1s  code=1.2.1.11  nom='aspartate-semialdehyde dehydrogenase'
+[27/187] row  52 ok  145.4s  code=3.2.1.1  nom='alpha-amylase'
+[28/187] row  53 ok  109.2s  code=2.1.3.2  nom='Aspartate carbamoyltransferase'
+[29/187] row  54 ok  131.0s  code=2.7.7.3  nom='pantetheine-phosphate adenylyltransferas'
+  [30/187] row 55 tentative 1 : reponse_vide
+  [30/187] row 55 tentative 2 : reponse_vide
+  [30/187] row 55 tentative 3 : reponse_vide
+[30/187] row  55 ÉCHEC après 3 tentatives
+Tableau parsé : data/derived/extractions.csv (54 ligne(s))
+[31/187] row  56 ok   77.4s  code=3.2.1.17  nom='Lysozyme (also known as muramidase or pe'
+[32/187] row  57 ok  152.7s  code=2.7.7.50  nom='mRNA guanylyltransferase (also known as '
+[33/187] row  58 ok   88.4s  code=2.7.11.17  nom='Calcium/calmodulin-dependent protein kin'
+[34/187] row  59 ok  102.4s  code=3.6.4.13  nom='ATP-dependent RNA helicase DDX25 (DEAD b'
+[35/187] row  60 ok  123.1s  code=6.3.2.4  nom='D-alanine--D-alanine ligase (EC 6.3.2.4)'
+[36/187] row  61 ok   59.3s  code=3.6.4.13  nom='ATP-dependent RNA helicase vasa'
+[37/187] row  62 ok   54.4s  code=2.7.1.15  nom='Ribokinase (RK)'
+[38/187] row  63 ok   43.4s  code=4.1.1.33  nom='Diphosphomevalonate decarboxylase (EC 4.'
+[39/187] row  64 ok   57.1s  code=3.1.3.48  nom='Low molecular weight phosphotyrosine pro'
+[40/187] row  65 ok   42.5s  code=3.4.22.1  nom='Cathepsin B'
+Tableau parsé : data/derived/extractions.csv (64 ligne(s))
+[41/187] row  66 ok   44.3s  code=1.97.1.12  nom='Photosystem I subunit VII (also known as'
+[42/187] row  67 ok   91.7s  code=non trouvé  nom='WWP2'
+[43/187] row  68 ok   72.0s  code=5.6.2.1  nom='DNA topoisomerase 1 (also known as type '
+[44/187] row  69 ok  150.6s  code=2.7.10.2  nom='Focal Adhesion Kinase 1 (FAK1)'
+[45/187] row  70 ok  106.7s  code=4.6.1.1  nom='Calmodulin-sensitive adenylate cyclase f'
+[46/187] row  71 ok   73.9s  code=2.6.1.42  nom='Branched-Chain Amino Acid Aminotransfera'
+[47/187] row  72 ok   58.9s  code=3.1.3.11  nom='fructose-1,6-bisphosphate aldolase/phosp'
+[48/187] row  73 ok   42.5s  code=3.2.1.17  nom='lysozyme'
+[49/187] row  74 ok   48.8s  code=5.2.1.8  nom='Peptidyl-prolyl cis-trans isomerase (PPI'
+[50/187] row  75 ok   51.3s  code=3.6.1.7  nom='acylphosphatase'
+Tableau parsé : data/derived/extractions.csv (74 ligne(s))
+[51/187] row  76 ok   58.2s  code=3.1.3.16  nom='Dual specificity protein phosphatase 10 '
+[52/187] row  77 ok   54.7s  code=2.3.2.27  nom='RING-type E3 ubiquitin transferase'
+[53/187] row  78 ok   54.6s  code=3.2.1.14  nom='Chitinase'
+[54/187] row  79 ok   36.3s  code=non trouvé  nom='tau-tubulin kinase 1 (TTBK1)'
+[55/187] row  80 ok   38.2s  code=3.6.1.1  nom='manganese-dependent inorganic pyrophosph'
+[56/187] row  81 ok   51.4s  code=non trouvé  nom='alkaline protease'
+[57/187] row  82 ok   57.4s  code=2.7.12.1  nom='Dual specificity protein kinase TTK (als'
+[58/187] row  83 ok   77.0s  code=2.7.7.6  nom='DNA-directed RNA polymerase subunit beta'
+[59/187] row  84 ok   46.0s  code=1.1.1.1  nom='Alcohol dehydrogenase (NAD⁺)'
+[60/187] row  85 ok   59.1s  code=3.2.1.182  nom='beta-glucosidase enzyme'
+Tableau parsé : data/derived/extractions.csv (84 ligne(s))
+[61/187] row  86 ok   46.8s  code=3.4.11.1  nom='leucyl aminopeptidase'
+[62/187] row  87 ok   51.3s  code=2.7.7.9  nom='UTP-glucose-1-phosphate uridylyltransfer'
+[63/187] row  88 ok   51.9s  code=3.1.3.48  nom='SynPTP (also known as Wzb or slr0328)'
+[64/187] row  89 ok   53.9s  code=3.6.4.13  nom='Probable ATP-dependent RNA helicase DDX1'
+[65/187] row  90 ok   45.8s  code=1.1.1.1  nom='alcohol dehydrogenase'
+[66/187] row  91 ok   43.3s  code=non trouvé  nom='RNA-dependent RNA polymerase (RdRp)'
+[67/187] row  92 ok   62.8s  code=2.7.11.1  nom='LRR receptor-like serine/threonine-prote'
+[68/187] row  93 ok   96.1s  code=3.1.1.3  nom='Lipase A (CalA)'
+[69/187] row  94 ok   61.0s  code=3.1.3.16  nom='Dual specificity protein phosphatase 7 ('
+[70/187] row  95 ok   48.6s  code=1.1.1.267  nom='1-deoxy-D-xylulose 5-phosphate reductois'
+Tableau parsé : data/derived/extractions.csv (94 ligne(s))
+[71/187] row  96 ok   34.4s  code=2.7.1.25  nom='Adenylyl-sulfate kinase (EC 2.7.1.25)'
+[72/187] row  97 ok   58.6s  code=3.2.1.4  nom='endoglucanase'
+[73/187] row  98 ok   66.7s  code=2.5.1.1  nom='Geranyl diphosphate synthase small subun'
+[74/187] row  99 ok   59.4s  code=6.3.4.2  nom='CTP synthase (CTP synthetase)'
+[75/187] row 100 ok   60.1s  code=2.3.2.27  nom='E3 ubiquitin-protein ligase RAG1'
+[76/187] row 101 ok   48.0s  code=1.15.1.1  nom='Superoxide dismutase [Cu-Zn]'
+[77/187] row 102 ok   47.3s  code=2.5.1.7  nom='UDP-N-acetylglucosamine 1-carboxyvinyltr'
+[78/187] row 103 ok   42.7s  code=2.7.7.49  nom='RNA-directed DNA polymerase'
+[79/187] row 104 ok   47.1s  code=2.7.1.35  nom='pyridoxine kinase (EC 2.7.1.35)'
+[80/187] row 105 ok   45.2s  code=non trouvé  nom='alpha-galactosidase/sucrose kinase (AgaS'
+Tableau parsé : data/derived/extractions.csv (104 ligne(s))
+[81/187] row 106 ok   41.4s  code=non trouvé  nom='beta subunit of ATP synthase (F1-ATPase)'
+[82/187] row 107 ok   42.5s  code=2.7.7.6  nom='DNA-directed RNA polymerase I subunit RP'
+[83/187] row 108 ok   54.3s  code=2.7.7.6  nom='DNA-directed RNA polymerase subunit omeg'
+[84/187] row 109 ok   49.0s  code=6.1.1.3  nom='threonyl-tRNA synthetase'
+[85/187] row 110 ok   49.2s  code=3.2.1.91  nom='beta-1,4-glycanase Cex (Exoglucanase/xyl'
+[86/187] row 111 ok   51.0s  code=2.7.11.1  nom='Serine/threonine-protein kinase'
+[87/187] row 112 ok   36.3s  code=6.5.1.2  nom='DNA ligase (NAD+)'
+[88/187] row 113 ok   51.3s  code=5.3.1.6  nom='Ribose-5-phosphate isomerase A'
+[89/187] row 114 ok   70.1s  code=6.5.1.1  nom='ATP-dependent DNA ligase from Pyrococcus'
+[90/187] row 115 ok   77.9s  code=3.5.1.28  nom='N-acetylmuramoyl-L-alanine amidase'
+Tableau parsé : data/derived/extractions.csv (114 ligne(s))
+[91/187] row 116 ok   68.0s  code=5.3.1.1  nom='triose-phosphate isomerase'
+[92/187] row 117 ok   88.6s  code=1.10.3.2  nom='Laccase'
+[93/187] row 118 ok   67.4s  code=6.1.1.7  nom='alanyl-tRNA synthetase (AlaRS, EC 6.1.1.'
+[94/187] row 119 ok   70.5s  code=6.1.1.6  nom='Lysyl-tRNA synthetase'
+[95/187] row 120 ok   75.3s  code=6.1.1.15  nom='Proline-tRNA Synthetase (ProRS)'
+[96/187] row 121 ok   59.7s  code=4.2.2.2  nom='pectate lyase (PelN)'
+[97/187] row 122 ok   71.8s  code=3.1.4.35  nom="Cone cGMP-specific 3',5'-cyclic phosphod"
+[98/187] row 123 ok   56.8s  code=7.1.1.2  nom='NADH:ubiquinone oxidoreductase (Complex '
+[99/187] row 124 ok   51.4s  code=2.5.1.16  nom='polyamine aminopropyltransferase (spermi'
+[100/187] row 125 ok   45.9s  code=3.1.3.27  nom='Protein-tyrosine phosphatase mitochondri'
+Tableau parsé : data/derived/extractions.csv (124 ligne(s))
+[101/187] row 126 ok   55.3s  code=2.7.10.1  nom='Macrophage colony-stimulating factor 1 r'
+[102/187] row 127 ok   52.0s  code=non trouvé  nom='Escherichia coli thiol peroxidase (Tpx, '
+[103/187] row 128 ok   62.1s  code=3.2.1.4  nom='cellulase (EC 3.2.1.4)'
+[104/187] row 129 ok   40.3s  code=2.1.2.1  nom='Serine hydroxymethyltransferase'
+[105/187] row 130 ok   58.4s  code=1.17.1.8  nom='4-hydroxy-tetrahydrodipicolinate reducta'
+[106/187] row 131 ok   68.0s  code=1.3.1.9  nom='Enoyl-[acyl-carrier-protein] reductase ['
+[107/187] row 132 ok   41.8s  code=2.7.13.3  nom='Signal transduction histidine-protein ki'
+[108/187] row 133 ok   49.4s  code=3.2.1.18  nom='neuraminidase enzyme'
+[109/187] row 134 ok   59.2s  code=3.6.1.56  nom='MTH1 (MutT homolog 1)'
+[110/187] row 135 ok   65.4s  code=2.4.99.28  nom='bifunctional penicillin-binding protein '
+Tableau parsé : data/derived/extractions.csv (134 ligne(s))
+[111/187] row 136 ok   39.2s  code=2.3.2.27  nom='E3 ubiquitin-protein ligase LNX'
+[112/187] row 137 ok   52.6s  code=2.3.1.5  nom='Arylamine N-acetyltransferase 1'
+[113/187] row 138 ok   56.2s  code=3.1.1.3  nom='triacylglycerol lipase'
+[114/187] row 139 ok   49.5s  code=3.1.26.5  nom='Ribonuclease P'
+[115/187] row 140 ok   44.2s  code=2.7.11.1  nom='Somatic Embryogenesis Receptor Kinase 2 '
+[116/187] row 141 ok   58.3s  code=2.7.11.17  nom='Calcium/Calmodulin-dependent protein kin'
+[117/187] row 142 ok   53.0s  code=2.3.2.27  nom='Baculoviral IAP repeat-containing protei'
+[118/187] row 143 ok   54.8s  code=6.1.1.1  nom='tyrosine--tRNA ligase'
+[119/187] row 144 ok   44.9s  code=3.2.1.4  nom='endoglucanase'
+[120/187] row 145 ok   67.6s  code=2.7.2.3  nom='Phosphoglycerate kinase'
+Tableau parsé : data/derived/extractions.csv (144 ligne(s))
+[121/187] row 146 ok   60.1s  code=non trouvé  nom='protein tyrosine phosphatase (PTP)'
+[122/187] row 147 ok   92.0s  code=2.7.4.22  nom='Uridylate kinase'
+[123/187] row 148 ok   88.0s  code=2.3.2.27  nom='BIRC3 (Baculoviral IAP repeat-containing'
+[124/187] row 149 ok   49.4s  code=2.7.11.1  nom='Calcium-dependent protein kinase SK5 (CD'
+[125/187] row 150 ok   33.7s  code=non trouvé  nom='cadmium-specific carbonic anhydrase'
+[126/187] row 151 ok   41.2s  code=2.3.1.41  nom='3-oxoacyl-[acyl-carrier-protein] synthas'
+[127/187] row 152 ok   55.0s  code=2.3.1.48  nom='Transcription initiation factor TFIID su'
+[128/187] row 153 ok   67.6s  code=2.7.1.21  nom='Thymidine kinase, cytosolic (TK1) from H'
+[129/187] row 154 ok   60.9s  code=3.2.1.4  nom='Endo-1,4-beta-glucanase'
+[130/187] row 155 ok   93.3s  code=2.7.7.7  nom='DNA-directed DNA polymerase'
+Tableau parsé : data/derived/extractions.csv (154 ligne(s))
+[131/187] row 156 ok  110.0s  code=5.4.99.18  nom='N5-Carboxyaminoimidazole Ribonucleotide '
+[132/187] row 157 ok   78.6s  code=1.15.1.1  nom='Superoxide dismutase [Cu-Zn] (SOD1, EC 1'
+[133/187] row 158 ok  101.7s  code=4.2.2.2  nom='Pectate lyase A (PelA)'
+[134/187] row 159 ok   65.2s  code=2.7.7.4  nom='ATP sulfurylase (also known as sulfate a'
+  [135/187] row 160 tentative 1 : json_absent
+  [135/187] row 160 tentative 2 : json_absent
+  [135/187] row 160 tentative 3 : json_absent
+[135/187] row 160 ÉCHEC après 3 tentatives
+[136/187] row 161 ok   49.4s  code=3.4.24.69  nom='Botulinum neurotoxin type C1 (BoNT/C1)'
+[137/187] row 162 ok   47.3s  code=2.7.11.1  nom='Protein-serine/threonine kinase'
+[138/187] row 163 ok   50.5s  code=1.8.3.2  nom='Sulfhydryl oxidase 1'
+[139/187] row 164 ok   51.9s  code=3.4.25.1  nom='proteasome subunit beta type-5'
+[140/187] row 165 ok   62.9s  code=2.7.11.1  nom='Serine/threonine-protein kinase MARK2 (M'
+Tableau parsé : data/derived/extractions.csv (163 ligne(s))
+[141/187] row 166 ok   71.9s  code=5.3.1.16  nom='1-(5-phosphoribosyl)-5-[(5-phosphoribosy'
+[142/187] row 167 ok   51.5s  code=2.7.7.48  nom='RNA-dependent RNA polymerase'
+[143/187] row 168 ok   58.3s  code=3.2.1.8  nom='family-10 endo-beta-1,4-xylanase'
+[144/187] row 169 ok   53.1s  code=3.4.19.12  nom='Ubiquitin thioesterase OTU1'
+[145/187] row 170 ok   49.6s  code=1.5.1.3  nom='Dihydrofolate Reductase (DHFR)'
+[146/187] row 171 ok   53.9s  code=1.11.1.24  nom='Peroxiredoxin-4 (PRDX4) from Homo sapien'
+[147/187] row 172 ok   31.3s  code=5.1.1.3  nom='glutamate racemase'
+[148/187] row 173 ok   30.8s  code=2.7.1.35  nom='pyridoxal kinase PdxY'
+[149/187] row 174 ok   41.1s  code=2.7.7.6  nom='DNA-directed RNA polymerase subunit (spe'
+[150/187] row 175 ok   31.7s  code=non trouvé  nom='methyl-coenzyme M reductase gamma subuni'
+Tableau parsé : data/derived/extractions.csv (173 ligne(s))
+[151/187] row 176 ok   38.0s  code=2.7.7.7  nom='DNA-directed DNA polymerase'
+[152/187] row 177 ok   28.2s  code=4.2.1.1  nom='Carbonic anhydrase'
+[153/187] row 178 ok   38.6s  code=5.2.1.8  nom='FKBP-type peptidyl-prolyl cis-trans isom'
+[154/187] row 179 ok   44.7s  code=1.5.1.3  nom='dihydrofolate reductase'
+[155/187] row 180 ok   38.2s  code=2.7.1.33  nom='Pantothenate kinase'
+[156/187] row 181 ok   39.2s  code=2.3.1.129  nom='LpxA (Acyl-[acyl-carrier-protein]--UDP-N'
+[157/187] row 182 ok   43.2s  code=3.1.3.48  nom='Magnesium-dependent phosphatase 1 (MDP1)'
+[158/187] row 183 ok   34.2s  code=2.1.3.2  nom='aspartate carbamoyltransferase (also kno'
+[159/187] row 184 ok   53.0s  code=3.4.21.4  nom='trypsin'
+[160/187] row 185 ok   43.2s  code=6.1.1.7  nom='Alanine--tRNA ligase'
+Tableau parsé : data/derived/extractions.csv (183 ligne(s))
+[161/187] row 186 ok   79.4s  code=non trouvé  nom='RING FINGER PROTEIN 4'
+[162/187] row 187 ok   64.1s  code=2.7.13.3  nom='Sensor histidine kinase DesK'
+[163/187] row 188 ok   86.0s  code=5.3.4.1  nom='Protein disulfide-isomerase A4 (PDIA4)'
+[164/187] row 189 ok   72.0s  code=2.3.2.23  nom='Ubiquitin-conjugating enzyme E2-34 kDa'
+[165/187] row 190 ok   41.4s  code=2.5.1.6  nom='S-adenosylmethionine synthetase'
+[166/187] row 191 ok   36.8s  code=3.1.3.48  nom='Low molecular weight protein-tyrosine-ph'
+[167/187] row 192 ok   43.7s  code=6.1.1.2  nom='Tryptophanyl-tRNA synthetase'
+[168/187] row 193 ok   48.0s  code=3.2.2.6  nom='ADP-ribosyl cyclase/cyclic ADP-ribose hy'
+[169/187] row 194 ok   70.5s  code=2.7.11.1  nom='TNNI3K'
+[170/187] row 195 ok   39.2s  code=1.11.1.7  nom='anionic peroxidase'
+Tableau parsé : data/derived/extractions.csv (193 ligne(s))
+[171/187] row 196 ok   40.2s  code=1.15.1.1  nom='Superoxide dismutase [Cu-Zn] (SOD1)'
+[172/187] row 197 ok   36.9s  code=3.1.1.29  nom='Peptidyl-tRNA hydrolase'
+[173/187] row 198 ok   44.6s  code=7.2.1.1  nom='Na(+)-translocating NADH-quinone reducta'
+[174/187] row 199 ok   36.5s  code=2.7.11.1  nom='Serine/threonine-protein kinase 25 (STK2'
+[175/187] row 200 ok   33.3s  code=non trouvé  nom='Endo-1,3-beta-glucanase'
+[176/187] row 201 ok   30.7s  code=2.7.11.1  nom='LIM domain kinase 1 (LIMK1)'
+[177/187] row 202 ok   39.9s  code=2.7.7.7  nom='DNA-directed DNA polymerase'
+[178/187] row 203 ok   50.6s  code=1.7.1.17  nom='FMN-dependent NADH-azoreductase'
+[179/187] row 204 ok   45.3s  code=1.8.4.11  nom='Peptide methionine sulfoxide reductase M'
+[180/187] row 205 ok   48.1s  code=2.3.2.27  nom='Baculoviral IAP repeat-containing protei'
+Tableau parsé : data/derived/extractions.csv (203 ligne(s))
+[181/187] row 206 ok   39.6s  code=3.6.1.23  nom='Chlorella dUTPase (deoxyuridine triphosp'
+[182/187] row 207 ok   39.6s  code=6.1.1.11  nom='Serine--tRNA ligase'
+[183/187] row 208 ok   69.5s  code=3.4.21.91  nom='West Nile virus NS3 serine protease'
+[184/187] row 209 ok   54.4s  code=3.4.21.107  nom='Serine endoprotease DegS'
+[185/187] row 210 ok   74.1s  code=2.7.10.2  nom='Tyrosine-protein kinase JAK2 (Janus kina'
+[186/187] row 211 ok   55.8s  code=3.4.16.4  nom='Penicillin-binding protein 4 (PBP4)'
+[187/187] row 212 ok   44.5s  code=5.2.1.8  nom='AtFKBP42 (TWISTED DWARF1/TWD1)'
+Tableau parsé : data/derived/extractions.csv (210 ligne(s))
+
+Bilan : 185 réussi(s), 2 échec(s), 194.6 min. Reprise possible en relançant la même commande.
+Les échecs restent dans le journal avec leur statut ; ils seront retentés.

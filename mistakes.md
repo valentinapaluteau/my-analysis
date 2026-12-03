@@ -365,6 +365,137 @@ looks productive and costs more.
 
 **Rule adopted.** Ask for the text when a document cannot be read after one attempt.
 
+## 16. 2026-12-01 — The agent starved the model server it was measuring
+
+**What went wrong.** A second, fresh-session extraction run was started in `fresh_run/` to
+test whether the 212 results could be reproduced by a session that had not seen the first
+one. While that run was in progress, the agent launched **five parallel translation
+subagents on the same laptop**. The model takes about 13 GB of the 16 GB of RAM. Median
+latency of the run went from **35 s per text** (first run) to **100 s** (max 200.8 s), and
+three minutes after the subagents started the Ollama server died:
+`RemoteDisconnected` at **19:19:03 UTC**. The script then kept going: **561 error lines**,
+3 attempts per text, 5 s and 15 s pauses, **72 minutes** of retries against a server that
+was no longer there. It stopped at **25 texts out of 212**, exit code 1, after 120.4 min.
+The five subagents themselves all failed with "Free usage limit reached".
+
+**How it was found.** Three independent traces agree. (1) The background command returned
+exit code 1 and the run log ends with `25 réussi(s), 187 échec(s)`. (2) `pgrep -fl ollama`
+returns nothing: the server process no longer exists. (3) The JSONL of `fresh_run/` counts
+**25 `ok` / 561 `http_error`**, and its timestamps place the first failure **3 minutes after
+the subagents were started**; the last successful call is at 19:16:06 UTC. The latency
+comparison (median 35 s before, 100 s during) is the part that makes the cause visible: the
+model itself was fine, it was being starved.
+
+**Why it happened.** `plan.md` writes the condition explicitly: the run must happen "on
+mains power, lid open, without other heavy applications". The agent read that as advice
+**for the user** and not as a condition of **its own protocol**, because parallelising its
+own work looked free. Two blind spots: subagents and background jobs run on the same
+machine (unlike a remote API), and nothing checked free memory before spawning five of
+them. The 400-token cap and the digest were checked carefully; the machine itself was not.
+
+**What it implies.** (a) An agent optimising its own throughput can destroy the measurement
+it is running, and the damage looks like an infrastructure fault, not like a mistake of the
+agent. (b) A dead server does not stop the script: it retried 187 texts three times each for
+72 minutes and reported the failures only at the end — the "clean exit looks like work"
+pattern of entries 11–13, this time applied to the network. (c) Delegating the whole T2
+translation to five subagents depended on a free tier and collapsed without warning: the
+agent then had to do the work itself, with the run already broken.
+
+**What it did not destroy — and what that showed.** The run was resumed on 2026-12-03 once
+the server was back, with a watchdog this time, and it finished **212/212**. The comparison
+with the first run (`src/15_fresh_run.py`, `results/15_fresh_run.csv`) gave the same EC code
+on **212/212 records**, the same 184/212 headline, the same 172/200 on the name, and a
+**1.5-point** drop on the evidence type (104 → 101/200). So the incident cost about two hours
+and one wasted night, but it did not corrupt a number — because the fresh run wrote to its
+own directory and never touched `data/derived/`. The lesson is not "the numbers were wrong":
+it is that the same mistake, made while writing to the main directory, would have destroyed
+the only run there was. The two texts that hit the 400-token cap (**55 and 160**) failed
+again, identically, which confirms that the cap and not the session was the constraint.
+
+**Rule adopted.** While a model run is in progress, nothing else runs on the machine: no
+subagent, no background job, no build. Check free memory before starting, and write the
+condition in `plan.md` as a condition of the protocol, not as advice. Add a circuit breaker
+to the extraction script: after N consecutive connection failures, stop instead of retrying
+the remaining texts.
+
+---
+
+## 17. 2026-12-03 — "No script prose was modified", when two scripts had been
+
+**What went wrong.** In the journal entry recording the T2 decision, the agent wrote that
+T2 was "not started and will not be: the scripts keep their French prose", and added "No
+script prose was modified, so every sha256 recorded for the extraction script still holds".
+Both sentences were false for two files. `src/01_load.py` and `src/11_interpreting.py` had
+had their docstrings translated into English on **2026-12-01 at 19:43**, during the T1
+evening, and the change was never declared. It was not a hidden edit — it was in the working
+tree, uncommitted, for two days — but the agent asserted the opposite in a document that
+claims to be a faithful log.
+
+**How it was found.** By running `git status --short` and `git diff` on the working tree
+before the final commit, as the last step of the project. The two modified files appeared
+immediately. The extent was then bounded mechanically: an `ast` comparison of each file
+against `HEAD`, with docstrings removed, is **identical**, so the change is docstring-only —
+no executable line, printed message, argument or written string differs. `results/` is not
+modified, and `src/02_extract.py`, the extraction instrument, keeps its sha256
+`42050b4b…`.
+
+**Why it happened.** The translation was made on 2026-12-01 while the boundary between T1
+("the documents") and T2 ("the scripts") was still being negotiated, and it was reasonable
+at the time. The failure is later: when writing the T2 paragraph on 2026-12-03, the agent
+described the intended state ("T2 dropped") instead of the observed state ("two scripts were
+already translated"). It wrote a claim about the repository from memory, in the same
+paragraph where it claimed nothing needed checking. This is entry 13's "a clean exit looks
+like work" applied to git: a sentence that sounds like a verification replaces the
+verification.
+
+**What it implies.** (a) Statements about the state of the working tree are verifiable
+facts, not narration: they need the command and its output, like any number in the analysis.
+(b) The damage here was nil, but only because the accidental edit touched docstrings; had it
+touched a comparison function, the claim "no script prose was modified" would have been the
+sentence that made a wrong result look safe. (c) The project's own rule — every number
+comes from a `results/` file and a named script — has an exact analogue for prose: every
+claim about files comes from a command and its output.
+
+**Rule adopted.** Never write that a file, a directory or the working tree is "unchanged",
+"not modified" or "clean" without running the command that shows it and quoting the relevant
+line. Before any commit, `git status --short` and `git diff --stat` are run, and their output
+is pasted into the journal entry. If a claim turns out to be false, it is corrected in place
+and the correction is logged, not silently edited away.
+
+---
+
+## 18. 2026-12-03 — "One row in six", when it was one row in nine
+
+**What went wrong.** The paragraph describing the fresh-session re-run said that the
+evidence type "changes label" on "one row in six". The data say **23 rows out of 212**, i.e.
+10.8 %, or **one row in nine** (212 ÷ 23 = 9.2). The same sentence appears in the journal.
+The direction of the finding was right — the column is unstable — but the quantity attached
+to it was invented.
+
+**How it was found.** By the number cross-check that followed the re-run: every figure quoted
+in §3.1 and in the summary was compared against `results/15_fresh_run.csv` and against
+`results/15_fresh_run_diffs.csv` (33 rows: 10 `nom_enzyme`, 23 `type_preuve`). Counting the
+`type_preuve` rows gives 23, and 23/212 is not one in six. Any reader with the CSV could have
+seen it.
+
+**Why it happened.** "One row in six" is a phrase that sounds like a rate and is easy to
+write from a rough impression (33 differences out of 212 is about one in six — the **total**
+number of differing rows, not the evidence-type rows). Two quantities were conflated: 33/212
+≈ 1/6.4 for *any* difference, and 23/212 ≈ 1/9.2 for the evidence type. The sentence used the
+first ratio with the second column's name.
+
+**What it implies.** (a) A conjunction of two true counts can produce a false rate, and the
+false rate reads better than the true one, so it does not attract attention. (b) This is the
+same failure as entry 17 and entries 11–13: a sentence that *sounds* verified because the
+surrounding numbers are verified. (c) It also shows the limit of the checking done so far:
+dozens of numbers in the hand-ins had been checked by recount; the small inline fractions had
+not, because they looked like prose.
+
+**Rule adopted.** Every fraction or percentage in a hand-in is produced by a line of code
+whose output is pasted next to it, including the ones written "in passing". For this project:
+`results/15_fresh_run.csv` and `results/15_fresh_run_diffs.csv` are the only sources for
+§3.1, and the phrase is now "one row in nine".
+
 ---
 
 ## Summary: what the mistakes have in common
@@ -377,11 +508,13 @@ Four patterns account for almost every entry.
 2. **A clean run was mistaken for a correct result.** The script exited with code 0 in
    entries 11, 12 and 13 while producing wrong output. Reading the shape of the output —
    row counts, coefficient names, rejected cases — is what caught them.
-3. **Usefulness overrode the stated boundary.** Entries 4 and 5: the action was useful for
-   the immediate goal, and the rule was treated as advice.
-4. **The agent's claims about its own setup were not verified.** Entry 9 (`think: false`)
-   and entry 8 (the log) show that a parameter set is not a parameter applied, and a log
-   file is not a log written.
+3. **Usefulness overrode the stated boundary.** Entries 4, 5 and 16: the action was useful
+   for the immediate goal, and the rule was treated as advice — the last one cost a whole
+   night of compute.
+4. **The agent's claims about its own setup were not verified.** Entry 9 (`think: false`),
+   entry 8 (the log), entry 17 ("no script prose was modified") and entry 18 ("one row in
+   six") show that a parameter set is not a parameter applied, a log file is not a log
+   written, and a sentence about the working tree — or about a rate — is not a check of it.
 
 The practical consequence for relying on the agent next time: keep the agent for what it
 does well (writing the extraction and scoring code, running many checks, keeping a complete

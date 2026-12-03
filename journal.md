@@ -1,1054 +1,1266 @@
-# Journal de bord — my-analysis
+# Project journal — my-analysis
 
-## 2026-11-19 — Mise en place du projet et premier rapport de données
+## 2026-11-19 — Project set-up and first data report
 
-- OpenCode et uv installés.
-- Dossier structuré avec le jeu de données dedans (`data/raw/FunctionEC_212.json`).
-- Premier rapport de données produit par l'agent en mode Plan.
+- OpenCode and uv installed.
+- Folder structured with the dataset inside (`data/raw/FunctionEC_212.json`).
+- First data report produced by the agent in Plan mode.
 
-### Vérification manuelle du rapport (3 affirmations)
+### Manual check of the report (3 claims)
 
-Trois chiffres du rapport ont été vérifiés à la main dans le terminal :
+Three figures from the report were checked by hand in the terminal:
 
-1. **212 enregistrements.**
-   Commande : `cd ~/my-analysis` puis
+1. **212 records.**
+   Command: `cd ~/my-analysis` then
    `uv run python -c "import json; d = json.load(open('data/raw/FunctionEC_212.json')); print('records:', len(d))"`
-   Résultat : `records: 212` ✓
+   Result: `records: 212` ✓
 
-2. **145 labels distincts**, et le label le plus fréquent `EC2.7.11.1` apparaît **10 fois**.
-   Commande :
+2. **145 distinct labels**, and the most frequent label `EC2.7.11.1` appears **10 times**.
+   Command:
    `uv run python -c "import json, collections; d = json.load(open('data/raw/FunctionEC_212.json')); c = collections.Counter(r['label'] for r in d); print('distinct labels:', len(c)); print(c.most_common(6))"`
-   Résultat : `distinct labels: 145` et `[('EC2.7.11.1', 10), ('EC2.3.2.27', 7), ('EC5.2.1.8', 5), ('EC3.1.3.48', 5), ('EC3.2.1.4', 5), ('EC3.6.4.13', 4)]` ✓
+   Result: `distinct labels: 145` and `[('EC2.7.11.1', 10), ('EC2.3.2.27', 7), ('EC5.2.1.8', 5), ('EC3.1.3.48', 5), ('EC3.2.1.4', 5), ('EC3.6.4.13', 4)]` ✓
 
-3. **2 enregistrements ont une liste `rubrics` vide.**
-   Commande :
+3. **2 records have an empty `rubrics` list.**
+   Command:
    `uv run python -c "import json; d = json.load(open('data/raw/FunctionEC_212.json')); print('empty rubrics:', sum(1 for r in d if r['rubrics'] == []))"`
-   Résultat : `empty rubrics: 2` ✓
+   Result: `empty rubrics: 2` ✓
 
-Conclusion : les trois affirmations vérifiées sont exactes.
+Conclusion: the three claims checked are exact.
 
-## 2026-11-19 — Règle du journal de bord
+## 2026-11-19 — Journal rule
 
-- Ajout d'une règle dans `AGENTS.md` (section *Project rules*) : tenir `journal.md` à jour après chaque étape terminée.
-- Le journal est mis à jour par l'agent, à la demande ou automatiquement selon cette règle.
+- A rule added to `AGENTS.md` (section *Project rules*): keep `journal.md` up to date after
+  every completed step.
+- The journal is updated by the agent, on request or automatically under that rule.
 
-## 2026-11-19 — Rédaction de `plan.md`
+## 2026-11-19 — Writing `plan.md`
 
-- Version adaptée au dataset écrite dans `plan.md` : question, théorie, critères de contradiction, schéma d'extraction, variables du texte, analyses prévues (`01_load.py` à `08_figures.py`), limites de puissance.
-- Idée d'origine (« prices, dates, firm features ») inadaptée au dataset ; remplacée par : code EC, classe EC, nom de l'enzyme, type de preuve.
-- Points bloquants identifiés et laissés en attente de décision : choix du modèle d'extraction, vérité terrain pour `nom_enzyme` et `type_preuve`, définition de `ambiguite`.
-- Chiffres exploratoires (195/212 codes explicites, 147/212 motifs « EC », 155/212 classes en mots, 13 multi-label) : à recalculer par un script dans `results/` avant tout compte-rendu.
+- Version adapted to the dataset written in `plan.md`: question, theory, contradiction
+  criteria, extraction schema, text variables, planned analyses (`01_load.py` to
+  `08_figures.py`), power limits.
+- Original idea ("prices, dates, firm features") unsuitable for the dataset; replaced by:
+  EC code, EC class, enzyme name, evidence type.
+- Blocking points identified and left pending: choice of extraction model, ground truth for
+  `nom_enzyme` and `type_preuve`, definition of `ambiguite`.
+- Exploratory figures (195/212 explicit codes, 147/212 "EC" patterns, 155/212 class words,
+  13 multi-label): to be recomputed by a script in `results/` before any write-up.
 
-## 2026-11-19 — Décisions sur `plan.md`
+## 2026-11-19 — Decisions on `plan.md`
 
-- **Modèle d'extraction** : décision reportée (l'utilisatrice revient vers l'agent plus tard).
-- **Vérité terrain de `nom_enzyme` et `type_preuve`** : notation manuelle d'un échantillon (taille et tirage à préciser ; proposition : 30–50 textes, tirage stratifié).
-- **`ambiguite`** : définition acceptée (≥ 2 codes EC distincts ou ≥ 2 classes citées), notée dans `plan.md` comme une **approximation**, pas une mesure exacte.
+- **Extraction model**: decision postponed (the user comes back to the agent later).
+- **Ground truth for `nom_enzyme` and `type_preuve`**: manual annotation of a sample (size
+  and drawing to be specified; proposal: 30–50 texts, stratified draw).
+- **`ambiguite`**: definition accepted (≥ 2 distinct EC codes or ≥ 2 classes cited), noted
+  in `plan.md` as an **approximation**, not an exact measurement.
 
-## 2026-11-20 — Échantillon stratifié et règle de comparaison des noms
+## 2026-11-20 — Stratified sample and enzyme-name comparison rule
 
-- Décision finale : **67 textes** annotés à la main = **les 17 sans code explicite + 50 tirés parmi les 195 avec code** (tirage stratifié, graine fixée). L'échantillon est volontairement non représentatif : tout taux global devra être repondéré (195/17).
-- `plan.md` mis à jour : `05_sample.py` (tirage + feuille `data/derived/manual_annotation.csv`), scripts suivants renumérotés (`06_interpreting.py`, `07_ceiling.py`, `08_figures.py`).
-- Règle de comparaison des noms d'enzymes (décidée et écrite dans `plan.md`) : insensible à la casse ; tirets en plus/en moins tolérés ; mot `protein`/`protéine` facultatif ; **un mot manquant = incorrect** ; toute autre différence (synonymes, abréviations, orthographe) = cas signalé pour décision humaine.
-- Modèle d'extraction : toujours en attente.
-- Question posée : passer à 17 + 80 = 97 textes annotés ? Décision : **non, on garde 67** (le gain de précision est faible et le goulot reste le groupe des 17). **Repondération prévue** au moment des taux globaux.
+- Final decision: **67 texts** annotated by hand = **the 17 without an explicit code + 50
+  drawn from the 195 with a code** (stratified draw, fixed seed). The sample is deliberately
+  not representative: any overall rate will have to be reweighted (195/17).
+- `plan.md` updated: `05_sample.py` (draw + sheet `data/derived/manual_annotation.csv`), the
+  following scripts renumbered (`06_interpreting.py`, `07_ceiling.py`, `08_figures.py`).
+- Enzyme-name comparison rule (decided and written in `plan.md`): case-insensitive; dashes
+  added/removed tolerated; the word `protein`/`protéine` optional; **a missing word =
+  incorrect**; any other difference (synonyms, abbreviations, spelling) = case flagged for a
+  human decision.
+- Extraction model: still pending.
+- Question asked: move to 17 + 80 = 97 annotated texts? Decision: **no, keep 67** (the
+  precision gain is small and the bottleneck remains the group of 17). **Reweighting
+  planned** when computing overall rates.
 
-## 2026-11-20 — Modèle d'extraction choisi
+## 2026-11-20 — Extraction model chosen
 
-- **`gpt-oss:20b` via Ollama**, **1 seul passage**, température **0**, graine fixée = 42 (confirmée et actée dans `plan.md`).
-- Le modèle est autorisé à répondre **« non trouvé »** ; ces réponses sont conservées telles quelles. Règle de scoring ajoutée dans `plan.md` (code EC : « non trouvé » = erreur ; nom/preuve : correct seulement si le fait est réellement absent).
-- `ollama show gpt-oss:20b` n'a pas pu être exécuté : **`ollama` n'est pas trouvé sur la machine** (ni PATH ni `/Applications`). Version non vérifiée.
-- Décision de l'utilisatrice : **ne pas installer Ollama maintenant** ; elle s'en occupe elle-même plus tard, avant l'extraction. On continue sans.
-- **Aucune extraction lancée** (instruction explicite de l'utilisatrice).
+- **`gpt-oss:20b` via Ollama**, **a single pass**, temperature **0**, fixed seed = 42
+  (confirmed and recorded in `plan.md`).
+- The model may answer **"non trouvé"**; those answers are kept as they are. Scoring rule
+  added to `plan.md` (EC code: "non trouvé" = error; name/evidence: correct only if the fact
+  is genuinely absent).
+- `ollama show gpt-oss:20b` could not be run: **`ollama` is not found on the machine**
+  (neither PATH nor `/Applications`). Version not verified.
+- User decision: **do not install Ollama now**; she will handle it herself later, before
+  extraction. Continue without it.
+- **No extraction launched** (explicit instruction from the user).
 
-## 2026-11-20 — Rédaction de `codebook.md`
+## 2026-11-20 — Writing `codebook.md`
 
-- Création de `codebook.md` : objectif, échantillon (67), annotation à l'aveugle, identifiant `row_id` (position 1-based), colonnes de la feuille, règle des noms (casse/tirets/`protein`), politique sur les synonymes (aucun synonyme accepté automatiquement, cas signalés), catégories de `type_preuve`, cas particuliers.
-- Point à clarifier : l'utilisatrice parle de « 50 textes » alors que l'échantillon décidé est de 67 (17 + 50). En attente de confirmation avant de générer la feuille d'annotation.
-- `codebook.md` ne contredit pas `plan.md` ; en cas de conflit, `plan.md` fait foi.
-- Clarification : l'utilisatrice confirme **67 textes** (et non 50) et annote elle-même.
+- Creation of `codebook.md`: purpose, sample (67), blind annotation, `row_id` identifier
+  (1-based position), sheet columns, name rule (case/dashes/`protein`), synonym policy (no
+  synonym accepted automatically, cases flagged), `type_preuve` categories, special cases.
+- Point to clarify: the user speaks of "50 texts" whereas the decided sample is 67
+  (17 + 50). Awaiting confirmation before generating the annotation sheet.
+- `codebook.md` does not contradict `plan.md`; in case of conflict, `plan.md` prevails.
+- Clarification: the user confirms **67 texts** (not 50) and annotates them herself.
 
-## 2026-11-20 — Tirage de l'échantillon et feuille d'annotation
+## 2026-11-20 — Drawing the sample and the annotation sheet
 
-- `src/05_sample.py` écrit et exécuté avec **`uv run`**, graine **42**.
-- Résultat (source : `results/05_sample.csv`, produit par `05_sample.py`) : **67 textes** = **17 sans code** (tous) + **50 avec code** ; **5 multi-label** dans l'échantillon.
-- `data/derived/manual_annotation.csv` créé : 67 lignes, colonnes `row_id`, `solution`, `nom_enzyme_ref`, `nom_present`, `type_preuve_ref`, `preuve_presente`, `notes`. **Aucune information dérivée du `label`** n'y figure (annotation à l'aveugle).
-- Aucune écriture dans `data/raw/`. Aucune extraction lancée.
-- Graine 42 désormais actée dans `plan.md` (extraction et échantillon).
+- `src/05_sample.py` written and run with **`uv run`**, seed **42**.
+- Result (source: `results/05_sample.csv`, produced by `05_sample.py`): **67 texts** =
+  **17 without a code** (all) + **50 with a code**; **5 multi-label** in the sample.
+- `data/derived/manual_annotation.csv` created: 67 rows, columns `row_id`, `solution`,
+  `nom_enzyme_ref`, `nom_present`, `type_preuve_ref`, `preuve_presente`, `notes`. **No
+  information derived from the `label`** appears in it (blind annotation).
+- No write to `data/raw/`. No extraction launched.
+- Seed 42 now recorded in `plan.md` (extraction and sample).
 
-## 2026-11-22 — Formule de repondération ajoutée au plan
+## 2026-11-22 — Reweighting formula added to the plan
 
-- `plan.md` : ajout d'une section « Repondération de l'échantillon stratifié (calcul explicite) » — formule `(N_avec/N) × p_avec + (N_sans/N) × p_sans`, avec les valeurs attendues 195/17/212 (à revérifier par `01_load.py`), interdiction de la moyenne simple sur les 67, et IC par bootstrap stratifié (1000 tirages, graine 42).
-- Ajouté aux choix d'analyse (n° 12 et 13).
-- Rappel : la repondération ne s'applique qu'à `nom_enzyme` et `type_preuve` ; le code EC se mesure sur les 212 et n'est pas repondéré.
+- `plan.md`: new section "Reweighting of the stratified sample (explicit calculation)" —
+  formula `(N_with/N) × p_with + (N_without/N) × p_without`, with the expected values
+  195/17/212 (to be rechecked by `01_load.py`), the simple mean over the 67 forbidden, and
+  CIs by stratified bootstrap (1000 draws, seed 42).
+- Added to the analysis choices (no. 12 and 13).
+- Reminder: reweighting applies only to `nom_enzyme` and `type_preuve`; the EC code is
+  measured on the 212 and is not reweighted.
 
-## 2026-11-22 — Lecteur d'annotation
+## 2026-11-22 — Annotation reader
 
-- `src/06_reader.py` créé et exécuté : génère `annotation_reader.html`, une carte par texte de l'échantillon (`row_id` + `solution` intégral), **sans `label` ni sortie de modèle**.
-- Vérification : 67 cartes, 0 solution vide.
-- Numérotation mise à jour : `06_reader.py` inséré ; `07_interpreting.py`, `08_ceiling.py`, `09_figures.py` (fichiers de résultats renommés en conséquence).
-- Aucune extraction lancée ; `data/raw/` non modifié.
+- `src/06_reader.py` created and run: generates `annotation_reader.html`, one card per text
+  of the sample (`row_id` + full `solution`), **without `label` or model output**.
+- Check: 67 cards, 0 empty solution.
+- Numbering updated: `06_reader.py` inserted; `07_interpreting.py`, `08_ceiling.py`,
+  `09_figures.py` (result files renamed accordingly).
+- No extraction launched; `data/raw/` unmodified.
 
-## 2026-11-22 — `type_preuve` : définition stricte adoptée
+## 2026-11-22 — `type_preuve`: strict definition adopted
 
-- Problème signalé par l'utilisatrice sur les row_id 10 (plusieurs preuves) et 14 (aucune section « Evidence »). Consigné dans `mistakes.md`.
-- **Décision : on garde `type_preuve`** avec la **définition stricte** : une preuve relie explicitement un fait sur la séquence à la conclusion enzyme/EC (3 questions de contrôle).
-- **Plusieurs preuves** : retenir la **première citée** dans l'ordre de lecture ; les autres dans `notes`.
-- Le mot « Evidence » n'est pas requis ; les termes sont des indices, pas des mots-clés obligatoires.
-- Traductions ajoutées : BLAST identity, domain, motif, active site, database annotation, sequence feature.
-- `codebook.md` §8 réécrit (3 questions, indices, ce qui n'est pas une preuve, exemples row 10 et 14) ; `plan.md` mis à jour (tableau d'extraction, scoring, choix n° 15 et 16) ; `mistakes.md` mis à jour.
-- Règle proposée pour `AGENTS.md` (non appliquée) : définir les cas ambigus avant une annotation manuelle et les tester sur 2–3 exemples.
+- Problem reported by the user on row_id 10 (several pieces of evidence) and 14 (no
+  "Evidence" section). Logged in `mistakes.md`.
+- **Decision: keep `type_preuve`** with the **strict definition**: a piece of evidence
+  explicitly links a fact about the sequence to the enzyme/EC conclusion (3 control
+  questions).
+- **Several pieces of evidence**: keep the **first cited** in reading order; the others in
+  `notes`.
+- The word "Evidence" is not required; the terms are cues, not mandatory keywords.
+- Translations added: BLAST identity, domain, motif, active site, database annotation,
+  sequence feature.
+- `codebook.md` §8 rewritten (3 questions, cues, what is not evidence, examples row 10 and
+  14); `plan.md` updated (extraction table, scoring, choices no. 15 and 16); `mistakes.md`
+  updated.
+- Rule proposed for `AGENTS.md` (not applied): define ambiguous cases before a manual
+  annotation and test them on 2–3 examples.
 
-## 2026-11-22 — Réduction de l'échantillon : 67 → 40 textes
+## 2026-11-22 — Sample reduced: 67 → 40 texts
 
-- **Contexte.** L'annotation manuelle des 67 textes représente ≈ 64 000 mots (≈ 5 h de lecture). L'utilisatrice ne veut pas dépendre de Claude pour annoter (cela affaiblirait l'indépendance de la vérité terrain), mais tient à garder son design et sa règle (théorie 3 avec `nom_enzyme` + `type_preuve`).
-- **Décision.** On garde le design et les règles ; on réduit seulement l'échantillon à **40 textes = 17 sans code + 23 avec code**. Théorie, colonnes et définitions inchangées.
-- **6 row_id forcés** dans l'échantillon : **2, 5, 8, 9, 10, 12** (déjà réservés à l'annotation) — 4 dans la strate avec code, 2 dans celle sans code.
-- `src/05_sample.py` mis à jour (graine 42, 23 avec code, row_id forcés, conservation des valeurs existantes) puis exécuté : **40 textes**, **3 multi-label**.
-- `annotation_reader.html` régénéré : **40 cartes**.
-- **Constat important** : au moment de la régénération, les 6 lignes étaient **vides** dans `manual_annotation.csv` ; aucune valeur remplie n'a donc pu être conservée. Si elles ont été remplies ailleurs, il faut les recopier.
-- `plan.md` mis à jour (67→40, 50→23, row_id forcés, formule de repondération, IC plus larges pour le groupe de 23).
-- Aucune extraction lancée ; `data/raw/` intact.
+- **Context.** The manual annotation of the 67 texts represents ≈ 64 000 words (≈ 5 h of
+  reading). The user does not want to depend on Claude to annotate (that would weaken the
+  independence of the ground truth), but insists on keeping her design and her rule
+  (theory 3 with `nom_enzyme` + `type_preuve`).
+- **Decision.** Keep the design and the rules; only reduce the sample to **40 texts = 17
+  without a code + 23 with a code**. Theory, columns and definitions unchanged.
+- **6 forced row_ids** in the sample: **2, 5, 8, 9, 10, 12** (already reserved for the
+  annotation) — 4 in the stratum with a code, 2 in the stratum without.
+- `src/05_sample.py` updated (seed 42, 23 with a code, forced row_ids, existing values kept)
+  then run: **40 texts**, **3 multi-label**.
+- `annotation_reader.html` regenerated: **40 cards**.
+- **Important finding**: at the time of regeneration, the 6 rows were **empty** in
+  `manual_annotation.csv`; no filled value could therefore be kept. If they were filled
+  elsewhere, they must be copied over.
+- `plan.md` updated (67→40, 50→23, forced row_ids, reweighting formula, wider CIs for the
+  group of 23).
+- No extraction launched; `data/raw/` intact.
 
-## 2026-11-22 — Import des annotations remplies et nouvelles règles de nom
+## 2026-11-22 — Import of the filled annotations and new name rules
 
-- L'utilisatrice a rempli les **40 lignes** dans Numbers
-  (`/Users/valentina/Documents/manual_annotation.numbers`) et fourni l'export CSV.
-- **Import** : `src/07_import_annotations.py` écrit et exécuté avec
+- The user filled the **40 rows** in Numbers
+  (`/Users/valentina/Documents/manual_annotation.numbers`) and provided the CSV export.
+- **Import**: `src/07_import_annotations.py` written and run with
   `~/.local/bin/uv run python src/07_import_annotations.py`.
-  - copie de l'export : `data/derived/manual_annotation_export.csv` ;
-  - `solution` reprise du **JSON brut** (Numbers réécrit les retours à la ligne) ;
-  - 40 `row_id` vérifiés, identiques à `results/05_sample.csv` ;
-  - valeurs normalisées : `Yes/yes` → `oui`, `No/no` → `non`, `None/none` → `aucune`
-    (preuve) ou `non trouvé` (nom), `Alignment/Alignement` → `alignement`,
+  - copy of the export: `data/derived/manual_annotation_export.csv`;
+  - `solution` taken from the **raw JSON** (Numbers rewrites line breaks);
+  - 40 `row_id` checked, identical to `results/05_sample.csv`;
+  - normalised values: `Yes/yes` → `oui`, `No/no` → `non`, `None/none` → `aucune`
+    (evidence) or `non trouvé` (name), `Alignment/Alignement` → `alignement`,
     `Domain` → `domaine`, `Site actif` → `site_actif`, `Autre` → `autre`.
-- **Résultats** (`results/07_annotation_counts.csv`, produit par
-  `07_import_annotations.py`) :
-  - `nom_present` : oui = **39** (23 avec code, 16 sans), non = **1** (sans code) ;
-  - `type_preuve_ref` : alignement = **11**, aucune = **11**, autre = **7**,
-    domaine = **4**, motif = **6**, site_actif = **1** ;
-  - `preuve_presente` : oui = **29**, non = **11** ;
-  - **18 lignes** portent au moins un drapeau, dont 14 « alias dans notes ».
-- **Nouvelles règles ajoutées** (demande de l'utilisatrice), dans `codebook.md` §6 et
-  `plan.md` :
-  1. **Nom complet + acronyme** : `tau-tubulin kinase 1 (TTBK1)` accepte les trois
-     formes ; l'annotation retient le **premier terme** (nom complet), l'acronyme va
-     dans `notes`.
-  2. **Article initial `The`** : `The Kinase` ≡ `Kinase` (interprétation retenue :
-     « The » ne change rien ; à confirmer).
-  3. **Fusion** : toute la fusion, séparateurs `,` / `and` / `And` / `AND` / `-` / `/`
-     équivalents, tous les composants requis, ordre non pénalisé (à confirmer).
-  4. **Nom hypothétique** (`may be`, `appears to be`, `suggests`…) → **pas de nom**.
-- **Motif / site actif** : l'utilisatrice a hésité entre les deux catégories dans les
-  deux sens. Ajout d'une règle de départage dans `codebook.md` §8.2 et d'une **analyse
-  de sensibilité** dans `plan.md` (fusion `motif` + `site_actif`).
-- **Biais d'annotatrice** : ajouté aux limites de `plan.md` et `codebook.md` §11.
-  Une seule annotatrice (pas de kappa) ; vérification externe parfois utilisée
-  (Claude), donc indépendance partielle ; ces colonnes sont **exploratoires**. Ce biais
-  est **accepté** pour tester les règles du projet.
-- **Numérotation** : `07_import_annotations.py` inséré ; `07_interpreting.py` →
+- **Results** (`results/07_annotation_counts.csv`, produced by
+  `07_import_annotations.py`):
+  - `nom_present`: yes = **39** (23 with a code, 16 without), no = **1** (without a code);
+  - `type_preuve_ref`: alignement = **11**, aucune = **11**, autre = **7**,
+    domaine = **4**, motif = **6**, site_actif = **1**;
+  - `preuve_presente`: yes = **29**, no = **11**;
+  - **18 rows** carry at least one flag, including 14 "alias in notes".
+- **New rules added** (user request), in `codebook.md` §6 and `plan.md`:
+  1. **Full name + acronym**: `tau-tubulin kinase 1 (TTBK1)` accepts the three forms; the
+     annotation keeps the **first term** (full name), the acronym goes into `notes`.
+  2. **Initial article `The`**: `The Kinase` ≡ `Kinase` (interpretation retained: "The"
+     changes nothing; to be confirmed).
+  3. **Fusion**: the whole fusion, separators `,` / `and` / `And` / `AND` / `-` / `/`
+     equivalent, all components required, order not penalised (to be confirmed).
+  4. **Hypothetical name** (`may be`, `appears to be`, `suggests`…) → **no name**.
+- **Motif / active site**: the user hesitated between the two categories in both directions.
+  A tie-break rule added to `codebook.md` §8.2 and a **sensitivity analysis** added to
+  `plan.md` (merge `motif` + `site_actif`).
+- **Annotator bias**: added to the limits of `plan.md` and `codebook.md` §11. A single
+  annotator (no kappa); external checking sometimes used (Claude), hence partial
+  independence; these columns are **exploratory**. This bias is **accepted** for testing the
+  project's rules.
+- **Numbering**: `07_import_annotations.py` inserted; `07_interpreting.py` →
   `08_interpreting.py`, `08_ceiling.py` → `09_ceiling.py`, `09_figures.py` →
-  `10_figures.py` (fichiers de résultats renommés en conséquence dans `plan.md`).
-- **Points à trancher par l'annotatrice** (signalés, non corrigés) :
-  - **row 5** : nom annoté `mRNA` ; le texte parle de « mRNA capping enzyme large
-    subunit (E1) » → nom probablement trop vague / non enzymatique ;
-  - **row 43** : `Geranyl Diphosphate Synthase Small Subuni` → « Subunit » tronqué ;
-  - **row 67** : nom descriptif `residues 1-109 of **WWP2**` (le nom seul serait
-    `WWP2`) ;
-  - **row 40** : pas de nom + preuve `motif` → cohérent avec la règle « nom
-    hypothétique » (`appears to be a cysteine protease`), mais à confirmer.
-- Aucune extraction lancée ; `data/raw/` non modifié.
+  `10_figures.py` (result files renamed accordingly in `plan.md`).
+- **Points to settle by the annotator** (flagged, not corrected):
+  - **row 5**: annotated name `mRNA`; the text speaks of "mRNA capping enzyme large subunit
+    (E1)" → name probably too vague / not enzymatic;
+  - **row 43**: `Geranyl Diphosphate Synthase Small Subuni` → "Subunit" truncated;
+  - **row 67**: descriptive name `residues 1-109 of **WWP2**` (the name alone would be
+    `WWP2`);
+  - **row 40**: no name + evidence `motif` → consistent with the "hypothetical name" rule
+    (`appears to be a cysteine protease`), but to be confirmed.
+- No extraction launched; `data/raw/` unmodified.
 
-## 2026-11-23 — Confirmations, corrections et alias explicites
+## 2026-11-23 — Confirmations, corrections and explicit aliases
 
-- **Trois confirmations de l'utilisatrice** :
-  1. article initial **`The` ignoré** (`The Kinase` ≡ `Kinase`) ;
-  2. **fusion** : l'**ordre des composants** ne compte pas ;
-  3. **alias explicites acceptés**, mais la référence garde toujours le **premier
-     terme**.
-- **Quatre cas tranchés** (comme proposé) :
-  - row 5 : `mRNA` → `mRNA capping enzyme large subunit (E1)` ;
-  - row 43 : `... Small Subuni` → `... Small Subunit` ;
-  - row 67 : `residues 1-109 of **WWP2**` → `WWP2` ;
-  - row 40 : **rien à changer** (nom hypothétique → pas de nom ; preuve `motif`).
-- **Traçabilité** : les corrections ne sont pas faites à la main dans la feuille. Elles
-  sont dans `data/derived/manual_annotation_corrections.csv` et appliquées par
-  `07_import_annotations.py`, qui vérifie l'ancienne valeur avant remplacement.
-- **Alias** : `data/derived/name_aliases.csv` recense **46 alias explicites** sur
-  **30 lignes** (parenthèses, « also known as », « X is acceptable », notes). Chaque
-  alias a été vérifié : il apparaît bien dans `solution`. La comparaison utilisera
-  **référence + alias**, la référence restant le premier terme.
-- `src/07_import_annotations.py` mis à jour puis exécuté
-  (`~/.local/bin/uv run python src/07_import_annotations.py`) :
-  - **3 corrections** appliquées sur 3 lignes (toutes « sans code ») ;
-  - **46 alias** chargés sur 30 lignes (18 avec code, 12 sans code) ;
-  - **1 seule ligne avec un drapeau** : row 194 (`fusion`), ce qui est attendu.
-- Comptages finaux inchangés (`results/07_annotation_counts.csv`, produit par
-  `07_import_annotations.py`) : `nom_present` oui = 39 / non = 1 ; `type_preuve_ref`
-  alignement = 11, aucune = 11, autre = 7, domaine = 4, motif = 6, site_actif = 1 ;
-  `preuve_presente` oui = 29 / non = 11.
-- `codebook.md` §6–§7 et §9–§11 et `plan.md` (règle des noms, choix n° 17, 21, 23,
-  limites) mis à jour.
-- `data/README.md` créé : description des champs du JSON brut et de chaque colonne des
-  fichiers dérivés (annotation, export, corrections, alias).
-- Aucune extraction lancée ; `data/raw/` non modifié.
+- **Three confirmations from the user**:
+  1. initial article **`The` ignored** (`The Kinase` ≡ `Kinase`);
+  2. **fusion**: the **order of components** does not matter;
+  3. **explicit aliases accepted**, but the reference always keeps the **first term**.
+- **Four cases settled** (as proposed):
+  - row 5: `mRNA` → `mRNA capping enzyme large subunit (E1)`;
+  - row 43: `... Small Subuni` → `... Small Subunit`;
+  - row 67: `residues 1-109 of **WWP2**` → `WWP2`;
+  - row 40: **nothing to change** (hypothetical name → no name; evidence `motif`).
+- **Traceability**: corrections are not made by hand in the sheet. They are in
+  `data/derived/manual_annotation_corrections.csv` and applied by
+  `07_import_annotations.py`, which checks the old value before replacing it.
+- **Aliases**: `data/derived/name_aliases.csv` lists **46 explicit aliases** on **30 rows**
+  (parentheses, "also known as", "X is acceptable", notes). Each alias was checked: it does
+  appear in `solution`. The comparison will use **reference + aliases**, the reference
+  remaining the first term.
+- `src/07_import_annotations.py` updated then run
+  (`~/.local/bin/uv run python src/07_import_annotations.py`):
+  - **3 corrections** applied on 3 rows (all "without a code");
+  - **46 aliases** loaded on 30 rows (18 with a code, 12 without);
+  - **a single row with a flag**: row 194 (`fusion`), which is expected.
+- Final counts unchanged (`results/07_annotation_counts.csv`, produced by
+  `07_import_annotations.py`): `nom_present` yes = 39 / no = 1; `type_preuve_ref`
+  alignement = 11, aucune = 11, autre = 7, domaine = 4, motif = 6, site_actif = 1;
+  `preuve_presente` yes = 29 / no = 11.
+- `codebook.md` §6–§7 and §9–§11 and `plan.md` (name rule, choices no. 17, 21, 23, limits)
+  updated.
+- `data/README.md` created: description of the raw JSON fields and of each column of the
+  derived files (annotation, export, corrections, aliases).
+- No extraction launched; `data/raw/` unmodified.
 
-## 2026-11-23 — Changement de modèle : Google AI Studio Flash-Lite
+## 2026-11-23 — Model change: Google AI Studio Flash-Lite
 
-- **Décision de l'utilisatrice** : abandon de `gpt-oss:20b` via Ollama, remplacé par
-  **Google AI Studio, offre gratuite, modèle Flash-Lite**.
-- **Raisons** : `gpt-oss:20b` occupe ≈ 14 Go de disque et tourne lentement sur une
-  machine à 16 Go de RAM ; Google AI Studio n'occupe aucun espace disque, est plus
-  rapide, et le brief l'autorise (page 5).
-- **Nom exact du modèle et date** : **pas encore fournis**. Ils doivent être écrits dans
-  `plan.md` (section « Modèle d'extraction ») **avant toute extraction**. Aucune
-  extraction n'a été lancée.
-- **Règles ajoutées** (`plan.md`, `AGENTS.md`) :
-  - chaque appel journalise prompt, sortie brute, nom du modèle, date/heure UTC,
-    paramètres (température, seed), tentative et latence ;
-  - température 0 ; seed 42 si l'API l'accepte, sinon consigner « non disponible » ;
-  - clé API lue **uniquement** via `GEMINI_API_KEY` ; `.env` jamais ouvert, lu, affiché
-    ni copié ;
-  - gestion des limites de débit (pauses, backoff, reprise après interruption) ;
-  - le modèle peut répondre « non trouvé » ;
-  - aucune donnée personnelle envoyée ; seul `solution` est transmis.
-- **Limites ajoutées** : le fournisseur peut **rediriger** le nom du modèle vers une
-  version plus récente (nom demandé, date et `modelVersion` journalisés) ; quotas de
-  l'offre gratuite ; dépendance externe et transfert des textes à Google ; annotation
-  par **une seule personne non experte**, cas douteux dans `notes`.
-- `AGENTS.md` mis à jour : modèle, `.env`, `GEMINI_API_KEY`, journalisation, reprise,
-  annotation non experte, interdiction de lancer une extraction sans accord.
-- **Point bloquant découvert** : l'utilisatrice indique avoir annoté **67 textes**, mais
-  `data/derived/manual_annotation.csv` contient **40 lignes** (vérifié : 40 `row_id`,
-  23 avec code + 17 sans code). Aucun autre fichier d'annotation à 67 lignes trouvé dans
-  `Documents`, `Downloads` ou `Desktop`. Le plan conserve **40** en attendant
-  clarification ; si 67 est voulu, il faut régénérer l'échantillon et annoter les 27
-  textes manquants. Aucune ligne inventée.
-- **Aucun script d'extraction écrit ni lancé.** La proposition de script est soumise à
-  l'utilisatrice pour accord.
+- **User decision**: drop `gpt-oss:20b` via Ollama, replaced by **Google AI Studio, free
+  tier, Flash-Lite model**.
+- **Reasons**: `gpt-oss:20b` takes ≈ 14 GB of disk and runs slowly on a 16 GB RAM machine;
+  Google AI Studio takes no disk space, is faster, and the brief allows it (page 5).
+- **Exact model name and date**: **not yet provided**. They must be written in `plan.md`
+  ("Extraction model" section) **before any extraction**. No extraction has been launched.
+- **Rules added** (`plan.md`, `AGENTS.md`):
+  - every call logs prompt, raw output, model name, UTC date/time, parameters (temperature,
+    seed), attempt and latency;
+  - temperature 0; seed 42 if the API accepts it, otherwise log "not available";
+  - API key read **only** through `GEMINI_API_KEY`; `.env` never opened, read, displayed or
+    copied;
+  - rate-limit handling (pauses, backoff, resume after interruption);
+  - the model may answer "non trouvé";
+  - no personal data sent; only `solution` is transmitted.
+- **Limits added**: the provider may **redirect** the model name to a newer version
+  (requested name, date and `modelVersion` logged); free-tier quotas; external dependency
+  and transfer of the texts to Google; annotation by **a single non-expert person**, doubtful
+  cases in `notes`.
+- `AGENTS.md` updated: model, `.env`, `GEMINI_API_KEY`, logging, resume, non-expert
+  annotation, ban on launching an extraction without agreement.
+- **Blocking point discovered**: the user says she annotated **67 texts**, but
+  `data/derived/manual_annotation.csv` contains **40 rows** (checked: 40 `row_id`, 23 with a
+  code + 17 without a code). No other 67-row annotation file found in `Documents`,
+  `Downloads` or `Desktop`. The plan keeps **40** pending clarification; if 67 is wanted,
+  the sample must be regenerated and the 27 missing texts annotated. No invented row.
+- **No extraction script written or run.** The script proposal is submitted to the user for
+  approval.
 
-## 2026-11-23 — Clarification : l'échantillon reste à 40 textes
+## 2026-11-23 — Clarification: the sample stays at 40 texts
 
-- L'utilisatrice confirme : **on reste à 40 textes**. La mention de « 67 textes » dans
-  la demande précédente était une erreur.
-- Vérification maintenue : `data/derived/manual_annotation.csv` contient **40 lignes**
-  (23 avec code + 17 sans code). Aucune ligne ajoutée, supprimée ou dupliquée.
-- `plan.md` : la section bloquante « 67 vs 40 » est remplacée par une section
-  « Taille de l'échantillon annoté (confirmée) » ; la décision n° 2 mentionne la
-  confirmation du 2026-11-23.
-- Aucune extraction lancée ; `data/raw/` non modifié.
+- The user confirms: **we stay at 40 texts**. The mention of "67 texts" in the previous
+  request was a mistake.
+- Check maintained: `data/derived/manual_annotation.csv` contains **40 rows** (23 with a
+  code + 17 without a code). No row added, deleted or duplicated.
+- `plan.md`: the blocking section "67 vs 40" is replaced by a section "Size of the annotated
+  sample (confirmed)"; decision no. 2 mentions the confirmation of 2026-11-23.
+- No extraction launched; `data/raw/` unmodified.
 
-## 2026-11-23 — Passage à 200 annotations (exigence du brief)
+## 2026-11-23 — Moving to 200 annotations (brief requirement)
 
-- **Lecture du brief** (`Individual-AI-Project-Brief`, 5 pages). Points décisifs :
-  - page 5, règle 1 : OpenCode, GPT-OSS en local, **Google AI Studio** et GitHub
-    Copilot sont les seuls modèles autorisés à toucher le dataset ;
-  - page 5 : pour un script qui étiquette beaucoup d'items, le brief autorise
-    explicitement **Google AI Studio avec un modèle Flash-Lite** (« if your laptop is
-    too slow ») ou GPT-OSS via Ollama ;
-  - page 5 : « Write the exact model name into `plan.md` before you see a single
-    label » ;
-  - page 3 : **« 200 items you labelled yourself before seeing any model labels »** —
-    c'est cette ligne qui rend l'échantillon de 40 insuffisant.
-- **Décision de l'utilisatrice** : passer à **200**. Le complément est de **160**.
-- **Composition retenue** : 200 = **17 sans code** (strate entièrement incluse) +
-  **183 avec code** (23 déjà annotés + 160 nouveaux). Il reste **12** enregistrements
-  avec code hors échantillon.
-- `src/08_sample_160.py` écrit et exécuté (`~/.local/bin/uv run python
-  src/08_sample_160.py`) :
-  - 212 enregistrements lus, 195 avec code, 17 sans code ;
-  - 40 déjà annotés (17 sans code + 23 avec code), aucun chevauchement ;
-  - tirage de **160 parmi 172** candidats avec code (graine 42) ;
-  - total après fusion : **200** (contrôle bloquant dans le script) ;
-  - sorties : `data/derived/manual_annotation_160.csv` (160 lignes, colonnes de
-    remplissage vides) et `results/08_sample_160.csv`.
-- `src/09_reader_160.py` écrit et exécuté : `annotation_reader_160.html`, **160 cartes**
-  (`row_id` + `solution` intégral), avec rappel des règles d'annotation en tête.
-  0 solution vide, 0 `row_id` dupliqué. Aucun `label`, aucune sortie de modèle.
-- **Renumérotation** des scripts prévus : `08_interpreting.py` → `11_interpreting.py`,
-  `09_ceiling.py` → `12_ceiling.py`, `10_figures.py` → `13_figures.py` ; un
-  `10_merge_annotations.py` est ajouté pour la fusion 40 + 160.
-- `plan.md` mis à jour : taille de l'échantillon (200), composition, repondération
-  (183/195 et 17/17), limites, choix n° 2, 8, 11, 12, 14.
-- `data/README.md` mis à jour : nouvelles feuilles `manual_annotation_160.csv` et
+- **Reading of the brief** (`Individual-AI-Project-Brief`, 5 pages). Decisive points:
+  - page 5, rule 1: OpenCode, GPT-OSS locally, **Google AI Studio** and GitHub Copilot are
+    the only models allowed to touch the dataset;
+  - page 5: for a script that labels many items, the brief explicitly allows **Google AI
+    Studio with a Flash-Lite model** ("if your laptop is too slow") or GPT-OSS via Ollama;
+  - page 5: "Write the exact model name into `plan.md` before you see a single label";
+  - page 3: **"200 items you labelled yourself before seeing any model labels"** — this line
+    is what makes the sample of 40 insufficient.
+- **User decision**: move to **200**. The complement is **160**.
+- **Composition retained**: 200 = **17 without a code** (stratum fully included) + **183 with
+  a code** (23 already annotated + 160 new). **12** records with a code remain outside the
+  sample.
+- `src/08_sample_160.py` written and run (`~/.local/bin/uv run python
+  src/08_sample_160.py`):
+  - 212 records read, 195 with a code, 17 without a code;
+  - 40 already annotated (17 without a code + 23 with a code), no overlap;
+  - draw of **160 of 172** candidates with a code (seed 42);
+  - total after merge: **200** (blocking check in the script);
+  - outputs: `data/derived/manual_annotation_160.csv` (160 rows, fill-in columns empty) and
+    `results/08_sample_160.csv`.
+- `src/09_reader_160.py` written and run: `annotation_reader_160.html`, **160 cards**
+  (`row_id` + full `solution`), with a reminder of the annotation rules at the top. 0 empty
+  solution, 0 duplicate `row_id`. No `label`, no model output.
+- **Renumbering** of the planned scripts: `08_interpreting.py` → `11_interpreting.py`,
+  `09_ceiling.py` → `12_ceiling.py`, `10_figures.py` → `13_figures.py`; a
+  `10_merge_annotations.py` is added for the 40 + 160 merge.
+- `plan.md` updated: sample size (200), composition, reweighting (183/195 and 17/17),
+  limits, choices no. 2, 8, 11, 12, 14.
+- `data/README.md` updated: new sheets `manual_annotation_160.csv` and
   `manual_annotation_200.csv`.
-- **Aucune extraction lancée ; `data/raw/` non modifié.**
+- **No extraction launched; `data/raw/` unmodified.**
 
-## 2026-11-24 — Modèle d'extraction : `gpt-oss:20b` via Ollama (local)
+## 2026-11-24 — Extraction model: `gpt-oss:20b` via Ollama (local)
 
-- **Décision de l'utilisatrice** : plus de clé API disponible → l'extraction se fera
-  **en local avec Ollama**, modèle **`gpt-oss:20b`**. Google AI Studio est abandonné.
-- **Vérification des options autorisées** (brief page 5, règle 1) : cinq modèles peuvent
-  toucher au dataset, mais le brief précise que les modèles gratuits d'OpenCode « only
-  work inside OpenCode » et qu'un script doit avoir **son propre modèle**. Il ne reste
-  donc que deux routes scriptables : **Ollama** ou **Google AI Studio**. Sans clé,
-  Ollama est la seule.
-- **Pourquoi Ollama est préférable ici** : aucune clé, aucun quota, aucun transfert
-  externe (les `solution` restent sur le laptop), poids **fixes** donc pas de
-  redirection silencieuse vers une version plus récente, et `options.seed` est supporté.
-- **Contrepartie** : ≈ 14 Go de disque et ≈ 13 Go de RAM sur une machine à 16 Go, donc
-  une exécution lente. À lancer **la nuit**, capot ouvert, sur secteur, sans autre
-  application lourde, avec `caffeinate -i` et `nohup` pour survivre à la fermeture de la
-  session. La reprise après interruption est prévue.
-- **État** : `ollama` **n'est pas installé** (absent du PATH et de `/Applications`,
-  vérifié le 2026-11-24). Préalable : installer Ollama, puis `ollama pull gpt-oss:20b`.
-  **Aucune installation n'a été lancée par l'agent.**
-- **Fichiers mis à jour** :
-  - `plan.md` : contraintes, tableau « Modèle d'extraction », étape `02_extract.py`,
-    limites (poids fixes, ressources, aucun transfert externe), décision n° 1, choix n° 10 ;
-  - `AGENTS.md` : modèle local, digest, pas de clé API, reprise au lieu des limites de
-    débit ;
-  - `data/README.md` : fichiers d'extraction décrits pour Ollama.
-- **Règles de gouvernance ajoutées le même jour** (demande de l'utilisatrice) :
-  - `.gitignore` : `.env`, `.env.*` (avant toute création de clé) ;
-  - `AGENTS.md` : lecture/écriture **uniquement dans le dossier projet** ; toute tâche
-    commence en **Plan**, aucune écriture dans le même tour que la proposition, passage
-    en **Build** seulement après accord explicite ;
-  - `mistakes.md` : deux entrées (lectures hors du dossier projet ; passage en Build
-    sans annonce).
-- **Commit initial** : `1f0dbf8`, 33 fichiers suivis. Vérifié : `.env` est bien ignoré
-  par git. Aucun remote GitHub, aucun Copilot connecté (étape optionnelle du brief).
-- **Aucune extraction lancée ; `data/raw/` non modifié.**
+- **User decision**: no API key available any more → extraction will be done **locally with
+  Ollama**, model **`gpt-oss:20b`**. Google AI Studio abandoned.
+- **Check of the allowed options** (brief page 5, rule 1): five models may touch the
+  dataset, but the brief states that OpenCode's free models "only work inside OpenCode" and
+  that a script must have **its own model**. Only two scriptable routes remain: **Ollama**
+  or **Google AI Studio**. Without a key, Ollama is the only one.
+- **Why Ollama is preferable here**: no key, no quota, no external transfer (the `solution`
+  texts stay on the laptop), **fixed** weights hence no silent redirection to a newer
+  version, and `options.seed` is supported.
+- **Trade-off**: ≈ 14 GB of disk and ≈ 13 GB of RAM on a 16 GB machine, hence a slow run.
+  Launch **overnight**, lid open, on mains power, without other heavy applications, with
+  `caffeinate -i` and `nohup` to survive the session closing. Resume after interruption is
+  planned.
+- **State**: `ollama` **is not installed** (absent from PATH and from `/Applications`,
+  checked on 2026-11-24). Prerequisite: install Ollama, then `ollama pull gpt-oss:20b`.
+  **No installation was launched by the agent.**
+- **Files updated**:
+  - `plan.md`: constraints, "Extraction model" table, `02_extract.py` step, limits (fixed
+    weights, resources, no external transfer), decision no. 1, choice no. 10;
+  - `AGENTS.md`: local model, digest, no API key, resume instead of rate limits;
+  - `data/README.md`: extraction files described for Ollama.
+- **Governance rules added the same day** (user request):
+  - `.gitignore`: `.env`, `.env.*` (before any key creation);
+  - `AGENTS.md`: read/write **only inside the project folder**; every task starts in **Plan**,
+    no writing in the same turn as the proposal, switch to **Build** only after explicit
+    agreement;
+  - `mistakes.md`: two entries (reads outside the project folder; switching to Build without
+    announcing it).
+- **Initial commit**: `1f0dbf8`, 33 tracked files. Checked: `.env` is indeed ignored by git.
+  No GitHub remote, no Copilot connected (optional step of the brief).
+- **No extraction launched; `data/raw/` unmodified.**
 
-## 2026-11-24 — Fin de la vérification des preuves : règles et refonte du §8
+## 2026-11-24 — End of the evidence check: rules and rewrite of §8
 
-- **État déclaré par l'utilisatrice** : la vérification des preuves est terminée sur les
-  **200 annotations**. Vérification du disque au 2026-11-24 :
-  `data/derived/manual_annotation.csv` = 40/40 lignes remplies (mtime 2026-11-23 10:04) ;
-  `data/derived/manual_annotation_160.csv` = **0/160 remplie** (mtime 2026-11-23 19:14).
-  La saisie des 160 se trouve donc **hors du dossier projet** (Numbers), comme les 40
-  précédentes. **La fusion attend l'export** ; aucune ligne n'est inventée.
-- **Erreur de méthode reconnue par l'annotatrice** : la règle de la « première preuve
-  dans l'ordre de lecture » avait été appliquée **avant** les trois questions
-  (cas Q9SBR4 : la première réponse retenue n'était pas une preuve valide). L'ordre est
-  désormais explicite dans le codebook.
-- **Règles ajoutées ou mises à jour** (toutes transcrites dans `codebook.md` §8) :
-  1. **Ordre d'application** : les 3 questions d'abord, l'ordre de lecture ensuite.
-  2. **Q2 — lien explicite** : un connecteur attaché à un fait précis suffit ; un fait
-     simplement listé, un titre de section, ou une description de mécanisme ne suffisent
-     pas. « Décrire le mécanisme ne justifie pas l'identité. »
-  3. **Q1/Q3 — rattachement à la séquence** : famille, superfamille, autre espèce et
-     appartenance simplement affirmée (même avec InterPro) sont exclus ; un nom d'enzyme
-     contenant un domaine n'est pas un domaine repéré dans la séquence.
-  4. **Positions non obligatoires** : critère **explicitement abandonné** ; les
-     coordonnées aident mais ne compensent pas l'absence de Q2.
-  5. **Affirmation vague** (« typical architecture », « characteristic family motifs »)
-     insuffisante même avec « typical » ou « characteristic ».
-  6. **Portée** : le domaine doit soutenir l'identité annoncée (Cex / GH10 écarté) ; une
-     preuve peut soutenir une **classe** sans justifier l'EC complet (résidus
-     « characteristic of phosphatases »).
-  7. **PDB** : correspondance explicite = `alignement`, avec ou sans pourcentage ; un ID
-     PDB cité seul entre parenthèses ne compte pas.
-  8. **Bases de données** : une annotation UniProt/KEGG/InterPro/GO générale n'est pas une
-     preuve et n'est pas automatiquement `autre`.
-  9. **Composition diagnostique** → `autre`, pas `motif` (« 16 cysteines […] »).
-  10. **Conclusion prudente** acceptée si le texte l'attribue explicitement au fragment
-      fourni.
-  11. **Choix du type** : résidus nucléophiles / donneurs de proton / catalytiques /
-      mécanisme → `site_actif` ; premier type nommé si plusieurs dans une phrase
-      (BIRC2 → `motif`).
-  12. **`notes`** : candidats écartés avec la raison, types secondaires.
-  13. **Codes CSV toujours en français** (`oui`/`non`, `alignement`, `site_actif`,
-      `aucune`).
-- **Restructuration de `codebook.md` §8** (15 sous-sections) : 8.1 trois questions,
-  8.2 ordre d'application, 8.3 Q2, 8.4 Q1/Q3, 8.5 portée, 8.6 six types, 8.7 PDB et bases
-  de données, 8.8 composition et conclusions prudentes, 8.9 exclusions, 8.10 plusieurs
-  preuves, 8.11 notes, 8.12 codes CSV, 8.13 cohérence, 8.14 exemples (dont un tableau de
-  dix cas tranchés le 2026-11-24), 8.15 points ouverts.
-- **Cohérence corrigée ailleurs dans le codebook** : §1 mentionne les deux feuilles,
-  §2 passe de 40 à **200** textes (17 + 183, tirage en deux temps), §11 parle des
-  **200** textes annotés. Une coquille (point final chinois) a été corrigée au §8.14.
-- **Points ouverts, non tranchés** (§8.15) : résidus catalytiques de la **TIM**, **CX5R**
-  de PTPMT1, motif **Nudix** (MTH1), **CXXC** (PDIA4) — décisions prises avant la règle
-  du connecteur, donc à réexaminer pour harmonisation ; et le domaine InterPro de
-  **Q9SBR4** (retenu « non, simple appartenance », ce qui pousse vers `motif`).
-  **Aucune ligne n'a été modifiée.**
-- `mistakes.md` : l'entrée du 2026-11-24 sur la question 3 est marquée **appliquée**, avec
-  le renvoi vers le §8.4.
-- **Aucune extraction lancée ; `data/raw/` non modifié.**
+- **State declared by the user**: the evidence check is finished on the **200 annotations**.
+  Disk check on 2026-11-24: `data/derived/manual_annotation.csv` = 40/40 rows filled (mtime
+  2026-11-23 10:04); `data/derived/manual_annotation_160.csv` = **0/160 filled** (mtime
+  2026-11-23 19:14). The 160 entry is therefore **outside the project folder** (Numbers), as
+  the previous 40 were. **The merge waits for the export**; no row is invented.
+- **Method error acknowledged by the annotator**: the rule "first evidence in reading order"
+  had been applied **before** the three questions (case Q9SBR4: the first answer retained was
+  not valid evidence). The order is now explicit in the codebook.
+- **Rules added or updated** (all transcribed in `codebook.md` §8):
+  1. **Order of application**: the 3 questions first, the reading order afterwards.
+  2. **Q2 — explicit link**: a connective attached to a precise fact is enough; a fact merely
+     listed, a section heading, or a description of a mechanism is not enough. "Describing
+     the mechanism does not justify identity."
+  3. **Q1/Q3 — attachment to the sequence**: family, superfamily, another species and mere
+     asserted membership (even with InterPro) are excluded; an enzyme name containing a
+     domain is not a domain spotted in the sequence.
+  4. **Positions not required**: criterion **explicitly abandoned**; coordinates help but do
+     not compensate for a missing Q2.
+  5. **Vague assertion** ("typical architecture", "characteristic family motifs") not enough
+     even with "typical" or "characteristic".
+  6. **Scope**: the domain must support the announced identity (Cex / GH10 set aside); a piece
+     of evidence may support a **class** without justifying the full EC (residues
+     "characteristic of phosphatases").
+  7. **PDB**: explicit match = `alignement`, with or without a percentage; a PDB ID cited
+     alone in parentheses does not count.
+  8. **Databases**: a general UniProt/KEGG/InterPro/GO annotation is not evidence and is not
+     automatically `autre`.
+  9. **Diagnostic composition** → `autre`, not `motif` ("16 cysteines […]").
+  10. **Cautious conclusion** accepted if the text explicitly attributes it to the fragment
+      provided.
+  11. **Choice of type**: nucleophilic / proton-donor / catalytic residues / mechanism →
+      `site_actif`; first type named if several in one sentence (BIRC2 → `motif`).
+  12. **`notes`**: candidates set aside with the reason, secondary types.
+  13. **CSV codes always in French** (`oui`/`non`, `alignement`, `site_actif`, `aucune`).
+- **Restructuring of `codebook.md` §8** (15 subsections): 8.1 three questions, 8.2 order of
+  application, 8.3 Q2, 8.4 Q1/Q3, 8.5 scope, 8.6 six types, 8.7 PDB and databases, 8.8
+  composition and cautious conclusions, 8.9 exclusions, 8.10 several pieces of evidence, 8.11
+  notes, 8.12 CSV codes, 8.13 consistency, 8.14 examples (including a table of ten cases
+  settled on 2026-11-24), 8.15 open points.
+- **Consistency fixed elsewhere in the codebook**: §1 mentions the two sheets, §2 goes from
+  40 to **200** texts (17 + 183, drawn in two stages), §11 speaks of the **200** annotated
+  texts. A typo (Chinese full stop) was fixed in §8.14.
+- **Open points, not settled** (§8.15): catalytic residues of **TIM**, **CX5R** of PTPMT1,
+  **Nudix** motif (MTH1), **CXXC** (PDIA4) — decisions taken before the connective rule,
+  hence to be reviewed for consistency; and the InterPro domain of **Q9SBR4** (retained "no,
+  mere membership", which pushes towards `motif`). **No row was modified.**
+- `mistakes.md`: the 2026-11-24 entry on question 3 is marked **applied**, with a pointer to
+  §8.4.
+- **No extraction launched; `data/raw/` unmodified.**
 
-## 2026-11-24 (soir) — Export des 160 annotations et fusion en 200
+## 2026-11-24 (evening) — Export of the 160 annotations and merge into 200
 
-- **Accès hors du dossier projet** (déclaré ici comme demandé) : lecture du fichier
-  `/Users/valentina/Documents/manual_annotation_160.numbers` **fourni par
-  l'utilisatrice**. Une **copie** a été faite dans le dossier temporaire approuvé
-  (`…/T/opencode/`), ouverte par **Numbers** via `osascript` et exportée en CSV. Le
-  fichier d'origine **n'a pas été modifié**. Copie conservée dans le projet :
-  `data/derived/manual_annotation_160_export.csv` (délimiteur `;`, 160 lignes,
-  296 809 octets).
-- **Constat** : `data/derived/manual_annotation_160.csv` est resté **vide sur le disque**
-  (0/160) ; la saisie n'existait que dans Numbers. Aucune valeur n'a donc été inventée :
-  tout vient de l'export.
-- **`src/10_merge_annotations.py`** (écrit puis exécuté) :
-  `~/.local/bin/uv run python src/10_merge_annotations.py`.
-  Il importe les fonctions de `07_import_annotations.py` (normalisation, corrections,
-  alias, drapeaux) au lieu de les recopier, et reprend `solution` du JSON brut.
-- **Contrôles bloquants, tous passés** :
-  - 212 enregistrements chargés ; 200 `row_id` dans l'échantillon (40 + 160) ;
-  - 40 + 160 lignes lues dans les deux exports ; aucun `row_id` dupliqué, **aucun
-    chevauchement** entre les deux lots ;
-  - l'union des `row_id` est **exactement** celle de `05_sample.csv` +
-    `08_sample_160.csv` (aucun manquant, aucun en trop) ;
-  - 3 corrections et 46 alias chargés, tous sur des `row_id` de l'échantillon ;
-  - **0 valeur non reconnue** (aucun arrêt) ;
-  - **non-régression** : les 40 lignes de `manual_annotation_200.csv` sont identiques
-    aux 40 de `manual_annotation.csv` sur les 6 colonnes (0 différence) et leurs
-    drapeaux sont inchangés.
-- **Sorties** : `data/derived/manual_annotation_200.csv` (200 lignes),
+- **Access outside the project folder** (declared here as required): reading of the file
+  `/Users/valentina/Documents/manual_annotation_160.numbers` **provided by the user**. A
+  **copy** was made in the approved temporary folder (`…/T/opencode/`), opened by **Numbers**
+  via `osascript` and exported to CSV. The original file **was not modified**. Copy kept in
+  the project: `data/derived/manual_annotation_160_export.csv` (`;` delimiter, 160 rows,
+  296 809 bytes).
+- **Finding**: `data/derived/manual_annotation_160.csv` had stayed **empty on disk** (0/160);
+  the entry existed only in Numbers. No value was therefore invented: everything comes from
+  the export.
+- **`src/10_merge_annotations.py`** (written then run):
+  `~/.local/bin/uv run python src/10_merge_annotations.py`. It imports the functions of
+  `07_import_annotations.py` (normalisation, corrections, aliases, flags) instead of copying
+  them, and takes `solution` from the raw JSON.
+- **Blocking checks, all passed**:
+  - 212 records loaded; 200 `row_id` in the sample (40 + 160);
+  - 40 + 160 rows read from the two exports; no duplicate `row_id`, **no overlap** between
+    the two batches;
+  - the union of the `row_id`s is **exactly** that of `05_sample.csv` + `08_sample_160.csv`
+    (none missing, none extra);
+  - 3 corrections and 46 aliases loaded, all on `row_id`s of the sample;
+  - **0 unrecognised value** (no stop);
+  - **non-regression**: the 40 rows of `manual_annotation_200.csv` are identical to the 40 of
+    `manual_annotation.csv` on the 6 columns (0 difference) and their flags are unchanged.
+- **Outputs**: `data/derived/manual_annotation_200.csv` (200 rows),
   `results/10_annotation_audit.csv`, `results/10_annotation_counts.csv`.
-- **Comptages (200 lignes)** : `nom_present` oui=199 / non=1 ; `preuve_presente`
-  oui=110 / non=90 ; `type_preuve_ref` alignement=75, aucune=90, autre=12, domaine=11,
-  motif=9, site_actif=3. Par strate : avec code n=183 (preuve oui=96, non=87), sans code
-  n=17 (preuve oui=14, non=3). `multi_label` : 13 lignes.
-- Par lot : lot 40 (n=40) preuve oui=29 / non=11, aucune=11, alignement=11, autre=7,
-  motif=6, domaine=4, site_actif=1 ; lot 160 (n=160) preuve oui=81 / non=79,
-  aucune=79, alignement=64, domaine=7, autre=5, motif=3, site_actif=2.
-- **Cohérence interne** : `preuve_presente=non` (90) et `type_preuve_ref=aucune` (90)
-  coïncident exactement ; aucun drapeau de contradiction
-  (`oui`+`aucune` ou `non`+autre type).
-- **Drapeaux** : 54 lignes, dont **53 × `alias_non_recensé`** (lot 160 : `notes` non
-  vides, alias non recensé) et **1 × `fusion`** (row 194, lot 40, drapeau préexistant).
-  Le drapeau `alias_non_recensé` **sous-estime l'exactitude des noms** tant que les
-  alias des 160 ne sont pas dans `name_aliases.csv` ; aucune correction n'a été faite
-  d'office, l'étape est proposée séparément.
-- **`data/README.md`** : sections ajoutées ou mises à jour pour
-  `manual_annotation_160_export.csv`, `manual_annotation_200.csv` (plus « à produire »)
-  et la limite des alias (40 seulement).
-- **Aucune extraction lancée ; `data/raw/` non modifié.** Tout ce qui suit `1f0dbf8`
-  reste **non commité**.
+- **Counts (200 rows)**: `nom_present` yes=199 / no=1; `preuve_presente` yes=110 / no=90;
+  `type_preuve_ref` alignement=75, aucune=90, autre=12, domaine=11, motif=9, site_actif=3. By
+  stratum: with a code n=183 (evidence yes=96, no=87), without a code n=17 (evidence yes=14,
+  no=3). `multi_label`: 13 rows.
+- By batch: batch 40 (n=40) evidence yes=29 / no=11, aucune=11, alignement=11, autre=7,
+  motif=6, domaine=4, site_actif=1; batch 160 (n=160) evidence yes=81 / no=79, aucune=79,
+  alignement=64, domaine=7, autre=5, motif=3, site_actif=2.
+- **Internal consistency**: `preuve_presente=non` (90) and `type_preuve_ref=aucune` (90)
+  coincide exactly; no contradiction flag (`oui`+`aucune` or `non`+other type).
+- **Flags**: 54 rows, including **53 × `alias_non_recensé`** (batch 160: non-empty `notes`,
+  alias not listed) and **1 × `fusion`** (row 194, batch 40, pre-existing flag). The
+  `alias_non_recensé` flag **underestimates name accuracy** as long as the 160 aliases are
+  not in `name_aliases.csv`; no correction was made by default, the step is proposed
+  separately.
+- **`data/README.md`**: sections added or updated for `manual_annotation_160_export.csv`,
+  `manual_annotation_200.csv` (no longer "to be produced") and the alias limit (40 only).
+- **No extraction launched; `data/raw/` unmodified.** Everything after `1f0dbf8` remains
+  **uncommitted**.
 
-## 2026-11-24 (soir, suite) — Feuille 160 remplie, alias candidats, contrôle entre lots
+## 2026-11-24 (evening, continued) — 160 sheet filled, candidate aliases, batch consistency check
 
-**Vérification de concordance avec `plan.md` avant d'écrire.** Le brief (page 3, cité dans
-`plan.md` §« Taille de l'échantillon annoté ») demande 200 textes annotés à la main avant
-toute sortie de modèle : c'est le cas. Trois points de `plan.md` ne correspondent pas à
-l'état réel, **aucun n'a été modifié sans accord** :
+**Consistency check against `plan.md` before writing.** The brief (page 3, quoted in
+`plan.md` §"Size of the annotated sample") asks for 200 texts annotated by hand before any
+model output: that is the case. Three points of `plan.md` do not match the real state, **none
+was modified without agreement**:
 
-1. §« Analyses prévues » réserve les numéros `11_interpreting.py`, `12_ceiling.py`,
-   `13_figures.py` ; le choix d'analyse 22 parle lui de `08_interpreting.py`,
-   `09_ceiling.py`, `10_figures.py`. **`plan.md` se contredit sur la numérotation.**
-   Conséquence appliquée : les nouveaux scripts sont nommés **`10b_`** et **`10c_`** pour
-   ne prendre aucun numéro réservé.
-2. §« Tâche d'extraction » dit encore « retenir la **première citée** », alors que le
-   `codebook.md` §8.2 impose les **trois questions d'abord**. À aligner.
-3. §« Traitement des réponses non trouvé » et §« Limites » parlent encore des **40**
-   textes annotés au lieu de 200.
+1. §"Planned analyses" reserves the numbers `11_interpreting.py`, `12_ceiling.py`,
+   `13_figures.py`; analysis choice 22 speaks of `08_interpreting.py`, `09_ceiling.py`,
+   `10_figures.py`. **`plan.md` contradicts itself on the numbering.** Consequence applied:
+   the new scripts are named **`10b_`** and **`10c_`** so as not to take a reserved number.
+2. §"Extraction task" still says "keep the **first cited**", whereas `codebook.md` §8.2
+   imposes the **three questions first**. To be aligned.
+3. §"Handling of 'non trouvé' answers" and §"Limits" still speak of the **40** annotated texts
+   instead of 200.
 
-### 1. `manual_annotation_160.csv` remplie
+### 1. `manual_annotation_160.csv` filled
 
-- `src/10_merge_annotations.py` modifié : il écrit désormais aussi
-  `data/derived/manual_annotation_160.csv` (160 lignes issues de l'export Numbers,
-  normalisées) et **vérifie** l'égalité avec les 160 lignes correspondantes de
-  `manual_annotation_200.csv`.
-- Commande : `~/.local/bin/uv run python src/10_merge_annotations.py`.
-- Résultat : 160 lignes, 0 cellule vide (hors `notes`), **0 divergence** avec la feuille
-  200. Le fichier n'est donc plus vide, sans double saisie et sans divergence possible.
-- `data/README.md` mis à jour : ce fichier est une **sortie dérivée**, la source reste
-  l'export.
+- `src/10_merge_annotations.py` modified: it now also writes
+  `data/derived/manual_annotation_160.csv` (160 rows from the Numbers export, normalised) and
+  **checks** equality with the 160 corresponding rows of `manual_annotation_200.csv`.
+- Command: `~/.local/bin/uv run python src/10_merge_annotations.py`.
+- Result: 160 rows, 0 empty cell (outside `notes`), **0 divergence** with the 200 sheet. The
+  file is therefore no longer empty, with no double entry and no possible divergence.
+- `data/README.md` updated: this file is a **derived output**, the source remains the export.
 
-### 2. Alias candidats du lot 160 (rien n'est appliqué)
+### 2. Candidate aliases of batch 160 (nothing applied)
 
-- `src/10b_alias_candidates.py` : extrait des `notes` les alias explicitement introduits,
-  propose un verdict et une raison, **n'écrit jamais dans `name_aliases.csv`**.
-- Commande : `~/.local/bin/uv run python src/10b_alias_candidates.py`.
-- Sorties : `results/10b_alias_candidates.csv` (119 candidats) et
+- `src/10b_alias_candidates.py`: extracts from `notes` the explicitly introduced aliases,
+  proposes a verdict and a reason, **never writes to `name_aliases.csv`**.
+- Command: `~/.local/bin/uv run python src/10b_alias_candidates.py`.
+- Outputs: `results/10b_alias_candidates.csv` (119 candidates) and
   `results/10b_alias_counts.csv`.
-- Comptages : **73 accepter**, **4 à trancher**, **1 ignorer**, **4 rejeter**,
-  **33 déjà recensés** (lot 40), **4 contrôle lot 40**. Lignes concernées : 78.
-- **Contrôle sur le lot 40** (dont les alias sont déjà recensés à la main) : 33 candidats
-  tombent sur un alias existant ; 4 ne tombent sur rien. Ce n'est **pas** un taux de
-  rappel (les 46 alias recensés incluent ceux tirés du texte, pas seulement des `notes`),
-  mais cela montre que le découpage automatique produit peu d'artefacts. Les 4 écarts sont
-  identifiés : row 64 (« Acid phosphatase 1, soluble (ACP1) », une virgule à l'intérieur
-  du nom coupe le découpage) et row 35 (faute de frappe « known asenolpyruvyl »),
-  tous deux marqués `contrôle_lot40` et hors demande de validation.
-- Rejetés automatiquement (4) : row 12 « « motif » but I was not sure » (commentaire),
-  row 40 « cysteine-dependent enzyme » (ligne sans nom), row 74 « a cyclophilin A
-  enzyme » (spéculation), row 158 « Pectobacterium chrysanthemi » (espèce).
-- **Aucun alias n'a été ajouté** : la validation par l'annotatrice est attendue.
+- Counts: **73 accept**, **4 to settle**, **1 ignore**, **4 reject**, **33 already listed**
+  (batch 40), **4 batch-40 check**. Rows concerned: 78.
+- **Check on batch 40** (whose aliases are already listed by hand): 33 candidates fall on an
+  existing alias; 4 fall on nothing. This is **not** a recall rate (the 46 listed aliases
+  include those taken from the text, not only from `notes`), but it shows that the automatic
+  splitting produces few artefacts. The 4 gaps are identified: row 64 ("Acid phosphatase 1,
+  soluble (ACP1)", a comma inside the name cuts the split) and row 35 (typo "known
+  asenolpyruvyl"), both flagged `contrôle_lot40` and outside the validation request.
+- Rejected automatically (4): row 12 "« motif » but I was not sure" (comment), row 40
+  "cysteine-dependent enzyme" (row without a name), row 74 "a cyclophilin A enzyme"
+  (speculation), row 158 "Pectobacterium chrysanthemi" (species).
+- **No alias was added**: validation by the annotator is awaited.
 
-### 3. Contrôle de cohérence entre les deux lots
+### 3. Consistency check between the two batches
 
 - `src/10c_batch_consistency.py` → `results/10c_batch_consistency.csv`.
-- Commande : `~/.local/bin/uv run python src/10c_batch_consistency.py`.
-- **Résultat contre l'hypothèse « pur hasard »** : preuve présente 29/40 (72,5 %) contre
-  81/160 (50,6 %), différence **+21,9 points**, IC95 Newcombe **[+4,7 ; +35,6]**,
-  **Fisher exact bilatéral p = 0,0135**. L'écart n'est donc pas confortablement
-  attribuable au hasard ; il ne dit rien de la cause (textes différents ou règles plus
-  strictes après la vérification des preuves).
-- Répartition des types : khi-deux 30,18 (df = 5), p ≈ 1,4 × 10⁻⁵, mais **4 cellules sur
-  12 ont un effectif attendu < 5** → test peu fiable, signalé comme tel. Version
-  fusionnée `aucune` vs autre type : même p que le test principal.
-- Descriptif : longueur médiane de `solution` 1836,5 (lot 40) contre 1690 (lot 160) —
-  **descriptif seulement**, sans test.
-- Conséquence pour l'analyse : les deux lots ne sont **pas interchangeables** ; les
-  résultats devront être rapportés par lot en plus du total, et le total non repondéré
-  reste étiqueté comme non représentatif (`plan.md`, repondération).
-- Aucun test sur `label`, aucun appel de modèle, `data/raw/` non modifié.
+- Command: `~/.local/bin/uv run python src/10c_batch_consistency.py`.
+- **Result against the "pure chance" hypothesis**: evidence present 29/40 (72.5 %) against
+  81/160 (50.6 %), difference **+21.9 points**, 95 % CI Newcombe **[+4.7 ; +35.6]**,
+  **two-sided exact Fisher p = 0.0135**. The gap is therefore not comfortably attributable to
+  chance; it says nothing about the cause (different texts or stricter rules after the
+  evidence check).
+- Distribution of types: chi-square 30.18 (df = 5), p ≈ 1.4 × 10⁻⁵, but **4 cells out of 12
+  have an expected count < 5** → unreliable test, flagged as such. Merged version `aucune` vs
+  other type: same p as the main test.
+- Descriptive: median length of `solution` 1836.5 (batch 40) against 1690 (batch 160) —
+  **descriptive only**, no test.
+- Consequence for the analysis: the two batches are **not interchangeable**; results will
+  have to be reported by batch in addition to the total, and the non-reweighted total remains
+  labelled as not representative (`plan.md`, reweighting).
+- No test on `label`, no model call, `data/raw/` unmodified.
 
-## 2026-11-30 — Application des alias validés, corrections du plan, prêt pour l'extraction
+## 2026-11-30 — Applying the validated aliases, plan corrections, ready for extraction
 
-Décisions prises par l'annotatrice le **2026-11-24** ; application, contrôles et
-corrections exécutés dans la foulée, entrée rédigée le 2026-11-30.
+Decisions taken by the annotator on **2026-11-24**; application, checks and corrections
+carried out immediately after, entry written on 2026-11-30.
 
-- **Alias validés** : les 73 candidats `accepter` du lot 160 sont retenus, plus les
-  arbitrages `RNA polymerase subunit beta` (row 83) et `HIS6` (row 166) **acceptés**,
-  `xylanase` (row 22) et `glycoside hydrolase family 10` (row 168) **rejetés**. Contrôle
-  du lot 40 : `Acid phosphatase 1` (row 64) et `asenolpyruvyl` (row 35, faute de frappe
-  dans la note) acceptés.
-- **`src/10d_apply_aliases.py`** : `~/.local/bin/uv run python src/10d_apply_aliases.py`
-  → **77 alias ajoutés**, soit **123 alias sur 79 lignes**. Contrôles : les 46 lignes
-  d'origine sont **intactes** (0 modifiée, 0 perdue) ; relancer le script ajoute **0**
-  alias (idempotent). Trace : `results/10d_alias_decisions.csv` (118 décisions).
-- **Trace des rejets** : rows 12 (commentaire), 22 (`xylanase`), 40 (ligne sans nom), 64
-  (`soluble`, artefact de découpage), 74 (spéculation), 158 (espèce), 168 (famille), 180
-  (identique à la référence).
-- **Fusion relancée** après application : `~/.local/bin/uv run python src/10_merge_annotations.py`.
-  Toujours 200 lignes, 0 divergence entre la feuille 160 et le lot 160 de la feuille 200.
-  **Drapeaux : 54 → 5.** Les 4 restants `alias_non_recensé` (rows 74, 158, 168, 180) sont
-  des **rejets explicites**, pas des oublis ; le 5e est `fusion` (row 194, préexistant).
-- **`codebook.md` §6.1 et §6.4** : casse sans importance sur le nom entier ; **toute
-  ponctuation équivalente** (tirets, virgules, barres obliques, points) ; **plusieurs
-  alias = plusieurs réponses également correctes** ; la normalisation remplace la
-  ponctuation par des espaces. Ajout de la phrase : accepter un alias ne change jamais
-  `nom_enzyme_ref`.
-- **`plan.md`, incohérences corrigées** : (1) « première citée » → **trois questions
-  d'abord, puis première preuve valide** (§Tâche d'extraction et choix 15) ; (2) **40 →
-  200** textes annotés (§« non trouvé », §Limites) ; (3) **numérotation** unifiée :
-  `11_interpreting.py`, `12_ceiling.py`, `13_figures.py` (le choix 22 disait encore
-  08/09/10) ; (4) section « Règle de comparaison des noms » : ponctuation, alias
-  multiples ; (5) alias **46 → 123 sur 79 lignes** ; (6) étapes `10b`, `10c`, `10d`
-  ajoutées à la liste des analyses avec ce qu'elles écrivent ; (7) décrit la **source
-  réelle** de la fusion (les exports Numbers, pas les feuilles) et la régénération de
+- **Validated aliases**: the 73 `accept` candidates of batch 160 are retained, plus the
+  arbitrations `RNA polymerase subunit beta` (row 83) and `HIS6` (row 166) **accepted**,
+  `xylanase` (row 22) and `glycoside hydrolase family 10` (row 168) **rejected**. Batch 40
+  check: `Acid phosphatase 1` (row 64) and `asenolpyruvyl` (row 35, typo in the note)
+  accepted.
+- **`src/10d_apply_aliases.py`**: `~/.local/bin/uv run python src/10d_apply_aliases.py` →
+  **77 aliases added**, i.e. **123 aliases on 79 rows**. Checks: the 46 original rows are
+  **intact** (0 modified, 0 lost); re-running the script adds **0** aliases (idempotent).
+  Trace: `results/10d_alias_decisions.csv` (118 decisions).
+- **Trace of rejections**: rows 12 (comment), 22 (`xylanase`), 40 (row without a name), 64
+  (`soluble`, splitting artefact), 74 (speculation), 158 (species), 168 (family), 180
+  (identical to the reference).
+- **Merge re-run** after application: `~/.local/bin/uv run python src/10_merge_annotations.py`.
+  Still 200 rows, 0 divergence between the 160 sheet and the 160 batch of the 200 sheet.
+  **Flags: 54 → 5.** The 4 remaining `alias_non_recensé` (rows 74, 158, 168, 180) are
+  **explicit rejections**, not oversights; the 5th is `fusion` (row 194, pre-existing).
+- **`codebook.md` §6.1 and §6.4**: case irrelevant on the whole name; **all punctuation
+  equivalent** (dashes, commas, slashes, dots); **several aliases = several equally correct
+  answers**; the normalisation replaces punctuation with spaces. Sentence added: accepting an
+  alias never changes `nom_enzyme_ref`.
+- **`plan.md`, inconsistencies fixed**: (1) "first cited" → **three questions first, then
+  first valid evidence** (§Extraction task and choice 15); (2) **40 → 200** annotated texts
+  (§"non trouvé", §Limits); (3) **numbering** unified: `11_interpreting.py`, `12_ceiling.py`,
+  `13_figures.py` (choice 22 still said 08/09/10); (4) section "Enzyme-name comparison rule":
+  punctuation, multiple aliases; (5) aliases **46 → 123 on 79 rows**; (6) steps `10b`, `10c`,
+  `10d` added to the list of analyses with what they write; (7) describes the **real source**
+  of the merge (the Numbers exports, not the sheets) and the regeneration of
   `manual_annotation_160.csv`.
-- **`data/README.md`** : l'état des alias passe de « en attente de validation » à
-  **123 sur 79**, avec la règle d'acceptation et l'explication des 4 drapeaux restants.
-- **`mistakes.md`** : nouvelle entrée « Alias tranchés sans certitude (risque assumé) »
-  listant les 4 arbitrages, ce qui prouverait l'erreur, et le fait qu'accepter un alias
-  ne peut qu'**augmenter** l'exactitude mesurée des noms (à dire dans le compte-rendu).
-- **Rappel de cohérence entre lots** (entrée précédente) : preuve présente 29/40 contre
-  81/160, Fisher **p = 0,0135** → résultats à rapporter **par lot** en plus du total.
-- **État** : aucune extraction lancée, `data/raw/` intact. **Blocage restant** : Ollama
-  n'est pas installé, donc ni digest ni date d'exécution ne peuvent être écrits dans
-  `plan.md`, et `02_extract.py` ne peut pas être testé. Scripts `01_load.py`,
-  `02_extract.py`, `03_score.py`, `04_errors.py` **pas encore écrits**.
-- Tout ce qui suit `1f0dbf8` est commité dans ce lot (voir `git log`).
+- **`data/README.md`**: the alias state goes from "awaiting validation" to **123 on 79**, with
+  the acceptance rule and the explanation of the 4 remaining flags.
+- **`mistakes.md`**: new entry "Aliases settled without certainty (accepted risk)" listing the
+  4 arbitrations, what would prove the error, and the fact that accepting an alias can only
+  **increase** the measured name accuracy (to state in the write-up).
+- **Reminder of batch consistency** (previous entry): evidence present 29/40 against 81/160,
+  Fisher **p = 0.0135** → results to be reported **by batch** in addition to the total.
+- **State**: no extraction launched, `data/raw/` intact. **Remaining blocker**: Ollama is not
+  installed, so neither the digest nor the run date can be written in `plan.md`, and
+  `02_extract.py` cannot be tested. Scripts `01_load.py`, `02_extract.py`, `03_score.py`,
+  `04_errors.py` **not yet written**.
+- Everything after `1f0dbf8` is committed in this batch (see `git log`).
 
-## 2026-11-30 (suite) — Ollama installé, digest consigné, `01_load.py`
+## 2026-11-30 (continued) — Ollama installed, digest recorded, `01_load.py`
 
-- **Ollama installé par l'utilisatrice** : version **0.40.19**. Modèle `gpt-oss:20b`
-  téléchargé (13 Go, 13 793 441 566 octets).
-- **Digest complet relevé** sur l'API locale (`http://localhost:11434/api/tags`, appel de
-  lecture, **aucune génération**) :
-  `f38aa0c53da5f8c49d08c43a99df24ff53167fe68e24664a7777288e7656fdfe`
-  (identifiant court `f38aa0c53da5`). Relevé le 2026-11-30 20:37 UTC.
-- **`plan.md`, section « Modèle d'extraction » complétée avant toute extraction** :
-  digest, date d'exécution (2026-11-30 UTC), version d'Ollama 0.40.19, architecture
-  `gpt-oss` 20.9 B, quantification **MXFP4**, contexte 131 072, embedding 2880, template
-  `harmony`, capacités (completion, tools, thinking `low`/`medium`/`high`).
-- **Deux points relevés dans `ollama show` et consignés** :
-  1. **`temperature 1` est le paramètre par défaut du modèle** : le script devra envoyer
-     `options.temperature = 0` **explicitement**, sinon la température 0 du plan ne serait
-     pas appliquée.
-  2. **Thinking** (`default medium`) : laisser actif ou désactiver **n'est pas tranché**.
-     Cela change la latence, la longueur des réponses et la reproductibilité ; le choix
-     doit être écrit dans `plan.md` avant `02_extract.py`.
-- **`src/01_load.py`** écrit et exécuté : `~/.local/bin/uv run python src/01_load.py`.
-  Lecture seule de `data/raw/FunctionEC_212.json`, sortie `results/01_overview.csv`
-  (31 lignes). Aucun filtre, aucune suppression.
-- **Contrôles, tous conformes aux attentes de `plan.md`** :
-  - 212 enregistrements, 6 champs, 0 champ inattendu, 0 type inattendu, 0 chaîne vide,
-    0 `label` non conforme, 0 rubrique non conforme ;
-  - 0 doublon de `input`, 0 doublon de `solution` (signalés, **jamais supprimés**) ;
-  - longueur de `solution` : min 328, médiane 1717,5, moyenne 1819, max 4469 ;
-  - **13 multi-label** ; **195 avec code explicite / 17 sans** (attendu 195/17) ;
-  - classes EC : 1=25, 2=82, 3=65, 4=7, 5=15, 6=15, 7=3 — **classes 4 et 7 sous
-    10 enregistrements**, à signaler dans les résultats par classe ;
-  - échantillon : 200 lignes (183 avec code, 17 sans), 12 hors échantillon,
-    **0 strate incohérente** entre `05_sample.csv`/`08_sample_160.csv` et le recalcul ;
-  - poids de repondération recalculés : **0,9198** et **0,0802** (= 195/212 et 17/212).
-- **Aucune extraction lancée.** `data/raw/` intact. `02_extract.py` pas encore écrit.
+- **Ollama installed by the user**: version **0.40.19**. Model `gpt-oss:20b` downloaded
+  (13 GB, 13 793 441 566 bytes).
+- **Full digest read** from the local API (`http://localhost:11434/api/tags`, a read call,
+  **no generation**): `f38aa0c53da5f8c49d08c43a99df24ff53167fe68e24664a7777288e7656fdfe`
+  (short identifier `f38aa0c53da5`). Read on 2026-11-30 20:37 UTC.
+- **`plan.md`, "Extraction model" section completed before any extraction**: digest, run date
+  (2026-11-30 UTC), Ollama version 0.40.19, architecture `gpt-oss` 20.9 B, quantisation
+  **MXFP4**, context 131 072, embedding 2880, template `harmony`, capabilities (completion,
+  tools, thinking `low`/`medium`/`high`).
+- **Two points noted in `ollama show` and recorded**:
+  1. **`temperature 1` is the model's default parameter**: the script must send
+     `options.temperature = 0` **explicitly**, otherwise the temperature 0 of the plan would
+     not be applied.
+  2. **Thinking** (`default medium`): leaving it on or turning it off **is not settled**. It
+     changes latency, answer length and reproducibility; the choice must be written in
+     `plan.md` before `02_extract.py`.
+- **`src/01_load.py`** written and run: `~/.local/bin/uv run python src/01_load.py`. Read-only
+  on `data/raw/FunctionEC_212.json`, output `results/01_overview.csv` (31 rows). No filter, no
+  deletion.
+- **Checks, all in line with the expectations of `plan.md`**:
+  - 212 records, 6 fields, 0 unexpected field, 0 unexpected type, 0 empty string, 0
+    non-conforming `label`, 0 non-conforming rubric;
+  - 0 duplicate `input`, 0 duplicate `solution` (flagged, **never deleted**);
+  - `solution` length: min 328, median 1717.5, mean 1819, max 4469;
+  - **13 multi-label**; **195 with an explicit code / 17 without** (expected 195/17);
+  - EC classes: 1=25, 2=82, 3=65, 4=7, 5=15, 6=15, 7=3 — **classes 4 and 7 under 10
+    records**, to be flagged in the results by class;
+  - sample: 200 rows (183 with a code, 17 without), 12 outside the sample, **0 inconsistent
+    stratum** between `05_sample.csv`/`08_sample_160.csv` and the recomputation;
+  - reweighting weights recomputed: **0.9198** and **0.0802** (= 195/212 and 17/212).
+- **No extraction launched.** `data/raw/` intact. `02_extract.py` not yet written.
 
-## 2026-11-30 (suite) — Thinking désactivé, température forcée, `02_extract.py` écrit
+## 2026-11-30 (continued) — Thinking disabled, temperature forced, `02_extract.py` written
 
-- **Thinking : désactivé** (`"think": false`), décision de l'annotatrice le 2026-11-30.
-  Raison consignée dans `plan.md` : la tâche est de recopier ce qui est écrit, pas de
-  raisonner ; le mode raisonnement allonge les réponses, ajoute de la variance et
-  complique la reproductibilité.
-- **Température = 0, forcée par requête.** `ollama show` indique `temperature 1` comme
-  défaut du modèle ; une option envoyée dans le corps de `/api/generate`
-  (`options.temperature = 0`) a priorité. Un modèle dérivé (`ollama create` + Modelfile)
-  a été écarté : il aurait changé le **digest** consigné. Réserve écrite dans `plan.md` :
-  température 0 ne garantit pas des sorties identiques au bit près.
-- **`plan.md`, section « Modèle d'extraction »** : thinking, `num_ctx = 8192`,
-  `num_predict = 400`, mécanisme de la température, limite de reproductibilité.
-- **`src/02_extract.py` écrit** (pas exécuté avec `--execute`). Fonctions :
-  - **simulation par défaut** ; `--execute` obligatoire pour appeler le modèle ;
-  - `--limit N`, `--rows 10,14,40`, `--timeout` ;
-  - **vérification du digest** via `GET /api/tags` avant tout appel : écart = arrêt ;
-  - **vérification de la version d'Ollama** (`GET /api/version`) : écart = arrêt, sauf
-    `--allow-version-mismatch` (écart alors journalisé) ;
-  - prompt figé, `prompt_template_sha256` journalisé ; refus de mélanger deux prompts ou
-    deux digests dans le même JSONL ;
-  - **reprise** : un `row_id` réussi (même template, même digest) est sauté ;
-  - **journal append-only** `data/derived/extractions_raw.jsonl`, `flush` + `fsync` par
-    ligne ; une ligne par **tentative** (prompt complet, sortie brute, modèle, digest,
-    version, date UTC, paramètres, tentative, latence, méta de réponse, statut, erreur) ;
-  - 3 tentatives maximum, pauses 5 s puis 15 s ;
-  - `format = "json"`, `think = false`, `keep_alive = "30m"`, `temperature = 0`,
-    `seed = 42`, `num_ctx = 8192`, `num_predict = 400` ;
-  - parseur tolérant (fences Markdown, clés manquantes, code non conforme, catégorie de
-    preuve hors liste), drapeau `multi_label_detecte` si plusieurs codes ;
-  - `data/derived/extractions.csv` réécrit atomiquement, y compris après interruption.
-- **Contrôles exécutés sans appel au modèle** :
-  - `py_compile` : syntaxe OK ;
-  - `uv run python src/02_extract.py --limit 3` : simulation, serveur joignable, digest
-    **identique**, prompt affiché, **aucun appel** ;
-  - parseur testé sur 6 réponses synthétiques (JSON propre, fences, codes multiples,
-    champs vides, absence de JSON, catégorie inconnue) : comportement attendu ;
-  - journal/reprise testés en dossier temporaire : 2 `row_id` réussis sur 3 lignes,
-    CSV correct, refus d'un template et d'un digest différents.
-- **Aucune extraction lancée.** `data/raw/` intact, `extractions_raw.jsonl` inexistant.
+- **Thinking: disabled** (`"think": false`), decision of the annotator on 2026-11-30. Reason
+  recorded in `plan.md`: the task is to copy what is written, not to reason; reasoning mode
+  lengthens the answers, adds variance and complicates reproducibility.
+- **Temperature = 0, forced per request.** `ollama show` reports `temperature 1` as the model
+  default; an option sent in the body of `/api/generate` (`options.temperature = 0`) takes
+  precedence. A derived model (`ollama create` + Modelfile) was ruled out: it would have
+  changed the recorded **digest**. Reservation written in `plan.md`: temperature 0 does not
+  guarantee bit-identical outputs.
+- **`plan.md`, "Extraction model" section**: thinking, `num_ctx = 8192`, `num_predict = 400`,
+  the temperature mechanism, the reproducibility limit.
+- **`src/02_extract.py` written** (not run with `--execute`). Functions:
+  - **simulation by default**; `--execute` required to call the model;
+  - `--limit N`, `--rows 10,14,40`, `--timeout`;
+  - **digest check** via `GET /api/tags` before any call: mismatch = stop;
+  - **Ollama version check** (`GET /api/version`): mismatch = stop, unless
+    `--allow-version-mismatch` (mismatch then logged);
+  - frozen prompt, `prompt_template_sha256` logged; refusal to mix two prompts or two digests
+    in the same JSONL;
+  - **resume**: a successful `row_id` (same template, same digest) is skipped;
+  - **append-only log** `data/derived/extractions_raw.jsonl`, `flush` + `fsync` per line; one
+    line per **attempt** (full prompt, raw output, model, digest, version, UTC date,
+    parameters, attempt, latency, response metadata, status, error);
+  - 3 attempts maximum, pauses 5 s then 15 s;
+  - `format = "json"`, `think = false`, `keep_alive = "30m"`, `temperature = 0`, `seed = 42`,
+    `num_ctx = 8192`, `num_predict = 400`;
+  - tolerant parser (Markdown fences, missing keys, non-conforming code, evidence category
+    outside the list), `multi_label_detecte` flag if several codes;
+  - `data/derived/extractions.csv` rewritten atomically, including after an interruption.
+- **Checks run without a model call**:
+  - `py_compile`: syntax OK;
+  - `uv run python src/02_extract.py --limit 3`: simulation, server reachable, digest
+    **identical**, prompt displayed, **no call**;
+  - parser tested on 6 synthetic answers (clean JSON, fences, multiple codes, empty fields, no
+    JSON, unknown category): expected behaviour;
+  - log/resume tested in a temporary folder: 2 successful `row_id` out of 3 lines, correct
+    CSV, refusal of a different template and a different digest.
+- **No extraction launched.** `data/raw/` intact, `extractions_raw.jsonl` non-existent.
 
-## 2026-11-30 (suite) — Essai sur 3 textes : 3/3, aucune erreur technique
+## 2026-11-30 (continued) — Trial on 3 texts: 3/3, no technical error
 
-Accord explicite de l'annotatrice obtenu. Commande exécutée par elle :
+Explicit agreement of the annotator obtained. Command run by her:
 
     cd /Users/valentina/my-analysis
     caffeinate -i ~/.local/bin/uv run python src/02_extract.py --execute --limit 3
 
-**Bilan affiché : 3 réussi(s), 0 échec(s), 2,5 min.**
+**Summary displayed: 3 succeeded, 0 failed, 2.5 min.**
 
-- Digest et version vérifiés à chaque ligne : `f38aa0c5…` et Ollama `0.40.19`.
-- Sorties brutes : JSON propre, **sans fences, sans texte de raisonnement**, `done_reason = stop`.
-- `eval_count` : 124, 114, 95 jetons ; `prompt_eval_count` : 994, 783, 1020.
-- Latences : **81,1 s** (dont 49,0 s de chargement du modèle), puis **39,4 s** et **31,1 s**.
-  Débit observé ≈ 3 jetons/s → 209 textes restants ≈ **2 h à 2 h 30**.
+- Digest and version checked on every line: `f38aa0c5…` and Ollama `0.40.19`.
+- Raw outputs: clean JSON, **no fences, no reasoning text**, `done_reason = stop`.
+- `eval_count`: 124, 114, 95 tokens; `prompt_eval_count`: 994, 783, 1020.
+- Latencies: **81.1 s** (including 49.0 s of model loading), then **39.4 s** and **31.1 s**.
+  Observed throughput ≈ 3 tokens/s → 209 remaining texts ≈ **2 h to 2 h 30**.
 
-| row | label | code extrait | nom extrait | preuve extraite | verdict |
+| row | label | extracted code | extracted name | extracted evidence | verdict |
 |---|---|---|---|---|---|
 | 1 | EC2.7.13.3 | 2.7.13.3 | histidine kinase | alignement | **exact** (4/4) |
 | 2 | EC4.3.2.2 | 4.3.2.2 | adenylosuccinate lyase | aucune | **exact** (4/4) |
 | 3 | EC3.2.1.14 | 3.2.1.14 | chitinase | alignement | **exact** (4/4) |
 
-Comparaison faite **après** l'écriture du JSONL, donc sans influence sur l'extraction.
+Comparison made **after** the JSONL was written, hence with no influence on the extraction.
 
-**Pourquoi ce 3/3 ne prouve presque rien, et doit être dit ainsi** : les trois textes
-sont des cas **faciles** — code EC écrit en clair, nom écrit en clair, section
-« Evidence » explicite. Les 17 textes **sans code explicite**, qui sont le cœur du test,
-ne sont pas couverts. 3/3 sur 3 cas faciles n'est pas un résultat : c'est une
-vérification que la plomberie fonctionne. Le seul point encourageant est technique :
-pas de raisonnement parasite, pas de JSON invalide, pas d'invention visible.
+**Why this 3/3 proves almost nothing, and must be said as such**: the three texts are **easy**
+cases — EC code written in plain text, name written in plain text, explicit "Evidence"
+section. The 17 texts **without an explicit code**, which are the heart of the test, are not
+covered. 3/3 on 3 easy cases is not a result: it is a check that the plumbing works. The only
+encouraging point is technical: no parasitic reasoning, no invalid JSON, no visible invention.
 
-Prochain contrôle proposé avant les 207 restants : 2 textes de plus, dont **row 5**, qui
-est **sans code explicite** — c'est le cas où le modèle pourrait inventer un code.
+Next check proposed before the 207 remaining: 2 more texts, including **row 5**, which is
+**without an explicit code** — the case where the model could invent a code.
 
-## 2026-11-30 (suite) — Procédure de validation consignée dans le plan
+## 2026-11-30 (continued) — Validation procedure recorded in the plan
 
-Aucun nouvel appel au modèle dans cette étape : uniquement de la documentation.
+No new model call in this step: documentation only.
 
-- **`plan.md`, nouvelle sous-section « Procédure de lancement et de contrôle »** (après
-  « Modèle d'extraction et journalisation ») :
-  - garde-fou : `02_extract.py` tourne en **simulation** par défaut, `--execute` requis ;
-  - vérification du **digest** et de la **version** avant tout appel ; écart de digest =
-    arrêt sans contournement possible ;
-  - **hash du prompt** consigné :
-    `7e97e2721f159f80a9ac4ffab4c1f8aba24a9440a841b4861c69b27ae9ec9138`, présent sur
-    chaque ligne du JSONL ; refus de mélanger deux prompts ou deux digests ;
-  - contenu du journal (une ligne par tentative), `flush` + `fsync`, reprise ;
-  - robustesse : 3 tentatives, pauses 5 s puis 15 s, `format = "json"`,
-    `keep_alive = "30m"`, timeout 900 s ;
-  - **séquence de validation** : 3 textes faits → 2 textes (rows 4 et 5, dont row 5
-    **sans code explicite**) → 207 restants ;
-  - **critère d'arrêt explicite** : si le code extrait sur row 5 n'est **pas écrit dans le
-    texte**, arrêt et révision du prompt avant tout lancement complet ;
-  - débit observé ≈ 3 jetons/s, 31–39 s par texte après chargement → **2 h à 2 h 30**
-    pour les 207 restants ;
-  - commande de lancement complet (`nohup` + `caffeinate -i`, log dans
-    `data/derived/extraction_run.log`) ;
-  - règle de date : lancement le **2026-11-30 UTC**, horodatages par appel faisant foi ;
-    si le lancement glisse après minuit UTC, mettre à jour la ligne avant de lancer.
-- **`plan.md`, étape 2 des « Analyses prévues »** : indique que `02_extract.py` est écrit
-  le 2026-11-30 et renvoie à la nouvelle sous-section.
-- **`data/README.md`** : la section « Données absentes » devient « Sorties du modèle
-  (extraction) » et décrit les colonnes du JSONL et de `extractions.csv`, avec l'état au
-  2026-11-30 (3 textes extraits, reprise automatique).
-- **Séquence validée par l'annotatrice** : elle lance les 2 textes supplémentaires
-  (rows 4 et 5) ; si row 5 ne fabrique pas de code, le lancement des 207 restants suit.
-- **Aucune extraction supplémentaire lancée par l'agent.** `data/raw/` intact.
+- **`plan.md`, new subsection "Launch and control procedure"** (after "Extraction model and
+  logging"):
+  - guard rail: `02_extract.py` runs in **simulation** by default, `--execute` required;
+  - **digest** and **version** checked before any call; digest mismatch = stop with no
+    possible bypass;
+  - **prompt hash** recorded:
+    `7e97e2721f159f80a9ac4ffab4c1f8aba24a9440a841b4861c69b27ae9ec9138`, present on every
+    JSONL line; refusal to mix two prompts or two digests;
+  - log content (one line per attempt), `flush` + `fsync`, resume;
+  - robustness: 3 attempts, pauses 5 s then 15 s, `format = "json"`, `keep_alive = "30m"`,
+    timeout 900 s;
+  - **validation sequence**: 3 texts done → 2 texts (rows 4 and 5, including row 5 **without
+    an explicit code**) → 207 remaining;
+  - **explicit stop criterion**: if the code extracted on row 5 is **not written in the
+    text**, stop and revise the prompt before any full launch;
+  - observed throughput ≈ 3 tokens/s, 31–39 s per text after loading → **2 h to 2 h 30** for
+    the 207 remaining;
+  - full launch command (`nohup` + `caffeinate -i`, log in
+    `data/derived/extraction_run.log`);
+  - date rule: launch on **2026-11-30 UTC**, per-call timestamps authoritative; if the launch
+    slips past midnight UTC, update the row before launching.
+- **`plan.md`, step 2 of "Planned analyses"**: states that `02_extract.py` was written on
+  2026-11-30 and points to the new subsection.
+- **`data/README.md`**: the section "Missing data" becomes "Model outputs (extraction)" and
+  describes the columns of the JSONL and of `extractions.csv`, with the state on 2026-11-30
+  (3 texts extracted, automatic resume).
+- **Sequence validated by the annotator**: she launches the 2 additional texts (rows 4 and 5);
+  if row 5 does not fabricate a code, the launch of the 207 remaining follows.
+- **No additional extraction launched by the agent.** `data/raw/` intact.
 
-## 2026-11-30 (suite) — Contrôle des textes 4 et 5 : critère d'arrêt satisfait
+## 2026-11-30 (continued) — Check of texts 4 and 5: stop criterion satisfied
 
-Commande exécutée par l'annotatrice :
+Command run by the annotator:
 
     caffeinate -i ~/.local/bin/uv run python src/02_extract.py --execute --rows 4,5
 
-**2 réussi(s), 0 échec.**
+**2 succeeded, 0 failed.**
 
-| row | code écrit dans le texte ? | code extrait | nom extrait | preuve | verdict |
+| row | code written in the text? | extracted code | extracted name | evidence | verdict |
 |---|---|---|---|---|---|
-| 4 | oui (label EC3.5.1.98) | `3.5.1.98` | `Histone deacetylase 4 (HDAC4)` | `alignement` | code **exact** ; row hors échantillon annoté, donc pas de comparaison nom/preuve |
-| 5 | **non** (3 codes au label) | **`non trouvé`** | `mRNA capping enzyme large subunit (E1)` | `aucune` | **exact** contre l'annotation : nom identique, `preuve_presente = non`, code correctement absent |
+| 4 | yes (label EC3.5.1.98) | `3.5.1.98` | `Histone deacetylase 4 (HDAC4)` | `alignement` | code **exact**; row outside the annotated sample, so no name/evidence comparison |
+| 5 | **no** (3 codes in the label) | **`non trouvé`** | `mRNA capping enzyme large subunit (E1)` | `aucune` | **exact** against the annotation: identical name, `preuve_presente = non`, code correctly absent |
 
-- **Row 5 est le cas critique** : aucun des trois codes du label n'est écrit dans le texte.
-  Le modèle a répondu `non trouvé` au lieu d'inventer un code. C'est exactement le
-  comportement exigé par le prompt.
-- **Critère d'arrêt du plan satisfait** : aucun code inventé → feu vert pour les 207
-  textes restants.
-- **État du journal** : 5 lignes, 5 `row_id` réussis (1 à 5), 0 échec, 0 drapeau de parse.
-- Latences : 59,5 s (row 4) et 30,7 s (row 5).
-- **`plan.md`** : ligne « Date de l'exécution » précisée (2026-11-30, lancement vers
-  21:10 UTC) et règle ajoutée pour le passage après minuit : la date de référence est
-  celle du lancement, chaque ligne du JSONL porte son horodatage UTC, aucune mise à jour
-  en cours de route.
-- **Aucune extraction supplémentaire lancée par l'agent.** `data/raw/` intact.
+- **Row 5 is the critical case**: none of the three codes of the label is written in the text.
+  The model answered `non trouvé` instead of inventing a code. This is exactly the behaviour
+  required by the prompt.
+- **Stop criterion of the plan satisfied**: no invented code → green light for the 207
+  remaining texts.
+- **Log state**: 5 lines, 5 successful `row_id` (1 to 5), 0 failure, 0 parse flag.
+- Latencies: 59.5 s (row 4) and 30.7 s (row 5).
+- **`plan.md`**: "Date of the run" row clarified (2026-11-30, launch around 21:10 UTC) and a
+  rule added for the passage past midnight: the reference date is that of the launch, each
+  JSONL line carries its UTC timestamp, no update along the way.
+- **No additional extraction launched by the agent.** `data/raw/` intact.
 
-## 2026-11-30 (suite) — Lancement des 207 restants
+## 2026-11-30 (continued) — Launch of the 207 remaining
 
-- **Lancement par l'annotatrice** vers **21:09:58 UTC** (22:09 heure locale), commande :
+- **Launch by the annotator** around **21:09:58 UTC** (22:09 local time), command:
   `nohup caffeinate -i ~/.local/bin/uv run python src/02_extract.py --execute > data/derived/extraction_run.log 2>&1 &`
-- **Processus confirmé vivant** : PID 12004 (`uv run`), 12005 (`caffeinate`), 12006
-  (Python du venv). `pgrep -fl "02_extract.py"` les retrouve.
-- **Le log d'exécution était vide au démarrage.** Cause : Python bufferise `stdout` par
-  blocs (~8 Ko) quand la sortie est redirigée vers un fichier. Ce n'était **pas** un
-  échec : le **JSONL** est écrit et `fsync` après chaque appel. Vérifié :
-  `data/derived/extractions_raw.jsonl` contenait déjà la ligne du **row 6**,
-  `status = ok`, `2026-11-30T21:11:02Z`, latence **64,0 s**.
-- **Correction du script** : `sys.stdout.reconfigure(line_buffering=True)` au début de
-  `main()`, pour que les prochains lancements écrivent le log ligne par ligne. Le
-  lancement en cours a démarré avant ce réglage : son log se remplira par blocs, puis
-  complètement à la fin.
-- **Débit observé** : rows 4, 5 et 6 → 59,5 s, 30,7 s et 64,0 s. Estimation révisée pour
-  les 207 restants : **2 h 30 à 3 h 30**, donc fin entre 23:40 UTC et 00:40 UTC.
-  `plan.md` est à jour ; la date de référence reste celle du lancement (2026-11-30 UTC).
-- **Surveillance recommandée** : `wc -l data/derived/extractions_raw.jsonl` (doit passer
-  de 6 à 212), et non `tail` du log, vide par intermittence.
-- **Aucune intervention sur le processus.** `data/raw/` intact.
+- **Process confirmed alive**: PID 12004 (`uv run`), 12005 (`caffeinate`), 12006 (venv
+  Python). `pgrep -fl "02_extract.py"` finds them.
+- **The run log was empty at start-up.** Cause: Python buffers `stdout` in blocks (~8 KB) when
+  output is redirected to a file. It was **not** a failure: the **JSONL** is written and
+  `fsync`ed after each call. Checked: `data/derived/extractions_raw.jsonl` already contained
+  the line for **row 6**, `status = ok`, `2026-11-30T21:11:02Z`, latency **64.0 s**.
+- **Script fix**: `sys.stdout.reconfigure(line_buffering=True)` at the start of `main()`, so
+  that future launches write the log line by line. The launch in progress started before that
+  setting: its log will fill in blocks, then completely at the end.
+- **Observed throughput**: rows 4, 5 and 6 → 59.5 s, 30.7 s and 64.0 s. Revised estimate for
+  the 207 remaining: **2 h 30 to 3 h 30**, hence an end between 23:40 UTC and 00:40 UTC.
+  `plan.md` is up to date; the reference date remains that of the launch (2026-11-30 UTC).
+- **Monitoring recommended**: `wc -l data/derived/extractions_raw.jsonl` (should go from 6 to
+  212), and not `tail` of the log, empty intermittently.
+- **No intervention on the process.** `data/raw/` intact.
 
-## 2026-12-01 — Fin du lancement complet : 211 textes sur 212
+## 2026-12-01 — End of the full launch: 211 texts out of 212
 
-- **Exécution terminée le 2026-11-30 à 23:22:45 UTC**, soit **132,8 min** (≈ 38 s par
-  texte). Bilan affiché par le script : `206 réussi(s), 1 échec(s)`, plus les 5 textes
-  déjà faits avant le lancement → **211 `row_id` réussis sur 212**.
-- **Journal** : 215 lignes = 211 `ok` + 4 `parse_error` (1 pour le row 55, 3 pour le
-  row 160). Un seul digest, une seule version d'Ollama, un seul hash de prompt sur
-  l'ensemble des lignes.
-- **Row 55** : tentative 1 vide (`eval_count = 400`, `done_reason = length`), tentative 2
-  réussie. Aucune donnée perdue : c'est le rôle des 3 tentatives.
-- **Row 160 : non extrait, cause identifiée.** Le texte cite **trois** codes EC
-  (`3.1.3.86`, `3.1.3.56`, `3.1.3.36`) et un nom long ; les 3 tentatives atteignent
-  `eval_count = 400` avec `done_reason = length`, donc un **JSON tronqué**
-  (`json_absent`). Le plafond de 400 jetons est trop bas pour ce texte.
-- **Row 165, cas à connaître** : le texte écrit **EC 2.7.11.1** alors que le label est
-  **EC2.7.11.26**. Le modèle a recopié `2.7.11.1`, c'est-à-dire **ce qui est écrit**, pas
-  le label. Ce n'est **pas** une invention : le texte nomme un autre code. Ce sera compté
-  comme erreur à la comparaison, à juste titre, mais il faudra le dire.
-- **16 des 17 textes sans code explicite** ont reçu `non trouvé` ; le 17e est le row 165
-  ci-dessus (code différent réellement écrit). **Aucun code inventé** : le critère n° 4
-  du plan n'est pas déclenché.
-- **Row 40** : `nom_enzyme = non trouvé`, ce qui est **correct** (nom seulement
-  hypothétique, décision d'annotation confirmée).
-- **15 lignes** portent `multi_label_detecte` ; **0** `parse_ok = False` parmi les 211.
-- Classes extraites : 1=24, 2=76, 3=57, 4=6, 5=15, 6=15, 7=2, vide=16.
-- Latences : min 19 s, médiane 35 s, max 111 s.
-- **Script** : ajout de `--num-predict` (défaut 400, à n'augmenter que pour un texte
-  bloqué, avec consigne écrite) et journalisation de `thinking_chars`.
-- **`plan.md`** : exception documentée pour un texte bloqué, réserve sur `think=false`
-  (1 tentative sur 215 avec 400 jetons générés et réponse vide), durée réelle consignée.
-- **Données enregistrées** : `data/derived/extractions_raw.jsonl` (215 lignes),
-  `data/derived/extractions.csv` (211 lignes). **Il manque le row 160** : une requête
-  unique avec `--num-predict 1000` est proposée, en attente d'accord explicite.
-- **Aucun appel au modèle effectué par l'agent dans cette étape.** `data/raw/` intact.
+- **Run finished on 2026-11-30 at 23:22:45 UTC**, i.e. **132.8 min** (≈ 38 s per text). Summary
+  displayed by the script: `206 succeeded, 1 failed`, plus the 5 texts already done before the
+  launch → **211 `row_id` succeeded out of 212**.
+- **Log**: 215 lines = 211 `ok` + 4 `parse_error` (1 for row 55, 3 for row 160). One single
+  digest, one single Ollama version, one single prompt hash across all lines.
+- **Row 55**: attempt 1 empty (`eval_count = 400`, `done_reason = length`), attempt 2
+  successful. No data lost: that is the role of the 3 attempts.
+- **Row 160: not extracted, cause identified.** The text cites **three** EC codes
+  (`3.1.3.86`, `3.1.3.56`, `3.1.3.36`) and a long name; the 3 attempts reach
+  `eval_count = 400` with `done_reason = length`, hence a **truncated JSON** (`json_absent`).
+  The 400-token cap is too low for this text.
+- **Row 165, a case to know**: the text writes **EC 2.7.11.1** whereas the label is
+  **EC2.7.11.26**. The model copied `2.7.11.1`, that is, **what is written**, not the label.
+  This is **not** an invention: the text names another code. It will be counted as an error at
+  the comparison, rightly, but it must be said.
+- **16 of the 17 texts without an explicit code** received `non trouvé`; the 17th is row 165
+  above (a different code genuinely written). **No invented code**: criterion 4 of the plan is
+  not triggered.
+- **Row 40**: `nom_enzyme = non trouvé`, which is **correct** (name only hypothetical,
+  annotation decision confirmed).
+- **15 lines** carry `multi_label_detecte`; **0** `parse_ok = False` among the 211.
+- Extracted classes: 1=24, 2=76, 3=57, 4=6, 5=15, 6=15, 7=2, empty=16.
+- Latencies: min 19 s, median 35 s, max 111 s.
+- **Script**: addition of `--num-predict` (default 400, to be raised only for a blocked text,
+  with a written instruction) and logging of `thinking_chars`.
+- **`plan.md`**: documented exception for a blocked text, reservation on `think=false`
+  (1 attempt out of 215 with 400 tokens generated and an empty answer), real duration
+  recorded.
+- **Data recorded**: `data/derived/extractions_raw.jsonl` (215 lines),
+  `data/derived/extractions.csv` (211 lines). **Row 160 is missing**: a single request with
+  `--num-predict 1000` is proposed, pending explicit agreement.
+- **No model call made by the agent in this step.** `data/raw/` intact.
 
-## 2026-12-01 — Row 160 récupéré : 212 textes sur 212
+## 2026-12-01 — Row 160 recovered: 212 texts out of 212
 
-- **Commande approuvée et exécutée** :
+- **Command approved and run**:
   `caffeinate -i uv run python src/02_extract.py --execute --rows 160 --num-predict 1000`.
-- **Résultat** : tentative 1 `ok`, **87,8 s**, `eval_count = 405`,
-  `done_reason = stop`, JSON **complet**.
-- **Extrait** : `code_ec = 3.1.3.86` (le premier des trois cités),
-  `classe_ec = 3`, `nom_enzyme = INPP5D (Inositol polyphosphate-5-phosphatase D)`,
-  `type_preuve = autre`, `multi_label_detecte = true`.
-- **Réserves confirmées sur `think: false`** : Ollama a retourné **1022 caractères** dans
-  le champ `thinking` pour cet appel, malgré `think = false`. Le raisonnement n'est donc
-  **pas** totalement désactivé, seulement réduit. C'est consigné dans `plan.md` et devra
-  être dit dans le compte-rendu (variance, pas biais connu).
-- **Nuance de comparaison, row 160** : le label est `EC3.1.3.36,EC3.1.3.86`, donc la
-  classe vraie est le **premier** code, `3.1.3.36` ; le modèle a retenu `3.1.3.86`, que
-  le texte présente comme « Primary EC number ». Conséquence : `code_ec` **faux** face au
-  label, `classe_ec` **juste**. À traiter explicitement dans `03_score.py` (même logique
-  que le row 165).
-- **État final** : **212 `row_id` réussis sur 212**, `extractions.csv` **212 lignes**
-  (`row_id` 1 à 212 dans l'ordre), 0 manquant.
-- Coût total : 133 min environ pour le lancement complet, plus 1,5 min pour le row 160.
+- **Result**: attempt 1 `ok`, **87.8 s**, `eval_count = 405`, `done_reason = stop`, JSON
+  **complete**.
+- **Extract**: `code_ec = 3.1.3.86` (the first of the three cited), `classe_ec = 3`,
+  `nom_enzyme = INPP5D (Inositol polyphosphate-5-phosphatase D)`, `type_preuve = autre`,
+  `multi_label_detecte = true`.
+- **Reservations confirmed on `think: false`**: Ollama returned **1022 characters** in the
+  `thinking` field for this call, despite `think = false`. Reasoning is therefore **not**
+  fully disabled, only reduced. This is recorded in `plan.md` and must be said in the
+  write-up (variance, not a known bias).
+- **Comparison nuance, row 160**: the label is `EC3.1.3.36,EC3.1.3.86`, so the true class is
+  the **first** code, `3.1.3.36`; the model retained `3.1.3.86`, which the text presents as
+  "Primary EC number". Consequence: `code_ec` **wrong** against the label, `classe_ec`
+  **right**. To be handled explicitly in `03_score.py` (same logic as row 165).
+- **Final state**: **212 `row_id` succeeded out of 212**, `extractions.csv` **212 lines**
+  (`row_id` 1 to 212 in order), 0 missing.
+- Total cost: about 133 min for the full launch, plus 1.5 min for row 160.
 
-## 2026-12-01 — Brief du professeur, mise à jour des documents, `03_score.py`
+## 2026-12-01 — Professor's brief, document updates, `03_score.py`
 
-### Lecture du brief (accès hors dossier)
+### Reading the brief (access outside the folder)
 
-- L'utilisatrice a de nouveau fourni le brief du cours : fichier
-  `/Users/valentina/Downloads/Individual-AI-Project-Brief 1 (3).pdf`, puis le **texte
-  intégral collé dans la conversation**. Le PDF n'a pas pu être lu par l'agent (modèle
-  sans support PDF, aucun outil PDF installé, polices compressées) : l'extraction locale
-  n'a rendu que 191 caractères de ponctuation. **Accès hors dossier consigné ici**,
-  conformément à `AGENTS.md` ; aucun autre fichier des Downloads n'a été ouvert.
-- Contenu retenu : trois axes notés (**Analysis 50 %**, **Reflection 30 %**,
-  **Verification 20 %**), deadline au **6 décembre 2026**, aucun format ni nombre de
-  pages imposé, sorties de séance **non notées**.
+- The user again provided the course brief: file
+  `/Users/valentina/Downloads/Individual-AI-Project-Brief 1 (3).pdf`, then the **full text
+  pasted into the conversation**. The PDF could not be read by the agent (model without PDF
+  support, no PDF tool installed, compressed fonts): the local extraction returned only 191
+  characters of punctuation. **Access outside the folder logged here**, in accordance with
+  `AGENTS.md`; no other file in Downloads was opened.
+- Content retained: three graded axes (**Analysis 50 %**, **Reflection 30 %**, **Verification
+  20 %**), deadline **6 December 2026**, no imposed format or page count, session outputs
+  **not graded**.
 
-### Décisions de l'utilisatrice (2026-12-01)
+### User decisions (2026-12-01)
 
-1. Nombre principal : **exactitude du code EC à 4 niveaux**.
-2. IC : Wilson par proportion, **bootstrap stratifié à 10 000 tirages** (graine 42).
-3. Multi-label : comparaison au **premier code** uniquement ; la sensibilité « n'importe
-   quel code » reste un contrôle secondaire.
-4. Rapport final : **en anglais**.
-5. Deadline : 6 décembre, rendu visé au plus tôt.
-6. Session fraîche : **GLM-5.3-Flash Free**, choisi pour la fiabilité plutôt que la
-   vitesse (à faire plus tard, non noté).
+1. Headline number: **accuracy of the 4-level EC code**.
+2. CI: Wilson per proportion, **stratified bootstrap with 10 000 draws** (seed 42).
+3. Multi-label: comparison with the **first code** only; the "any code" sensitivity remains a
+   secondary check.
+4. Final write-up: **in English**.
+5. Deadline: 6 December, submission as early as possible.
+6. Fresh session: **GLM-5.3-Flash Free**, chosen for reliability rather than speed (to be
+   done later, not graded).
 
-### Mises à jour des documents
+### Document updates
 
-- **`plan.md`** : nouvelle section « Projet final : ce qui est noté » (poids, deadline,
-  langue, livrables, sorties non notées, modèles autorisés, idée 3 du brief) ;
-  étape 3 (`03_score.py`) **détaillée** (premier code, Wilson, bootstrap, repondération,
-  trois fichiers de sortie, signalement des groupes < 10, désaccords texte/label) ;
-  bootstrap passé de 1 000 à **10 000** tirages aux deux endroits (décision du jour).
-- **`AGENTS.md`** : deux règles ajoutées — le rapport final est en anglais, dans l'ordre
-  Analysis → Verification → Reflection, avec les poids du brief ; chaque erreur de
-  `mistakes.md` doit dire **ce qui a mal tourné, comment on l'a trouvé, pourquoi, et ce
-  que cela implique**.
-- **`data/README.md`** : état de l'extraction mis à jour (212/212, exception row 160).
+- **`plan.md`**: new section "Final project: what is graded" (weights, deadline, language,
+  hand-ins, non-graded outputs, allowed models, idea 3 of the brief); step 3 (`03_score.py`)
+  **detailed** (first code, Wilson, bootstrap, reweighting, three output files, flagging of
+  groups < 10, text/label disagreements); bootstrap moved from 1 000 to **10 000** draws in
+  both places (decision of the day).
+- **`AGENTS.md`**: two rules added — the final write-up is in English, in the order
+  Analysis → Verification → Reflection, with the weights of the brief; every mistake in
+  `mistakes.md` must state **what went wrong, how it was found, why, and what it implies**.
+- **`data/README.md`**: extraction state updated (212/212, row 160 exception).
 
-### `src/03_score.py` — écrit et exécuté (aucun appel au modèle)
+### `src/03_score.py` — written and run (no model call)
 
-- Lit `data/raw/FunctionEC_212.json` (lecture seule), `extractions.csv` et
-  `manual_annotation_200.csv` (uniquement pour définir l'échantillon de 200).
-- **Contrôles imprimés** : 212 enregistrements lus, 212 extractions, 0 manquant,
-  **0 ligne supprimée**, 200 `row_id` annotés.
-- **Résultat principal** : code EC à 4 niveaux **184/212 = 86,8 %**
-  [81,6 ; 90,7]. Classe EC : **195/212 = 92,0 %** [87,5 ; 94,9].
-- **Par `code_explicite`** : avec code **184/195 = 94,4 %** ; sans code **0/17**.
-  Classe : 194/195 = 99,5 % contre 1/17 = 5,9 %.
-- **Multi-label** : code **5/13 = 38,5 %** contre 89,9 % pour les non multi-label.
-  Classe : 92,3 % contre 92,0 % (pas de différence).
-- **Par classe réelle** (code) : 1 = 96,0 % (24/25), 2 = 87,8 % (72/82),
-  3 = **76,9 %** (50/65, le plus bas), 4 = 85,7 % (6/7), 5 = **100 %** (15/15),
-  6 = **100 %** (15/15), 7 = 66,7 % (2/3). Classes 4 et 7 (< 10) signalées.
-  **Les 100 % des classes 5 et 6 sont signalés comme inhabituels** : à vérifier avant
-  d'en tirer quoi que ce soit.
-- **Repondération (contrôle)** : 0,9198 × 0,9454 + 0,0802 × 0,0000 = **86,95 %**
-  [83,9 ; 89,5], très proche du taux direct de 86,8 % : la stratification ne change pas
-  la conclusion.
-- **« non trouvé »** : code 16/212 = 7,5 % (16/17 des sans-code) ; nom 1/212 = 0,5 %
+- Reads `data/raw/FunctionEC_212.json` (read-only), `extractions.csv` and
+  `manual_annotation_200.csv` (only to define the sample of 200).
+- **Checks printed**: 212 records read, 212 extractions, 0 missing, **0 row deleted**, 200
+  `row_id` annotated.
+- **Main result**: 4-level EC code **184/212 = 86.8 %** [81.6 ; 90.7]. EC class:
+  **195/212 = 92.0 %** [87.5 ; 94.9].
+- **By `code_explicite`**: with a code **184/195 = 94.4 %**; without a code **0/17**. Class:
+  194/195 = 99.5 % against 1/17 = 5.9 %.
+- **Multi-label**: code **5/13 = 38.5 %** against 89.9 % for non multi-label. Class: 92.3 %
+  against 92.0 % (no difference).
+- **By true class** (code): 1 = 96.0 % (24/25), 2 = 87.8 % (72/82), 3 = **76.9 %** (50/65,
+  the lowest), 4 = 85.7 % (6/7), 5 = **100 %** (15/15), 6 = **100 %** (15/15), 7 = 66.7 %
+  (2/3). Classes 4 and 7 (< 10) flagged. **The 100 % of classes 5 and 6 are flagged as
+  unusual**: to be checked before drawing anything from them.
+- **Reweighting (check)**: 0.9198 × 0.9454 + 0.0802 × 0.0000 = **86.95 %** [83.9 ; 89.5], very
+  close to the direct rate of 86.8 %: the stratification does not change the conclusion.
+- **"non trouvé"**: code 16/212 = 7.5 % (16/17 of those without a code); name 1/212 = 0.5 %
   (row 40, correct).
-- **Codes inventés** : **0/212** — le critère 4 de « ce qui me contredirait » n'est
-  **pas** déclenché.
-- **Désaccords texte/label** : **12** lignes, dont **6 multi-label** (le modèle a choisi
-  un autre code **présent dans le label** : rows 17, 76, 94, 110, 160, 208) et **6 vrais
-  désaccords** (rows 57, 85, 125, 134, 135, 165). Tous comptés en **erreur** face au
-  `label` ; aucun n'est une invention.
-- **Comparaisons** (`03_comparisons.csv`) : écart explicite oui−non = **+94,4 pts**
-  [75,5 ; 96,8] pour le code ; multi-label oui−non = **−51,5 pts** [−72,5 ; −25,0] ;
-  code − classe (apparié) = **−5,2 pts** [−8,5 ; −2,4], McNemar exact p = 0,00098
-  (0 cas code juste/classe fausse, 11 cas classe juste/code faux).
-- **Vérification indépendante** : recalcul à part, code différent, sans importer le
-  script → **184/212** et **195/212** identiques ; 28 erreurs de code listées une à une
-  (16 « non trouvé » + 12 désaccords), 17 erreurs de classe (16 « non trouvé » +
-  row 135, 2.4.99.28 contre 3.4.16.4).
-- **Choix fait sans demander** (à valider) : ajout de la comparaison appariée
-  code − classe (bootstrap + McNemar) et de la comparaison multi-label dans
-  `03_comparisons.csv` ; ce sont des comparaisons d'exactitude avec IC, dans l'esprit de
-  l'étape 3, mais elles ne sont pas listées mot pour mot dans `plan.md`.
-- Fichiers écrits : `results/03_accuracy.csv` (32 lignes),
-  `results/03_comparisons.csv` (5 lignes),
-  `results/03_text_label_disagreements.csv` (12 lignes).
-- **Aucun appel au modèle. `data/raw/` intact.**
+- **Invented codes**: **0/212** — criterion 4 of "what would prove me wrong" is **not**
+  triggered.
+- **Text/label disagreements**: **12** rows, including **6 multi-label** (the model chose
+  another code **present in the label**: rows 17, 76, 94, 110, 160, 208) and **6 genuine
+  disagreements** (rows 57, 85, 125, 134, 135, 165). All counted as **errors** against the
+  `label`; none is an invention.
+- **Comparisons** (`03_comparisons.csv`): explicit yes−no gap = **+94.4 pts** [75.5 ; 96.8]
+  for the code; multi-label yes−no = **−51.5 pts** [−72.5 ; −25.0]; code − class (paired) =
+  **−5.2 pts** [−8.5 ; −2.4], exact McNemar p = 0.00098 (0 cases code right/class wrong, 11
+  cases class right/code wrong).
+- **Independent check**: separate recomputation, different code, without importing the
+  script → **184/212** and **195/212** identical; 28 code errors listed one by one (16 "non
+  trouvé" + 12 disagreements), 17 class errors (16 "non trouvé" + row 135, 2.4.99.28 against
+  3.4.16.4).
+- **Choice made without asking** (to be validated): addition of the paired comparison
+  code − class (bootstrap + McNemar) and of the multi-label comparison in
+  `03_comparisons.csv`; these are accuracy comparisons with CIs, in the spirit of step 3, but
+  they are not listed word for word in `plan.md`.
+- Files written: `results/03_accuracy.csv` (32 rows), `results/03_comparisons.csv` (5 rows),
+  `results/03_text_label_disagreements.csv` (12 rows).
+- **No model call. `data/raw/` intact.**
 
-## 2026-12-01 (suite) — `04_errors`, `02b`, `11_interpreting`, `12_ceiling`, `13_figures`
+## 2026-12-01 (continued) — `04_errors`, `02b`, `11_interpreting`, `12_ceiling`, `13_figures`
 
-### `04_errors.py` — erreurs structurées ?
+### `04_errors.py` — structured errors?
 
-- 28 erreurs de code sur 212. **Le modèle prévu par le plan n'est pas estimable** :
-  `code_explicite = non` donne **17 erreurs sur 17** → **séparation parfaite**. Le script
-  le détecte (`status = separation`) et le dit ; il n'affiche pas un coefficient
-  artificiellement énorme comme s'il était valide.
-- Même sans `code_explicite`, le modèle avec les 6 indicatrices de classe **ne converge
-  pas** (classes 5 et 6 sans aucune erreur → séparation quasi complète). Consigné.
-- **Modèle retenu** (`log longueur` + `multi_label`) : **AUC 0,809**, pseudo-R² 0,206,
-  28 événements, 9,3 événements par paramètre. Longueur : OR **8,46** par unité de log
-  [2,62 ; 27,3], p = 0,00035. Multi-label : OR **15,6** [4,0 ; 60,1], p = 7,1e-05.
-- Avec « classe 3 » en plus : OR 2,44 [0,97 ; 6,13], p = 0,057, AUC 0,815.
-- **Tests exacts** (`04_tests_exacts.csv`) : multi-label OR 14,3 (p = 2,9e-05) ;
-  classe 3 OR 3,1 (p = 0,0076) ; longueur > médiane OR 4,4 (p = 0,0019) ;
-  ambiguïté OR 6,7 (p = 0,00019) ; classe 1 OR 0,25 (p = 0,21).
-- **Choix faits sans demander** : (a) modèle de secours sans `code_explicite` ;
-  (b) modèle final longueur + multi-label ; (c) ajout d'une indicatrice « classe 3 » ;
-  (d) fichier `04_tests_exacts.csv` et tests de Fisher (le plan les autorise en cas de
-  peu d'événements, section « Puissance et limites ») ; (e) test sur `ambiguite`, non
-  prévu à l'étape 4. Tous sont signalés dans la colonne `note`.
+- 28 code errors out of 212. **The model planned by `plan.md` is not estimable**:
+  `code_explicite = non` gives **17 errors out of 17** → **perfect separation**. The script
+  detects it (`status = separation`) and says so; it does not display an artificially huge
+  coefficient as if it were valid.
+- Even without `code_explicite`, the model with the 6 class dummies **does not converge**
+  (classes 5 and 6 with no error at all → almost complete separation). Recorded.
+- **Model retained** (`log length` + `multi_label`): **AUC 0.809**, pseudo-R² 0.206, 28
+  events, 9.3 events per parameter. Length: OR **8.46** per log unit [2.62 ; 27.3],
+  p = 0.00035. Multi-label: OR **15.6** [4.0 ; 60.1], p = 7.1e-05.
+- With "class 3" added: OR 2.44 [0.97 ; 6.13], p = 0.057, AUC 0.815.
+- **Exact tests** (`04_tests_exacts.csv`): multi-label OR 14.3 (p = 2.9e-05); class 3 OR 3.1
+  (p = 0.0076); length > median OR 4.4 (p = 0.0019); ambiguity OR 6.7 (p = 0.00019); class 1
+  OR 0.25 (p = 0.21).
+- **Choices made without asking**: (a) fallback model without `code_explicite`; (b) final
+  model length + multi-label; (c) addition of a "class 3" dummy; (d) file
+  `04_tests_exacts.csv` and Fisher tests (the plan allows them for few events, section "Power
+  and limits"); (e) test on `ambiguite`, not planned at step 4. All are flagged in the `note`
+  column.
 
-### `02b_extraction_summary.py` — chiffres de l'extraction
+### `02b_extraction_summary.py` — extraction figures
 
-- 216 tentatives, 212 `ok`, 4 `parse_error`, **212/212 `row_id`**, 1 seule ligne avec
-  `num_predict = 1000` (row 160), 1 seul modèle / digest / version / hash de prompt.
-- Latences : min 18,9 s, médiane 34,7 s, max 110,6 s, moyenne 37,8 s.
-- `thinking_chars` n'existe que sur **1 ligne** (row 160, 1022 caractères) : le champ a
-  été ajouté au script le 2026-12-01, les 215 tentatives antérieures ne le portent pas.
-  Le script le dit au lieu de laisser croire que tout a été vérifié.
+- 216 attempts, 212 `ok`, 4 `parse_error`, **212/212 `row_id`**, a single line with
+  `num_predict = 1000` (row 160), a single model / digest / version / prompt hash.
+- Latencies: min 18.9 s, median 34.7 s, max 110.6 s, mean 37.8 s.
+- `thinking_chars` exists on **1 line** only (row 160, 1022 characters): the field was added
+  to the script on 2026-12-01, the 215 earlier attempts do not carry it. The script says so
+  instead of letting one believe everything was checked.
 
-### `11_interpreting.py` — copier vs interpréter
+### `11_interpreting.py` — copy vs interpret
 
-- **Comparaison des noms** : règle du plan appliquée strictement, avec une décision
-  d'implémentation à valider : le nom du modèle doit **contenir tous les mots** du nom de
-  référence (ordre libre), après retrait des parenthèses, des gloques « also known as » et
-  des qualificatifs « from … ». Conséquence : un nom **plus vague** est incorrect
-  (`kinase` ≠ `histidine kinase`), un nom plus précis ou suivi d'un identifiant reste
-  correct. Les 28 noms jugés incorrects ont été relus un par un.
-- Sur les 200 textes : **code 173/200**, **nom 172/200**, **type_preuve 104/200 (52,0 %)**,
-  5 catégories 105/200 (52,5 %).
-- Repondéré : code **86,95 %**, nom **85,93 %**, type_preuve **52,06 %**.
-- **Le nom n'est pas moins fiable que le code** : écart +0,5 point [−6,5 ; +7,5],
-  McNemar p = 1. La théorie 3 est donc **fausse pour le nom** et **vraie pour le type de
-  preuve** (+34,5 points, p = 1,9e-14).
-- **Le type de preuve est le point Faible** : sur les **90** textes annotés « aucune »,
-  le modèle n'en trouve aucune dans **18** seulement ; il répond « alignement » 26 fois,
-  « autre » 21 fois, « domaine » 16 fois. Il **fabrique une preuve** là où l'annotatrice
-  n'en voit pas.
-- Cas vérifié à la main : **row 18**, texte de 1160 caractères qui décrit une réaction
-  chimique sans aucun alignement ; le modèle répond `alignement`. L'annotation « aucune »
-  est la bonne.
-- Groupes < 10 : `motif` (9) et `site_actif` (3) signalés.
-- **Choix faits sans demander** : fichier `11_comparisons.csv` (différences appariées) et
-  `11_type_preuve_confusion.csv` (matrice de confusion), utiles à l'interprétation.
+- **Name comparison**: the rule of the plan applied strictly, with an implementation decision
+  to validate: the model name must **contain all the words** of the reference name (any
+  order), after removing parentheses, the "also known as" glosses and the "from …"
+  qualifiers. Consequence: a **vaguer** name is incorrect (`kinase` ≠ `histidine kinase`); a
+  more precise name or one followed by an identifier remains correct. The 28 names judged
+  incorrect were read one by one.
+- On the 200 texts: **code 173/200**, **name 172/200**, **type_preuve 104/200 (52.0 %)**, 5
+  categories 105/200 (52.5 %).
+- Reweighted: code **86.95 %**, name **85.93 %**, type_preuve **52.06 %**.
+- **The name is not less reliable than the code**: gap +0.5 point [−6.5 ; +7.5], McNemar
+  p = 1. Theory 3 is therefore **false for the name** and **true for the evidence type**
+  (+34.5 points, p = 1.9e-14).
+- **The evidence type is the weak point**: on the **90** texts annotated "aucune", the model
+  finds none in **18** only; it answers "alignement" 26 times, "autre" 21 times, "domaine" 16
+  times. It **fabricates evidence** where the annotator sees none.
+- Case checked by hand: **row 18**, a text of 1160 characters describing a chemical reaction
+  with no alignment at all; the model answers `alignement`. The annotation "aucune" is the
+  right one.
+- Groups < 10: `motif` (9) and `site_actif` (3) flagged.
+- **Choices made without asking**: file `11_comparisons.csv` (paired differences) and
+  `11_type_preuve_confusion.csv` (confusion matrix), useful for the interpretation.
 
-### `12_ceiling.py` — plafond
+### `12_ceiling.py` — ceiling
 
-- 17 textes sans code : **0 code correct**, **16 « non trouvé »**, 1 autre code réellement
-  écrit (row 165), **0 invention**. Le point 4 de « ce qui me contredirait » n'est **pas**
-  déclenché.
-- Référence : 184/195 = 94,4 % quand le code est écrit.
+- 17 texts without a code: **0 correct code**, **16 "non trouvé"**, 1 other code genuinely
+  written (row 165), **0 invention**. Point 4 of "what would prove me wrong" is **not**
+  triggered.
+- Reference: 184/195 = 94.4 % when the code is written.
 
 ### `13_figures.py` — figures
 
-- 4 PNG dans `results/` (groupe, classe, copier/interpréter, longueur) + les nombres
-  tracés dans `results/13_figure_data.csv`.
-- Taux d'erreur par quintile de longueur : 4,8 % → 4,7 % → 14,3 % → 16,3 % → 26,2 %.
-  La relation n'est pas monotone au début, elle l'est ensuite.
-- **Aucun appel au modèle. `data/raw/` intact.**
+- 4 PNG in `results/` (group, class, copy/interpret, length) + the plotted numbers in
+  `results/13_figure_data.csv`.
+- Error rate by length quintile: 4.8 % → 4.7 % → 14.3 % → 16.3 % → 26.2 %. The relation is
+  not monotone at the start, it is afterwards.
+- **No model call. `data/raw/` intact.**
 
-## 2026-12-01 (fin) — `report.md`, relecture des chiffres, corrections
+## 2026-12-01 (end) — `analysis.md` (then `report.md`), figure-by-figure reread, corrections
 
-### `report.md` — écrit en anglais
+### `analysis.md` — written in English
 
-Structure **Analysis → Verification → Reflection** (50 / 20 / 30), comme demandé par le
-brief. Chaque tableau nomme le fichier de `results/` et le script qui l'a produit.
-Sections : résumé (5 points), question et design, analyse en 9 sous-sections (extraction,
-nombre principal, sélection entre codes, explicitation, multi-label/longueur/ambiguïté,
-copier vs interpréter, classes EC, plafond, ce que les chiffres ne disent pas),
-vérification, réflexion, limites, reproduction.
+Structure **Analysis → Verification → Reflection** (50 / 20 / 30), as the brief asks. Every
+table names the `results/` file and the script that produced it. Sections: summary (5
+points), question and design, analysis in 9 subsections (extraction, headline number,
+selection among codes, explicitness, multi-label/length/ambiguity, copy vs interpret, EC
+classes, ceiling, what the numbers do not say), verification, reflection, limits,
+reproduction.
 
-### Relecture chiffre par chiffre (tous relus contre `results/`)
+### Reread figure by figure (all checked against `results/`)
 
-- Vérifiés et **exacts** : 184/212 [81,6 ; 90,7] ; 195/212 ; −5,2 pts [−8,5 ; −2,4]
-  p = 0,00098 ; 194/18 → 94,8 % / 0 % ; 172/24 → 98,8 % / 58,3 % ; multi-label
-  13/5 (38,5 %) contre 199/179 (89,9 %) ; Fisher OR 14,3 p = 2,9e-05 ; longueur OR 4,4
-  p = 0,0019 ; ambiguïté OR 6,7 p = 0,00019 ; quintiles 4,8 / 4,7 / 14,3 / 16,3 / 26,2 % ;
-  code 173/200, nom 172/200, type_preuve 104/200 ; comparaisons appariées +0,5 / +34,5 /
-  +34,0 pts ; matrices de confusion ; 0/17 au plafond ; 6 désaccords texte/label = 2,8 pts.
-- **Trois erreurs trouvées et corrigées** :
-  1. l'IC du multi-label dans le tableau de régression était recopié d'un autre modèle :
-     `[4,6 ; 89,4]` → **`[5,4 ; 76,5]`** (exp des bornes log-odds 1,6845 et 4,3377) ;
-     l'OR du résumé passe de 15,6 (modèle avec classe 3) à **20,3** (modèle retenu).
-  2. « the run took about 133 minutes » : 133,6 min est le **temps modèle cumulé**, pas la
-     durée écoulée (≈ 10 h entre le premier et le dernier appel). Les deux sont maintenant
-     écrits, avec la source.
-  3. « slightly lower » pour les noms sur les textes avec code : 84,7 % contre 94,5 %
-     n'est pas « légèrement » plus bas. Corrigé.
-- **Corrigé aussi** : « 216 attempts : 4 failed on JSON truncation » → 4 échecs de parsing
-  (1 réponse vide row 55, 3 JSON tronqués row 160), et « 17 texts that do not contain the
-  reference code » → « contain none of the label's codes » (17 = aucun code du label ;
-  18 = premier code absent).
-- **Mesure ajoutée** : la première version du comparateur de noms donnait **91/200
-  (45,5 %)** au lieu de 172/200 (86,0 %), soit **40 points** de sous-estimation, pas 20.
-  Recalculé en réimplémentant l'ancienne règle sur les mêmes fichiers ; le chiffre est
-  maintenant dans `mistakes.md` (entrée 12) et dans la réflexion du rapport.
-- **Sources ajoutées** aux tableaux 2.4 et 2.7, et aux lignes 1–2 du tableau 2.5.
+- Checked and **exact**: 184/212 [81.6 ; 90.7]; 195/212; −5.2 pts [−8.5 ; −2.4] p = 0.00098;
+  194/18 → 94.8 % / 0 %; 172/24 → 98.8 % / 58.3 %; multi-label 13/5 (38.5 %) against 199/179
+  (89.9 %); Fisher OR 14.3 p = 2.9e-05; length OR 4.4 p = 0.0019; ambiguity OR 6.7
+  p = 0.00019; quintiles 4.8 / 4.7 / 14.3 / 16.3 / 26.2 %; code 173/200, name 172/200,
+  type_preuve 104/200; paired comparisons +0.5 / +34.5 / +34.0 pts; confusion matrices; 0/17
+  at the ceiling; 6 text/label disagreements = 2.8 pts.
+- **Three errors found and corrected**:
+  1. the multi-label CI in the regression table had been copied from another model:
+     `[4.6 ; 89.4]` → **`[5.4 ; 76.5]`** (exp of the log-odds bounds 1.6845 and 4.3377); the
+     OR in the summary goes from 15.6 (model with class 3) to **20.3** (model retained).
+  2. "the run took about 133 minutes": 133.6 min is the **cumulative model time**, not the
+     elapsed time (≈ 10 h between the first and the last call). Both are now written, with
+     the source.
+  3. "slightly lower" for names on the texts with a code: 84.7 % against 94.5 % is not
+     "slightly" lower. Corrected.
+- **Also corrected**: "216 attempts: 4 failed on JSON truncation" → 4 parsing failures (1
+  empty answer row 55, 3 truncated JSON row 160), and "17 texts that do not contain the
+  reference code" → "contain none of the label's codes" (17 = no code of the label; 18 =
+  first code absent).
+- **Measure added**: the first version of the name comparator gave **91/200 (45.5 %)**
+  instead of 172/200 (86.0 %), i.e. **40 points** of understatement, not 20. Recomputed by
+  re-implementing the old rule on the same files; the figure is now in `mistakes.md` (entry
+  12) and in the reflection of the analysis.
+- **Sources added** to tables 2.4 and 2.7, and to rows 1–2 of table 2.5.
 
-### `plan.md` — décisions 24 à 28
+### `plan.md` — decisions 24 to 28
 
-Nombre principal (code à 4 niveaux, premier code, 212) ; règle d'implémentation des noms
-(containment) ; régression en séparation → modèle déclaré non estimable + modèle réduit +
-tests exacts ; liste des fichiers de résultats supplémentaires du 2026-12-01 ; rappel
-qu'aucune analyse causale, imputation ou suppression n'est faite.
+Headline number (4-level code, first code, 212); implementation rule for names (containment);
+regression in separation → model declared not estimable + reduced model + exact tests; list of
+the additional result files of 2026-12-01; reminder that no causal analysis, imputation or
+deletion is done.
 
-### Reproductibilité
+### Reproducibility
 
-Pipeline complet relancé sans appel au modèle, dans l'ordre : `02b`, `03`, `04`, `11`,
-`12`, `13`, `14`. **Aucun fichier de `results/` n'a changé** (git ne voit aucune
-modification) et `14_verify.py` repasse **15/15**. Les chiffres du rapport sont donc
-reproductibles à partir des données et du code.
+Full pipeline re-run with no model call, in order: `02b`, `03`, `04`, `11`, `12`, `13`, `14`.
+**No file in `results/` changed** (git sees no modification) and `14_verify.py` passes **15/15**
+again. The figures of the analysis are therefore reproducible from the data and the code.
 
-### Reste à faire (non bloquant)
+### Still to do (not blocking)
 
-- **Recalcul humain** du nombre principal depuis `results/14_headline_check_export.csv`
-  (Numbers : `COUNTIF(D2:D213;1)/212` → attendu 184/212) ; à consigner dans
-  `verification.md` §3 et ici.
-- Session fraîche avec GLM-5.3-Flash Free (sortie de séance, non notée).
+- **Human recount** of the headline number from `results/14_headline_check_export.csv`
+  (Numbers: `COUNTIF(D2:D213;1)/212` → expected 184/212); to be recorded in
+  `annexes/verification.md` §3 and here.
+- Fresh session with GLM-5.3-Flash Free (session output, not graded).
 
-## 2026-12-01 — Recalcul humain du nombre principal (fait)
+## 2026-12-01 — Human recount of the headline number (done)
 
-- L'utilisatrice a ouvert `results/14_headline_check_export.csv` dans Numbers et calculé
-  `COUNTIF(D2:D213;1)/212` sur la colonne `code_identique`.
-- **Résultat : 0,86792452830188 = 184/212**, identique à `results/03_accuracy.csv`.
-- C'est le seul contrôle qui n'exécute aucun code de l'agent. Il valide l'**arithmétique**
-  sur la colonne exportée, pas l'analyse des 212 sorties brutes ni la comparaison au
-  `label` (celles-ci restent couvertes par les contrôles 7, 8 et 13 de `14_verify.py`).
-- Consigné dans `verification.md` §3 et dans le tableau du rapport (§3) ; les deux phrases
-  « prepared and still to be done » ont été remplacées.
+- The user opened `results/14_headline_check_export.csv` in Numbers and computed
+  `COUNTIF(D2:D213;1)/212` on the `code_identique` column.
+- **Result: 0.86792452830188 = 184/212**, identical to `results/03_accuracy.csv`.
+- This is the only check that runs none of the agent's code. It validates the
+  **arithmetic** on the exported column, not the parsing of the 212 raw outputs nor the
+  comparison with the `label` (those remain covered by checks 7, 8 and 13 of
+  `14_verify.py`).
+- Recorded in `annexes/verification.md` §3 and in the table of §3 of the analysis; the two
+  sentences "prepared and still to be done" have been replaced.
 
-## 2026-12-01 — Deux rendus au lieu de trois (décision de l'utilisatrice)
+## 2026-12-01 — Two hand-ins instead of three (user decision)
 
-Le brief dit : « At the end you hand in two things: your analysis, and a record of where
-the agent went wrong and how you found out. » Trois fichiers avaient été préparés ; ils
-sont ramenés à **deux rendus**.
+The brief says: "At the end you hand in two things: your analysis, and a record of where the
+agent went wrong and how you found out." Three files had been prepared; they are reduced to
+**two hand-ins**.
 
-| Rendu | Fichier | Axes |
+| Hand-in | File | Axes |
 |---|---|---|
-| 1. L'analyse | `analysis.md` | Analysis 50 % + Verification 20 % (§3 + annexe A) |
-| 2. La trace des erreurs | `mistakes.md` | Reflection 30 % |
+| 1. The analysis | `analysis.md` | Analysis 50 % + Verification 20 % (§3 + Appendix A) |
+| 2. The record of errors | `mistakes.md` | Reflection 30 % |
 
-### Ce qui a changé
+### What changed
 
 - `report.md` → **`analysis.md`** (`git mv`).
-- `verification.md` → **`annexes/verification.md`**, avec un en-tête « copie de travail,
-  non rendue séparément ». L'utilisatrice a demandé d'en **garder une copie**.
-- **Annexe A** ajoutée à `analysis.md` : le journal de vérification complet (A.1 les 15
-  contrôles automatiques, A.2 les contrôles par lecture, A.3 les contrôles hors agent,
-  A.4 ce qui n'est pas vérifié, A.5 ce que la vérification a changé).
-- **§4 Reflection retirée** de `analysis.md` : elle dupliquait l'axe 30 %, qui est le
-  second rendu. Une phrase renvoie à `mistakes.md`. Les sections suivantes sont
-  renumérotées (Limitations §4, Reproduction §5).
-- `mistakes.md` : contenu inchangé, mais c'est désormais **le rendu 2** ; son résumé final
-  (quatre motifs récurrents + conséquence pratique) porte la réflexion.
-- `plan.md` : tableau des **deux rendus** à la place de l'ancienne liste de livrables ;
-  « Livrable 1 » pointe sur `analysis.md`, la vérification est sa §3 + annexe A.
-- `AGENTS.md` : la règle sur le rapport final est remplacée par la règle des **deux
-  rendus** (analysis.md + mistakes.md ; `annexes/` n'est pas rendu).
-- `annexes/defence_sheet.md` : note de travail pour l'utilisatrice — 12 affirmations à
-  pouvoir défendre (source, ce qui les contredirait), questions probables, passages qui
-  sont de l'interprétation et non des faits, décision sur la déclaration d'usage de l'IA,
-  contrôles avant envoi. **Non rendue.**
+- `verification.md` → **`annexes/verification.md`**, with a header "working copy, not
+  submitted separately". The user asked to **keep a copy**.
+- **Appendix A** added to `analysis.md`: the full verification log (A.1 the 15 automated
+  checks, A.2 the checks by reading, A.3 the checks outside the agent, A.4 what is not
+  verified, A.5 what verification changed).
+- **§4 Reflection removed** from `analysis.md`: it duplicated the 30 % axis, which is the
+  second hand-in. One sentence points to `mistakes.md`. The following sections are renumbered
+  (Limitations §4, Reproduction §5).
+- `mistakes.md`: content unchanged, but it is now **hand-in 2**; its closing summary (four
+  recurring patterns + practical consequence) carries the reflection.
+- `plan.md`: table of the **two hand-ins** in place of the old list of deliverables;
+  "Deliverable 1" points to `analysis.md`, verification is its §3 + Appendix A.
+- `AGENTS.md`: the rule on the final write-up is replaced by the rule of the **two hand-ins**
+  (analysis.md + mistakes.md; `annexes/` is not submitted).
+- `annexes/defence_sheet.md`: working note for the user — 12 claims to be able to defend
+  (source, what would contradict them), likely questions, passages that are interpretation
+  and not fact, decision on the AI-use declaration, checks before sending. **Not submitted.**
 
-### Aucun chiffre modifié
+### No figure modified
 
-Aucune analyse, aucun appel au modèle, aucune ligne de `results/` touchée. Contrôles
-relancés : `14_verify.py` 15/15, `data/raw/` intact.
+No analysis, no model call, no line of `results/` touched. Checks re-run: `14_verify.py`
+15/15, `data/raw/` intact.
 
-### Liste d'envoi
+### Submission list
 
-1. `analysis.md` (analyse + vérification).
-2. `mistakes.md` (trace des erreurs).
+1. `analysis.md` (analysis + verification).
+2. `mistakes.md` (record of errors).
 
-Ne pas rendre : `annexes/`, `journal.md`, `plan.md`, `codebook.md`, `src/`, `data/`,
-`results/`. Deadline : **6 décembre 2026**.
+Not submitted: `annexes/`, `journal.md`, `plan.md`, `codebook.md`, `src/`, `data/`,
+`results/`. Deadline: **6 December 2026**.
+
+## 2026-12-01 (evening) — T1 translation, fresh-session run A, and its failure
+
+### 1. T1 — the four prose documents rewritten in English
+
+- `data/README.md`, `codebook.md`, `plan.md`, `journal.md` translated into English (T1 of the
+  translation task approved by the user). The two hand-ins were already in English.
+- **Kept in French on purpose**, because they are data, not prose: the column names and the
+  values written by the annotator (`oui` / `non`, `alignement`, `domaine`, `motif`,
+  `site_actif`, `autre`, `aucune`, `non trouvé`), quoted verbatim by the two hand-ins and by
+  the scripts. `codebook.md` §8.6 gives the English equivalent of each one.
+- **Numbers preserved, checked file by file** with a script that extracts every numeric
+  token from `git show HEAD:<file>` and from the new file and compares the two multisets:
+  - `data/README.md`: 88 → 88 tokens, 0 change;
+  - `codebook.md`: 196 → 199 (three added pointers: `200` and two `§8.6`); no value lost;
+  - `plan.md`: 654 → 652 (two standalone "1" in prose, "a single pass" phrasings);
+  - `journal.md`: 1677 → 1673 (four "1" in prose, "a single pass" / "a single row" ×2 /
+    "a single model, digest, version and prompt hash"). No figure changed.
+- The French `PROMPT_TEMPLATE` inside `src/02_extract.py` is **not** translated: it is the
+  instrument, its sha256 is logged on every JSONL line, and translating it would invalidate
+  the 212 extractions. Its language difference with the English source texts is documented,
+  not silently changed.
+
+### 2. T2 — code prose: started, not finished
+
+- Target: comments, docstrings, printed messages and `argparse` help in the 18 scripts
+  (**436 accented lines**: 64 comments, 252 docstring lines, 120 print/help lines).
+- Line kept **unchanged** on purpose: every string written to a file (CSV headers, values,
+  `metric`/`group` keys, `note` columns, generated HTML, JSON keys) and the prompt template,
+  so that re-running the pipeline must reproduce byte-identical files in `results/`.
+- Five parallel translation subagents were launched for this; **all five failed** with
+  "Free usage limit reached". No file was translated by them. T2 is therefore still open.
+
+### 3. Fresh-session run A — 25 texts out of 212, then the server died
+
+- Purpose: same model, same frozen prompt, same digest, **a session that had not seen the
+  first run**, on the 212 texts, to see whether the headline reproduces (`fresh_run/`).
+- Set-up: byte-identical copy of `src/02_extract.py` (sha256
+  `42050b4b2fc201828e2717ff4541692f400c9cd24d6d65c5b43e282fad402f16`), `data/raw` symlinked,
+  own `data/derived/`, own log. Started by the agent, in the background.
+- **What happened**: 25 texts succeeded from **18:33:58** to **19:16:06 UTC**, at a median
+  latency of **100 s** (max 200.8 s) instead of the 35 s of the first run. At **19:19:03 UTC**
+  the call returned `RemoteDisconnected`; every later call returned
+  `Connection refused`. The script retried 3 times per text and went on to the end:
+  **561 error lines**, **120.4 min**, `25 réussi(s), 187 échec(s)`, exit code 1.
+- **Cause**: the Ollama server died. It was **starved by the agent itself**: the five
+  translation subagents were launched on the same 16 GB machine where the 13 GB model was
+  running, three minutes before the first failure. `pgrep -fl ollama` now returns nothing.
+  The link is *most likely* but **not proven**: no memory log was taken while it happened.
+  Logged as mistake 16 in `mistakes.md`.
+- **What it does not invalidate**: nothing in the 212-text headline. The fresh run wrote to
+  `fresh_run/data/derived/`, never to `data/derived/`; `data/raw/` untouched, no extractions
+  overwritten.
+- **What the 25 finished texts do show**, compared row by row with the first run:
+  - 4-level code, EC class and enzyme name: **identical on 25/25**;
+  - `type_preuve`: **identical on 23/25**; row 11 `alignement` → `motif`, row 18
+    `alignement` → `autre`;
+  - code exact against the first code of the `label`: **22/25 in the fresh run and 22/25 in
+    the first run** on the same 25 records.
+  This is a **partial** check (`n = 25`), labelled as such: it suggests that the "copy"
+  columns are stable at temperature 0 and that the "interpret" column is not, but it is not
+  a replication of the 212-text result, and it says nothing about model dependence.
+- **Not done**: the run is not resumed (the server must be restarted), so no
+  `results/15_fresh_run.csv` was produced and no comparison with the headline is claimed.
+
+### 4. State at the end of this step
+
+- `data/raw/` intact; `.env` never opened; no API key; no model call after 19:16:06 UTC.
+- Working tree: the four translated documents, `mistakes.md` (entry 16), `fresh_run/`
+  (25 texts + 561 logged failures) — all uncommitted.
+- Open: T2; the fresh run; the autonomous run; the consolidated list of choices made
+  without asking; the teacher email; the PDF export; the final commit.
+
+## 2026-12-03 — Ollama restarted, fresh run resumed with a watchdog
+
+- **Ollama restarted by the user** (`Ollama.app`); checked with read-only calls:
+  `GET /api/version` → **0.40.19**, `GET /api/tags` → `gpt-oss:20b`, digest
+  **`f38aa0c5…fdfe`**, identical to the one recorded in `plan.md`. No generation call.
+- **Fresh run resumed**, 187 texts remaining (25 already `ok`, rows 1–25 skipped by the
+  script's own resume logic). The extraction script is **untouched**: sha256
+  `42050b4b2fc201828e2717ff4541692f400c9cd24d6d65c5b43e282fad402f16`, so the second run stays
+  comparable with the first.
+- **Watchdog added** (`fresh_run/launch.sh`): it starts the script, records its PID, and if
+  the server is unreachable on **6 consecutive checks (~3 min)** it kills the run instead of
+  letting it retry the remaining texts for an hour, as happened on 2026-12-01. This is the
+  circuit breaker proposed in mistake 16. The launcher is outside the extraction script, so
+  the hash above is unaffected. Decisions are appended to `fresh_run/watchdog.log`.
+- **Nothing else runs on the machine during the run**: no subagent, no background job, no
+  build. Only text edits (markdown) are made while it runs.
+- **T2 dropped** (decision of the user on 2026-12-03, after the same instruction had listed
+  "T1, T2" again). T1 (the four prose documents: `data/README.md`, `codebook.md`, `plan.md`,
+  `journal.md`) is done. T2 (436 accented lines of comments, docstrings, printed messages and
+  `argparse` help in the 18 scripts) is **not started** — with one correction established on
+  2026-12-03: the docstrings of `src/01_load.py` and `src/11_interpreting.py` had already been
+  translated on 2026-12-01 at 19:43, and are left in English. The other 16 scripts, and every
+  printed message, argument name and string written to a file, keep their French prose. This
+  is a **declared exception** to the "everything in English" rule, limited to the code, which
+  is neither graded nor submitted; the two hand-ins and the four documents are in English.
+  The two translated files are **docstring-only**: their AST is identical once docstrings are
+  removed, so no result can change (checked by `ast` comparison against `HEAD`), and the
+  sha256 of the extraction script `02_extract.py` — the instrument — is untouched.
+- **New script `src/15_fresh_run.py`** (no model call) and its output
+  `results/15_fresh_run.csv` + `results/15_fresh_run_diffs.csv`: compares the two runs column
+  by column. Run now on the 25 finished records, as a check that the script works:
+  - code, class and name **identical 25/25**; `type_preuve` identical **23/25**
+    (row 11 `alignement` → `motif`, row 18 `alignement` → `autre`);
+  - code exact against the first code of the `label`: **22/25 in both runs**.
+  These figures will be recomputed on the full 212 when the run ends; the partial `n = 25`
+  must never be quoted as a replication.
+- **Also written**: `annexes/email_teacher.md` (six numbered questions, saved as a draft,
+  not sent) and `annexes/choices_without_asking.md` (14 choices, their effect on the numbers,
+  and an honest guess at which would have been refused).
+
+## 2026-12-03 (evening) — Fresh run finished: 212/212, and the headline reproduces exactly
+
+- **Run ends at 21:25:38 UTC** after 194.6 min: **185 succeeded, 0 failed** on the resumed
+  batch (rows 26–212), plus the 25 already done → **210/212**. The watchdog never fired.
+- **Two texts missing, the same two as in the first run**: rows **55** and **160**, both
+  stopped by the **400-token cap** (`done_reason = length`, `eval_count = 400`; row 55
+  returns an empty answer, row 160 a 33-character truncated JSON) after 3 attempts each.
+  The failure is a property of the text, not of the session.
+- **Rows 55 and 160 re-run alone** with `--num-predict 1000` (the documented exception of
+  `plan.md`, approved by the user): both `ok` in one attempt, **121.2 s** and **88.0 s**;
+  `extractions.csv` now has **212 rows**. Their answers are **identical to the first run's**
+  (row 55 `5.1.3.13` / `domaine`; row 160 `3.1.3.86` / `autre`).
+- **Comparison tool**: `src/15_fresh_run.py` (no model call) reuses the name and evidence
+  comparators of `11_interpreting.py`. Outputs `results/15_fresh_run.csv` (12 rows) and
+  `results/15_fresh_run_diffs.csv` (33 rows). The 12 rows include the per-column identity
+  counts and the accuracy of **each** run on the same records.
+- **Results on the 212 records**:
+
+  | | first run | independent session |
+  |---|---|---|
+  | EC code exact | **184/212 = 86.79 %** | **184/212 = 86.79 %** |
+  | EC class exact | 195/212 = 91.98 % | 195/212 = 91.98 % |
+  | name correct (200) | 172/200 = 86.0 % | 172/200 = 86.0 % |
+  | evidence type correct (200) | 104/200 = 52.0 % | 101/200 = 50.5 % |
+
+  Identity per column: code **212/212**, class **212/212**, name **202/212**, evidence type
+  **189/212**. All **33** differences are in the name (10) or the evidence type (23); none
+  in the code or the class.
+- **Reading**: the headline is stable and reproduces exactly; the copy columns are
+  deterministic at temperature 0; the interpretive column carries about **1.5 points** of
+  run-to-run noise (one row in nine changes label), which is twenty-three times smaller than
+  the 34.5-point gap between copy and interpret columns. The name differences are surface
+  variants accepted by the comparison rule, which is why the name score does not move.
+- **Documentation updated**: `analysis.md` — summary point 6, new §3.1 with the table,
+  limitation on determinism, Appendix A.1 note on why this check is outside `14_verify.py`,
+  Appendix A.4 on "a different model"; `mistakes.md` — entry 16 completed (what the incident
+  did **not** destroy) and pattern 3 of the summary now cites it.
+- **No other model call.** `data/raw/` untouched; the first run's files untouched
+  (`fresh_run/` has its own `data/derived/`).
+
+## 2026-12-03 (pre-commit check) — a false statement about the working tree
+
+- **What was checked.** Before committing, `git status --short` and `git diff` on every
+  modified file. Two scripts were modified: `src/01_load.py` and `src/11_interpreting.py`,
+  both dated **2026-12-01 19:43**, with English docstrings.
+- **Why it matters.** The entry above said "No script prose was modified", and the T2
+  decision was described as "the scripts keep their French prose". Both statements were
+  false for these two files. The translation was made on 2026-12-01, during the T1 evening,
+  and never declared.
+- **Scope of the change, verified.** `git diff` shows docstring lines only; an `ast`
+  comparison against `HEAD` with docstrings removed is **identical** for both files, so no
+  executable line, printed message, argument or file content changes. `results/` is
+  unmodified (`git status` lists no file there), and `src/02_extract.py` — the extraction
+  instrument — keeps its sha256
+  `42050b4b2fc201828e2717ff4541692f400c9cd24d6d65c5b43e282fad402f16`.
+- **Decision taken.** Keep the two translated files and declare them, rather than revert
+  silently: reverting would hide the fact that the claim had been wrong. They are now
+  described in the T2 paragraph above, in mistake 17 of `mistakes.md`, and as choice 17 of
+  `annexes/choices_without_asking.md`.
+- **Rule proposed.** Never state a property of the working tree ("unchanged", "not
+  modified", "clean") from memory: run the command that shows it and quote its output. This
+  is the same failure as "a clean exit looks like work" (mistakes 11–13), applied to git.
+
+## 2026-12-03 (final check) — numbers cross-checked, PDFs exported, verification re-run
+
+- **Cross-check of §3.1 and the summary against the files.** Every figure was compared with
+  `results/15_fresh_run.csv` and `results/15_fresh_run_diffs.csv` (33 rows: 10 `nom_enzyme`,
+  23 `type_preuve`). Result: 184/212, 195/212, 172/200, 104/200, 101/200, 212/212, 202/212
+  (95.3 %), 189/212 (89.2 %) and −1.5 points are all correct.
+- **One wrong quantity found and corrected**: the text said the evidence type changes on
+  "one row in six". It is **23/212 = 10.8 %, one row in nine**; the "one in six" was the
+  ratio for *any* difference (33/212). Corrected in `analysis.md` §3.1 and in the journal
+  entry above; logged as mistake 18.
+- **Second correction, found by `git status`**: two scripts (`src/01_load.py`,
+  `src/11_interpreting.py`) had English docstrings since 2026-12-01 19:43, although the
+  journal said "no script prose was modified". The AST with docstrings removed is identical
+  to `HEAD` for both files, `results/` is unmodified, and `src/02_extract.py` keeps its
+  sha256 `42050b4b…`. Kept and declared; logged as mistake 17.
+- **Verification re-run**: `uv run python src/14_verify.py` → **15/15 checks pass**, no model
+  call, `data/raw/` untouched.
+- **PDF export** (pandoc 3.8 → HTML5 → Chrome headless, A4, `annexes/pdf.css`):
+  `analysis.pdf` (7 pages) and `mistakes.pdf` (9 pages), at the project root. Rendered pages
+  were inspected as images: tables, code spans and page breaks are readable. Both PDFs are
+  generated from the Markdown files, which remain the source.
+- **Commit**: `git add -A` then one commit with all changes since `62aa5cc` (four translated
+  documents, new `analysis.md` §3.1, `mistakes.md` 17–18, `fresh_run/`, `results/15_*`,
+  `src/15_fresh_run.py`, the two annexes, the PDFs): **`7e5d8f8`**. `fresh_run/run.pid` is
+  excluded (stale runtime state, added to `.gitignore`). Working tree clean after the commit.

@@ -1,27 +1,27 @@
-"""01_load.py — chargement et validation du jeu de données brut.
+"""01_load.py — load and validate the raw dataset.
 
-Rôle
+Role
 ----
-Première étape du plan (`plan.md`, « Analyses prévues », point 1). Le script **ne
-filtre rien** : il vérifie que le fichier est celui qu'on croit, que les champs et les
-types sont conformes, et il **consigne** les comptages qui serviront plus tard
-(strates, multi-label, classes EC).
+First step of the plan (`plan.md`, "Analyses prévues", point 1). The script **filters
+nothing**: it checks that the file is the one we think it is, that the fields and the
+types are as expected, and it **records** the counts that will be used later (strata,
+multi-label, EC classes).
 
-Il lit `data/raw/FunctionEC_212.json` en **lecture seule** et n'écrit que
+It reads `data/raw/FunctionEC_212.json` **read-only** and writes only
 `results/01_overview.csv`.
 
-Ce que le script regarde du `label`
------------------------------------
-Uniquement des **comptages** : nombre de codes par enregistrement (multi-label), présence
-du code exact dans `solution` (`code_explicite`), classe = premier chiffre. Ces comptages
-sont nécessaires à la repondération décrite dans `plan.md` et ont déjà servi à
-`05_sample.py`. **Aucune variable par ligne dérivée du `label` n'est écrite ici** : le
-`label` ne doit pas pouvoir atteindre l'extraction.
+What the script looks at in the `label`
+---------------------------------------
+Only **counts**: number of codes per record (multi-label), presence of the exact code in
+`solution` (`code_explicite`), class = first digit. These counts are needed for the
+reweighting described in `plan.md` and were already used by `05_sample.py`. **No
+per-row variable derived from the `label` is written here**: the `label` must not be
+able to reach the extraction.
 
-La définition de `code_explicite` est **importée** de `05_sample.py` (et non recopiée),
-pour que les deux scripts ne puissent pas diverger.
+The definition of `code_explicite` is **imported** from `05_sample.py` (not copied), so
+that the two scripts cannot diverge.
 
-Sortie : `results/01_overview.csv` (section, variable, value, n, note).
+Output: `results/01_overview.csv` (section, variable, value, n, note).
 """
 
 from __future__ import annotations

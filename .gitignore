@@ -16,3 +16,6 @@ wheels/
 
 # Journal d'exécution redondant avec data/derived/extractions_raw.jsonl
 data/derived/extraction_run.log
+
+# Runtime state of the fresh-run launcher
+fresh_run/run.pid
