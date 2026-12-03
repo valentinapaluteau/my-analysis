@@ -1262,5 +1262,5 @@ Not submitted: `annexes/`, `journal.md`, `plan.md`, `codebook.md`, `src/`, `data
   generated from the Markdown files, which remain the source.
 - **Commit**: `git add -A` then one commit with all changes since `62aa5cc` (four translated
   documents, new `analysis.md` §3.1, `mistakes.md` 17–18, `fresh_run/`, `results/15_*`,
-  `src/15_fresh_run.py`, the two annexes, the PDFs): **`7e5d8f8`**. `fresh_run/run.pid` is
+  `src/15_fresh_run.py`, the two annexes, the PDFs): **`e64991f`**. `fresh_run/run.pid` is
   excluded (stale runtime state, added to `.gitignore`). Working tree clean after the commit.
