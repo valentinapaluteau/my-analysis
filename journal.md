@@ -1264,3 +1264,15 @@ Not submitted: `annexes/`, `journal.md`, `plan.md`, `codebook.md`, `src/`, `data
   documents, new `analysis.md` §3.1, `mistakes.md` 17–18, `fresh_run/`, `results/15_*`,
   `src/15_fresh_run.py`, the two annexes, the PDFs): **`e64991f`**. `fresh_run/run.pid` is
   excluded (stale runtime state, added to `.gitignore`). Working tree clean after the commit.
+
+## 2026-12-03 (after the hand-ins) — Ollama closed
+
+- **Model work is finished**, so the server was shut down at the user's request. `osascript
+  -e 'quit app "Ollama"'` returned `-128` (cancelled), so the app process was terminated with
+  SIGTERM (`kill 34181`), then a stray `ollama` process left from an earlier shell
+  (`kill 34761`).
+- **Checked after closing**: `GET /api/version` no longer answers, **port 11434 closed**, no
+  `Ollama.app`, `ollama serve` or `llama-server` process remains; the 13 GB the model held is
+  released. No file was written by this operation.
+- **Consequence**: no further extraction is possible until the app is started again; the
+  committed results are unaffected.
