@@ -1325,3 +1325,22 @@ Not submitted: `annexes/`, `journal.md`, `plan.md`, `codebook.md`, `src/`, `data
 - Paragraph replaced: it now points to §3.1 and `results/15_fresh_run.csv`, states that the
   other model was not used and why (like-for-like comparison on 212 records), and keeps the
   "not graded" status. **No model call**; `analysis.pdf` regenerated.
+
+## 2026-12-04 — Four clarifications requested by the user
+
+1. **Why `code_ec` and `classe_ec` are not hand-annotated** is now stated in
+   `analysis.md` §1: the `label` already provides the reference; annotating would duplicate
+   it, break the blind rule of `codebook.md`, and create a second reference that could be
+   preferred after seeing the model's answers. The manual annotation stays limited to the two
+   columns the dataset does not provide.
+2. **The regression separation** is stated with its mechanism in `analysis.md` §2.5 and in
+   `plan.md` decision 26: 10 parameters for 28 errors (2.8 events per parameter), perfect
+   separation, maximum likelihood diverging, and the artificial figures the software still
+   returns (OR 2.7e-21, p = 0.9994, AUC 0.975).
+3. **"Theory 4"** is renamed: §1 now separates the three **hypotheses** from the
+   **falsifier** (outside knowledge), and §2.8 reads "the outside-knowledge falsifier is not
+   supported". No number changed.
+4. **The "not done" statement** in `plan.md` (session outputs "to do if time allows") is
+   replaced by the actual status: headline recount done, fresh session done on 212 texts,
+   choices list done, autonomous second analysis not done. `analysis.md` Appendix A.3 had
+   already been corrected in the previous entry.

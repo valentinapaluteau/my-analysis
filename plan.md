@@ -66,10 +66,11 @@ Consequences for this project:
   are complete. No page limit is given in the brief.
 - **Every number in the analysis** comes from a file in `results/`, and the script that
   produced it is named (a rule already present in `AGENTS.md`).
-- **Session outputs, not graded** (to do if time allows, without delaying the three axes):
-  headline number recomputed without the agent; same question re-run in a fresh session or
-  with the other free model; analysis done twice (step by step, then autonomously); list
-  of the choices made without the user.
+- **Session outputs, not graded** (done unless stated, without delaying the three axes):
+  the headline was recomputed without the agent (Numbers, 184/212); the same question was
+  re-run in a **fresh session** with the same model on all 212 texts (2026-12-03, §3.1 of
+  the analysis); the list of choices made without the user is in
+  `annexes/choices_without_asking.md`. The **autonomous second analysis** was not done.
 - **Allowed models** (brief p. 5): GLM-5.3-Flash Free, DeepSeek V4.1 Flash Free, GPT-OSS
   locally (Ollama), Google AI Studio, GitHub Copilot after disabling training. The project
   uses **GPT-OSS 20B locally** for extraction: no text leaves the laptop, no personal data
@@ -643,10 +644,13 @@ being an equally correct answer; for fusions, comparison of the **set** of compo
     more precise name, with an identifier or a species in parentheses, remains correct (rule
     5 above). The script prints the list of rejected names, read one by one.
 26. **Regression (2026-12-01)**: the planned specification is in **perfect separation**
-    (`code_explicite = non` → 17 errors out of 17). The script declares it **not
-    estimable** (`status = separation`) instead of publishing artificial coefficients,
-    estimates a **reduced model** (length + multi-label) and adds the **exact tests** planned
-    for few events. The "class 3" indicator is a **sensitivity check**, not the main model.
+    (`code_explicite = non` → 17 errors out of 17): the maximum-likelihood estimate
+    diverges, and the software still returns **artificial** coefficients (OR 2.7e-21,
+    p = 0.9994, AUC 0.975). With 10 parameters for 28 errors (2.8 events per parameter) the
+    model is **not identifiable**, not merely imprecise. The script declares it **not
+    estimable** (`status = separation`) instead of publishing those coefficients, estimates
+    a **reduced model** (length + multi-label) and adds the **exact tests** planned for few
+    events. The "class 3" indicator is a **sensitivity check**, not the main model.
 27. **Additional result files (2026-12-01)**, all descriptive and with no model call:
     `02b_extraction_summary.csv` (counts and latencies), `04_tests_exacts.csv` (Fisher),
     `11_comparisons.csv` (paired comparisons), `11_type_preuve_confusion.csv` (confusion

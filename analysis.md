@@ -56,11 +56,20 @@ how reliable is the extraction, and which features of the text explain the error
 The `label` is never shown to the model; it is used only for the comparison
 (`src/14_verify.py`, checks 14–15).
 
-**Theory (written before extraction, `plan.md`).**
+**Why the code is not hand-annotated.** The dataset already provides a reference for
+`code_ec` and `classe_ec`: the `label`. Annotating them by hand would duplicate that
+reference, would require the annotator to look at the label (breaking the blind rule of
+`codebook.md`), and would create a second reference that could be preferred after seeing
+the model's answers. The manual annotation is therefore limited to the two columns the
+dataset does **not** provide (`nom_enzyme`, `type_preuve`); the code and the class are
+judged on all **212** texts against the first code of the label.
+
+**Hypotheses and falsifier (written before extraction, `plan.md`).**
 1. Accuracy is high when the code is written, much lower when the text only names the class.
 2. Multi-label, long or ambiguous texts produce more errors.
 3. "Copy" columns are more reliable than "interpret" columns.
-4. If the model retrieves the code when it is *not* written, it is using outside knowledge.
+4. **Falsifier (outside knowledge):** if the model retrieves the code when it is *not*
+   written, it is using outside knowledge — which would contradict the extraction reading.
 
 **Reference for names and evidence types.** 200 texts were annotated by hand by one
 non-expert annotator **before any model output existed**; 123 explicit aliases on 79 rows
@@ -130,7 +139,7 @@ round figure, it was checked twice: by independent re-implementation (check 7,
 property of this task — copying one explicit string — not a scoring bug. It should not be
 read as "the model understands enzymes".
 
-### 2.4 Feature 1 — is the answer written? (theory 1)
+### 2.4 Feature 1 — is the answer written? (hypothesis 1)
 
 | First label code written in the text | n | Correct | Rate | 95 % CI |
 |---|---|---|---|---|
@@ -139,7 +148,7 @@ read as "the model understands enzymes".
 
 (`results/03_accuracy.csv`, `src/03_score.py`; difference in `results/03_comparisons.csv`.)
 
-Difference **+94.8 points** [76.8 ; 97.2]. Theory 1 is **supported**, and the
+Difference **+94.8 points** [76.8 ; 97.2]. Hypothesis 1 is **supported**, and the
 operationalised contradiction ("difference below 5 points or CI containing 0") is clearly
 not met.
 
@@ -147,7 +156,7 @@ Note the definition: this split uses the *first* label code, the one used as ref
 Using the looser `plan.md` definition ("any label code appears in the text") gives
 94.4 % against 0.0 % (`results/03_accuracy.csv`).
 
-### 2.5 Feature 2 — multi-label, length, ambiguity (theory 2)
+### 2.5 Feature 2 — multi-label, length, ambiguity (hypothesis 2)
 
 | Group | n | Correct | Rate | 95 % CI |
 |---|---|---|---|---|
@@ -173,7 +182,9 @@ Mistake rates rise with length, but not from the first quintile
 
 **A logistic regression was planned and could not be estimated as specified.** With
 `code_explicite = non`, all 17 texts are errors: the variable separates the outcome
-perfectly. The software still returns coefficients (odds ratio 2.7e-21, p = 0.9994) and an
+perfectly. The planned model had **10 parameters for 28 errors** (2.8 events per
+parameter), which was already thin; the separation makes it **unidentifiable**, not merely
+imprecise. The software still returns coefficients (odds ratio 2.7e-21, p = 0.9994) and an
 AUC of 0.975 — numbers that look like results and are artefacts. `src/04_errors.py`
 detects the separation, reports the model as `separation`, and estimates a reduced model
 instead (`results/04_model.csv`):
@@ -187,11 +198,11 @@ AUC 0.809, McFadden pseudo-R² 0.206, 28 events for 2 predictors. This is an ass
 between text features and errors, **not a causal effect**: nothing here says that making a
 text shorter would improve extraction.
 
-**Theory 2 is supported** for multi-label and length, with the caveat that multi-label and
+**Hypothesis 2 is supported** for multi-label and length, with the caveat that multi-label and
 "several codes in the text" overlap heavily: the two variables are two views of the same
 selection problem.
 
-### 2.6 Feature 3 — copy vs interpret (theory 3)
+### 2.6 Feature 3 — copy vs interpret (hypothesis 3)
 
 Measured on the 200 hand-annotated texts, reweighted to the dataset
 (`results/11_columns.csv`, `src/11_interpreting.py`; figure
@@ -214,7 +225,7 @@ Paired comparisons on the same 200 records (`results/11_comparisons.csv`):
 | code − evidence type | **+34.5 pts** | [26.5 ; 42.5] | 1.9e-14 |
 | name − evidence type | **+34.0 pts** | [25.5 ; 42.0] | 1.7e-13 |
 
-**Theory 3 is only half right.** "Interpret" is not one kind of task:
+**Hypothesis 3 is only half right.** "Interpret" is not one kind of task:
 
 - **Naming is copy-like.** The model reaches 86.0 %, statistically indistinguishable from
   the code. On texts that do not write the code it is **higher** than the code (17/17,
@@ -261,7 +272,7 @@ descriptive difference; the design cannot say why. Part of it is composition: 9 
 multi-label records in the dataset belong to class 3, and multi-label is the strongest
 predictor of error.
 
-### 2.8 The ceiling check (theory 4)
+### 2.8 The ceiling check (the outside-knowledge falsifier)
 
 On the 17 texts that do not contain the reference code (`results/12_ceiling.csv`,
 `src/12_ceiling.py`):
@@ -271,7 +282,7 @@ On the 17 texts that do not contain the reference code (`results/12_ceiling.csv`
 - another code actually written in the text: 1/17 (row 165);
 - absent from the text *and* from the label: **0/17**.
 
-**Theory 4 is not supported.** The model does not retrieve codes that are not written. This
+**The outside-knowledge falsifier is not supported.** The model does not retrieve codes that are not written. This
 is the reassuring result of the project: the model does what the prompt asks — it copies —
 and it fails by choosing badly among candidates, not by knowing enzymology.
 
