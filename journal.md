@@ -1344,3 +1344,17 @@ Not submitted: `annexes/`, `journal.md`, `plan.md`, `codebook.md`, `src/`, `data
    replaced by the actual status: headline recount done, fresh session done on 212 texts,
    choices list done, autonomous second analysis not done. `analysis.md` Appendix A.3 had
    already been corrected in the previous entry.
+
+## 2026-12-04 — Review of the user's own `Reflexion.pdf` (access outside the project)
+
+- The user attached her own reflection draft (`Reflexion.pdf`, outside the project) and asked
+  for a review. Read **read-only**, at her request, with a temporary PDFKit helper; the
+  extracted text and the helper were deleted after the review and **no copy was kept** in the
+  project. No file of the project was modified by this read.
+- The draft contains **3 complete entries** (type_preuve, name comparison, overlapping
+  evidence categories) and the **heading of a 4th** ("Reading files outside the project
+  folder"); page 2 of the PDF is otherwise blank, so the file appears truncated.
+- The criterion image attached by the user is the **Verification (20 %)** row, not the
+  **Reflection (30 %)** row. The review therefore uses the Reflection wording quoted in
+  `plan.md`: *what went wrong, why, and what that implies for the trust to place in the agent
+  next time*.
