@@ -41,35 +41,35 @@ the sessions is.
 | Graded axis | What is expected | Weight |
 |---|---|---|
 | **Analysis** | The analysis fits the data and the question, and the results are interpreted correctly | **50 %** |
-| **Reflection** | What went wrong, **why**, and what that implies for the trust to place in the agent next time | **30 %** |
-| **Verification** | What was checked, **how**, and **against what**; evidence that the agent's output was tested and not accepted | **20 %** |
+| **Reflection** | What went wrong, **why it went wrong**, and what that implies for **relying on the agent next time** | **30 %** |
+| **Verification** | What you checked, **how**, and **against what**; evidence that the agent's output was tested **rather than accepted** | **20 %** |
 
 The brief asks for **two things**: "your analysis, and a record of where the agent went
 wrong and how you found out". The three graded axes therefore split as follows:
 
 | Hand-in | File | Graded axes |
 |---|---|---|
-| **1. The analysis** | `analysis.md` (English) | Analysis 50 % + Verification 20 % (§3 and Appendix A) |
-| **2. The record of the agent's errors** | `mistakes.md` (English) | Reflection 30 % (what, how found, why, implication) |
+| **1. The analysis** | `analysis.md` / `analysis.pdf` (English) | Analysis 50 % |
+| **2. Reflection and verification** | the user's reflection PDF + `annexes/verification_part.md`, merged into one PDF (English) | Reflection 30 % + Verification 20 % |
 
 Consequences for this project:
 
-- **Hand-in 1 — the analysis**: `analysis.md`, in **English**. The analysis comes first;
-  verification (what was checked, how, against what) is its §3 and its **Appendix A**,
-  because that is the evidence that the agent's output was tested. The detailed
-  verification log stays in `annexes/verification.md`: a working copy, **not submitted
-  separately**.
-- **Hand-in 2 — the record of the agent's errors**: `mistakes.md`, with, for each entry,
-  *what went wrong*, *how it was found* (the Verification axis) and *why / what it
-  implies* (the Reflection axis). A plain log is not enough.
+- **Hand-in 1 — the analysis**: `analysis.md` / `analysis.pdf`, in **English**, **Analysis
+  50 % only**. It has no verification section: a one-line pointer at the end of §2 says
+  where the checks are. `analysis.pdf` is the submitted document.
+- **Hand-in 2 — reflection and verification**: **Part 1 — Reflection** is the user's own
+  reflection PDF (the 18 entries and the patterns); **Part 2 — Verification** is
+  `annexes/verification_part.md`, rendered and merged after Part 1 into one PDF. The
+  submitted document is the merged PDF. `mistakes.md` and `annexes/verification.md` are the
+  working sources, **not submitted separately**.
 - **Deadline: 6 December 2026.** Submission as early as possible, as soon as both hand-ins
   are complete. No page limit is given in the brief.
 - **Every number in the analysis** comes from a file in `results/`, and the script that
   produced it is named (a rule already present in `AGENTS.md`).
 - **Session outputs, not graded** (done unless stated, without delaying the three axes):
   the headline was recomputed without the agent (Numbers, 184/212); the same question was
-  re-run in a **fresh session** with the same model on all 212 texts (2026-12-03, §3.1 of
-  the analysis); the list of choices made without the user is in
+  re-run in a **fresh session** with the same model on all 212 texts (2026-12-03, Part 2,
+  §3.1 of the second document); the list of choices made without the user is in
   `annexes/choices_without_asking.md`. The **autonomous second analysis** was not done.
 - **Allowed models** (brief p. 5): GLM-5.3-Flash Free, DeepSeek V4.1 Flash Free, GPT-OSS
   locally (Ollama), Google AI Studio, GitHub Copilot after disabling training. The project

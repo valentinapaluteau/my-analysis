@@ -1,9 +1,10 @@
 # Mistakes log
 
-This is the **second hand-in**: the record of where the agent went wrong and how it was
-found. The brief marks this axis **Reflection (30 %)** and asks for four things per
-mistake: **what went wrong**, **how it was found**, **why it went wrong**, and **what that
-implies for relying on the agent next time**. The first hand-in is `analysis.md`.
+This is the **working base for Part 1 — Reflection** of the second hand-in. The submitted
+Part 1 is the user's own reflection PDF; Part 2 is the verification. The brief marks this
+axis **Reflection (30 %)** and asks for four things per mistake: **what went wrong**,
+**how it was found**, **why it went wrong**, and **what that implies for relying on the
+agent next time**. The first hand-in is `analysis.md` (Analysis, 50 %).
 
 Every entry therefore has the same five fields:
 

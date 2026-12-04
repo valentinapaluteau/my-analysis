@@ -1,13 +1,15 @@
 # Verification log (working annex)
 
-> **Working copy, not a separate submission.** The content of this file is merged into
-> `analysis.md` as **Appendix A**; the two hand-ins are `analysis.md` and `mistakes.md`.
-> This file is kept so the checks can be read and updated in one place, and so the git
-> history of the verification work stays visible.
+> **Working log, not a separate submission.** The content of this file is rendered as
+> `annexes/verification_part.md` and merged after the reflection PDF into the second
+> hand-in. The two hand-ins are `analysis.md` (Analysis, 50 %) and the merged reflection +
+> verification PDF. This file is kept so the checks can be read and updated in one place,
+> and so the git history of the verification work stays visible.
 
-The brief marks verification at **20 %** as part of the analysis: what was checked, how,
-and against what; evidence that the agent's output was tested rather than accepted. This
-file lists every check, including the ones that failed or that are still open.
+The brief marks verification at **20 %** as **Part 2 of the second hand-in**: what was
+checked, how, and against what; evidence that the agent's output was tested rather than
+accepted. This file lists every check, including the ones that failed or that are still
+open.
 
 Two rules govern this file:
 

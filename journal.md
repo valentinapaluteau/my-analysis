@@ -1382,3 +1382,35 @@ Not submitted: `annexes/`, `journal.md`, `plan.md`, `codebook.md`, `src/`, `data
   now passes **13/13**; `results/16_mistakes_check.csv` is rewritten.
 - **PDF.** `mistakes.pdf` regenerated from the corrected Markdown (9 pages). `14_verify.py`
   **15/15**; no model call; `data/raw/` untouched.
+
+## 2026-12-04 — Hand-in structure corrected: analysis alone, reflection + verification
+
+- The user corrected the grouping: **Document 1 = Analysis (50 %)** only; **Document 2 =
+  Reflection (30 %) + Verification (20 %)**. The previous `plan.md` had the opposite
+  grouping (`analysis.md` = Analysis + Verification; `mistakes.md` = Reflection).
+- **`analysis.md` / `analysis.pdf`** now contain Analysis only: §3 and Appendix A removed;
+  header and summary point 6 updated; a one-line pointer at the end of §2 says where the
+  checks are. `analysis.pdf` regenerated (7 pages, 10.5 pt).
+- **`annexes/verification_part.md`** created from `annexes/verification.md`, with a
+  first-person intro ("what I checked, how, against what"); `verification_part.pdf` rendered
+  (3 pages).
+- **`reflection_verification.pdf`** merged: the user's reflection PDF (6 pages, copied to
+  `annexes/reflection_part1.pdf`) + `verification_part.pdf` (3 pages) = **9 pages**, Part 1
+  first, Part 2 second.
+- **Known limitation of the merge.** PDFKit preserves the visual pages but drops the text
+  layer of Part 1: `PDFPage.string` returns 0 characters on the merged reflection pages,
+  while the original `annexes/reflection_part1.pdf` is text-searchable. The verification
+  pages keep their text. No text is lost visually; the original is kept for a searchable
+  copy. A text-based rebuild would lose the user's formatting, so the merge was preferred.
+- **Still to correct in Part 1.** The user's PDF still says **OR 3.7e-13, p = 0.9996** in
+  entry 10; the corrected sentence is in `mistakes.md` and in
+  `annexes/reflection_missing_pieces.md`. The merged draft inherits the wrong number from
+  Part 1; the user must re-export her PDF with the correction, then the merge is redone.
+- **`plan.md`** updated: hand-in table, criterion wording from the picture ("why it went
+  wrong", "relying on the agent next time", "tested rather than accepted"), consequences.
+- **`mistakes.md`** header now says it is the working base for Part 1, not the submitted
+  document. `mistakes.pdf` regenerated (9 pages) as the working base.
+- **Checks.** `14_verify.py` 15/15; `16_mistakes_check.py` 13/13; no model call;
+  `data/raw/` untouched.
+- **Outside access.** `~/Downloads/Reflexion.pdf` copied to `annexes/reflection_part1.pdf`
+  at the user's request for the merge; logged.
