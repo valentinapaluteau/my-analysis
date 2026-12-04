@@ -13,7 +13,7 @@ Every entry therefore has the same five fields:
 4. **What it implies**
 5. **Rule adopted**
 
-The entries are in date order. Entries 8–15 come from the analysis phase and are the most
+The entries are in date order. Entries 8–18 come from the analysis phase and are the most
 informative, because they were caught by checks rather than by the user.
 
 ---
@@ -219,8 +219,19 @@ row 160 retry, Ollama returned **1022 characters** in the `thinking` field anywa
 **How it was found.** The retry's raw response was inspected by hand; a `thinking_chars`
 field was then added to the log.
 
-**Why it happened.** The parameter reduces reasoning; it does not remove it. The agent
-assumed a switch meant what its name says and did not verify on a real response.
+**Why it happened.** In the first session the parameter looked as if it reduced reasoning;
+the second session shows that it does not suppress it at all. The agent assumed a switch
+meant what its name says and did not verify on more than one response.
+
+**What the fresh run added (2026-12-03).** In the second session, `thinking_chars` is
+positive on **218 of 218** model responses, between **138 and 1 626 characters** (median
+436), although the same `think: false` was sent with the same digest and parameters. The
+field had been added only at the very end of the first run, so the first session cannot say
+how often it reasoned. This is a **session-level** difference, not a text-level one, and its
+cause is not established. It did not change the extracted code: the two runs agree on
+**212/212** codes, which is the one reassuring part — the copy column is robust to reasoning.
+The evidence type differs on 23 rows, but one replication cannot attribute that to reasoning
+(I am not sure either way).
 
 **What it implies.** Model parameters are not guarantees. Any claim of the form "we
 disabled X" needs a check on the output, not on the request. Here the effect is extra
@@ -409,8 +420,12 @@ on **212/212 records**, the same 184/212 headline, the same 172/200 on the name,
 and one wasted night, but it did not corrupt a number — because the fresh run wrote to its
 own directory and never touched `data/derived/`. The lesson is not "the numbers were wrong":
 it is that the same mistake, made while writing to the main directory, would have destroyed
-the only run there was. The two texts that hit the 400-token cap (**55 and 160**) failed
-again, identically, which confirms that the cap and not the session was the constraint.
+the only run there was. The two texts that hit the 400-token cap behaved differently: row
+**160** failed again, identically (three attempts at 400 tokens), but row **55** had hit the
+cap once in the first run and recovered on its second attempt at 400, then failed all three
+attempts in the second run and had to be re-run with 1 000 tokens. The cap is a property of
+the text; how quickly a text recovers within three attempts is not, and the two runs differ
+there.
 
 **Rule adopted.** While a model run is in progress, nothing else runs on the machine: no
 subagent, no background job, no build. Check free memory before starting, and write the

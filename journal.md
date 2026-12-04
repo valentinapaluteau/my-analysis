@@ -1276,3 +1276,28 @@ Not submitted: `annexes/`, `journal.md`, `plan.md`, `codebook.md`, `src/`, `data
   released. No file was written by this operation.
 - **Consequence**: no further extraction is possible until the app is started again; the
   committed results are unaffected.
+
+## 2026-12-04 — `16_mistakes_check.py`, and two false sentences it caught
+
+- **Why**: the user asked which claims in `mistakes.md` she could check herself. A script is
+  better than a reading list: `src/16_mistakes_check.py` re-derives every figure that can be
+  re-derived and writes `results/16_mistakes_check.csv` (12 checks, all passing after the
+  corrections below).
+- **First run: 8/10.** Two failures, and both were in the hand-in, not in the script:
+  1. **Rows 55 and 160 did not fail "identically".** The first run hit the 400-token cap on
+     row 55's **first** attempt only; attempt 2 returned `ok` with `eval_count = 265`. Row 160
+     failed three times at 400 and was re-run with 1 000 tokens. In the fresh run, both rows
+     failed three times at 400 and both were re-run with 1 000. Corrected in `analysis.md`
+     §3.1 and in mistake 16.
+  2. **`think: false` did not merely "reduce" reasoning.** The first run logged reasoning on
+     **one** line — the row 160 retry, 1 022 characters — because the `thinking_chars` field
+     was added only at the very end of that run; the other 215 lines carry no such field.
+     The fresh run logged reasoning on **218 of 218** model responses, 138–1 626 characters
+     (median 436), with the same digest, prompt and parameters. It did not change the codes:
+     **212/212 identical**. Added to mistake 9 and to `analysis.md` §3.1; the causal link
+     between reasoning and the 23 evidence-type differences is **not** claimed.
+- **Not changed**: `plan.md` still says "reasoning is not fully disabled, only reduced",
+  which the fresh run shows is too optimistic. The plan is the frozen design and is only
+  edited with the user's approval, so the correction is proposed, not applied.
+- **Also**: the intro sentence "Entries 8–15 … the most informative" is now "8–18".
+- **Verification**: `14_verify.py` re-run after the edits (15/15); PDFs regenerated.

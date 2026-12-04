@@ -351,9 +351,21 @@ Three things follow, and they matter more than the agreement itself.
 
 A limit, stated plainly: this is a **replication of one model on one machine**, not a second
 estimate of accuracy, and it says nothing about how a different model would behave. The two
-texts that hit the 400-token cap (rows 55 and 160) failed **again, in the same way**, in the
-second run; they were re-run alone with a higher cap, as in the first run, and then gave the
-same answers. A failure caused by the text is reproducible too.
+texts that hit the 400-token cap behaved differently across the sessions, and the difference
+is worth stating. Row **160** failed **identically** in both runs (three attempts at 400
+tokens). Row **55** hit the cap once in the first run and **recovered on its second attempt**
+at 400 tokens; in the second run it failed all three attempts, so it was re-run with a
+higher cap like row 160. A text that needs more than 400 tokens is reproducibly at risk; how
+quickly it recovers within three attempts is not.
+
+The sessions also differ in a way that does **not** affect the codes. Reasoning was logged
+(`thinking_chars`) on **one** line of the first run — the field was added at the very end of
+it, at the row 160 retry — and on **218 of 218** model responses of the second run, between
+138 and 1 626 characters. The parameter `think: false` was sent in both runs; in the second
+session it did not suppress reasoning at all. The extracted code is nevertheless identical on
+212/212 records: the copy column does not depend on whether the model reasons. The evidence
+type, which does vary, is the interpretive column — but with one replication these data
+cannot say that reasoning is the cause (I am not sure either way).
 
 Four failures were found **by checking**, and they changed the results:
 

@@ -1,0 +1,13 @@
+id,entry,claim,observed,expected,pass,source
+E16-1,16,561 http_error lines in the failed fresh run,561,561,True,fresh_run/data/derived/extractions_raw.jsonl
+E16-2,16,25 texts completed before the server died,25,25,True,fresh_run/data/derived/extractions_raw.jsonl (2026-12-01)
+E16-3,16,median latency 100.0 s on 2026-12-01 (rounded),100.0,100.0,True,fresh_run/data/derived/extractions_raw.jsonl (latency_s)
+E16-4,16,max latency 200.8 s on 2026-12-01,200.8,200.8,True,fresh_run/data/derived/extractions_raw.jsonl (latency_s)
+E16-5,16,first run median latency 34.7 s ('about 35 s'),34.7,34.7,True,data/derived/extractions_raw.jsonl (latency_s)
+E8-1,8,400-token cap hit 4 times in run 1 and 6 times in the fresh run,"(4, 6)","(4, 6)",True,"both extractions_raw.jsonl (done_reason=length, eval_count=400)"
+E8-2,8,"row 55 recovered at 400 tokens in run 1 (attempt 2, eval_count 265)",1,1,True,"data/derived/extractions_raw.jsonl (row 55, attempt 2)"
+E9-1,9,row 160 retry returned 1022 characters of reasoning (eval_count 405),"(1, 405)","(1, 405)",True,"data/derived/extractions_raw.jsonl (row 160, retry)"
+E9-2,9,fresh run: reasoning on all 218 model responses (138 to 1626 chars),"(218, 138, 1626)","(218, 138, 1626)",True,fresh_run/data/derived/extractions_raw.jsonl (response_meta.thinking_chars)
+E18-1,18,"33 differing rows, 23 of them type_preuve (23/212 = one in nine)","(33, 23)","(33, 23)",True,results/15_fresh_run_diffs.csv
+E10-1,10,"code_explicite: separation, OR 2.751e-21, p 0.9994","('separation', 2.751e-21, 0.9994)","('separation', 2.751e-21, 0.9994)",True,results/04_model.csv
+E17-1,17,both scripts are code-identical to 62aa5cc once docstrings are removed,True,True,True,"git show 62aa5cc:<file> vs working tree (AST without docstrings): src/01_load.py:same, src/11_interpreting.py:same"
