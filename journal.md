@@ -1358,3 +1358,27 @@ Not submitted: `annexes/`, `journal.md`, `plan.md`, `codebook.md`, `src/`, `data
   **Reflection (30 %)** row. The review therefore uses the Reflection wording quoted in
   `plan.md`: *what went wrong, why, and what that implies for the trust to place in the agent
   next time*.
+
+## 2026-12-04 — Review of the full `Reflexion.pdf`, and a wrong number in entry 10
+
+- The user sent the **correct** file (`~/Downloads/Reflexion.pdf`, **6 pages, 18 entries**),
+  read **read-only** at her request with a temporary PDFKit helper. The helper and the
+  extracted text were deleted after the review; the only file kept is
+  `annexes/reflection_missing_pieces.md`, which contains **my draft sentences**, not a copy
+  of her document. This is the second outside access logged for this file; the first entry
+  above covers the earlier, truncated `~/Documents/Reflexion.pdf`.
+- **Review.** The draft covers all 18 incidents and its “what went wrong / how I found it”
+  is strong. The **why** is explicit in 3 entries, implicit in 4 and absent in 11; the
+  **trust implication** is only in the final paragraph. The four-pattern summary is the best
+  part. The review is in the conversation; the missing sentences are drafted in
+  `annexes/reflection_missing_pieces.md` for the user to adapt, not to paste verbatim.
+- **Factual error found.** Entry 10 quoted **OR 3.7e-13, p = 0.9996**, while
+  `results/04_model.csv` gives `code_explicite`: **OR 2.751e-21, p = 0.9994** (AUC 0.975).
+  The p 0.9996 is the p of `classe_1`, not `code_explicite`; the OR 3.7e-13 is not in any
+  `results/` file. Corrected in `mistakes.md` entry 10 to **2.75e-21 / 0.9994**.
+- **New check.** `src/16_mistakes_check.py` now has **E10-2**, which reads the prose of
+  `mistakes.md` entry 10 and verifies that it quotes the kept OR/p and not 3.7e-13/0.9996.
+  This is the gap the old 12 checks left: they checked the CSV, not the sentence. The script
+  now passes **13/13**; `results/16_mistakes_check.csv` is rewritten.
+- **PDF.** `mistakes.pdf` regenerated from the corrected Markdown (9 pages). `14_verify.py`
+  **15/15**; no model call; `data/raw/` untouched.

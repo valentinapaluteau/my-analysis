@@ -180,6 +180,16 @@ def main() -> None:
         ("separation", 2.751e-21, 0.9994),
         "results/04_model.csv",
     )
+    # The prose, not only the CSV: a number can be right in results/ and wrong in the text.
+    mistakes_text = (ROOT / "mistakes.md").read_text(encoding="utf-8")
+    entry10 = mistakes_text.split("## 10.", 1)[1].split("## 11.", 1)[0]
+    add(
+        "E10-2", 10, "entry 10 prose quotes the kept OR/p (2.75e-21, 0.9994), not 3.7e-13/0.9996",
+        ("2.75e-21" in entry10, "0.9994" in entry10,
+         "3.7e-13" in entry10, "0.9996" in entry10),
+        (True, True, False, False),
+        "mistakes.md entry 10 vs results/04_model.csv",
+    )
 
     # --- entry 17: the two translated scripts are docstring-only ----------------------
     docstring_only = True

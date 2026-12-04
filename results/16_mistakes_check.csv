@@ -10,4 +10,5 @@ E9-1,9,row 160 retry returned 1022 characters of reasoning (eval_count 405),"(1,
 E9-2,9,fresh run: reasoning on all 218 model responses (138 to 1626 chars),"(218, 138, 1626)","(218, 138, 1626)",True,fresh_run/data/derived/extractions_raw.jsonl (response_meta.thinking_chars)
 E18-1,18,"33 differing rows, 23 of them type_preuve (23/212 = one in nine)","(33, 23)","(33, 23)",True,results/15_fresh_run_diffs.csv
 E10-1,10,"code_explicite: separation, OR 2.751e-21, p 0.9994","('separation', 2.751e-21, 0.9994)","('separation', 2.751e-21, 0.9994)",True,results/04_model.csv
+E10-2,10,"entry 10 prose quotes the kept OR/p (2.75e-21, 0.9994), not 3.7e-13/0.9996","(True, True, False, False)","(True, True, False, False)",True,mistakes.md entry 10 vs results/04_model.csv
 E17-1,17,both scripts are code-identical to 62aa5cc once docstrings are removed,True,True,True,"git show 62aa5cc:<file> vs working tree (AST without docstrings): src/01_load.py:same, src/11_interpreting.py:same"

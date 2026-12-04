@@ -245,12 +245,12 @@ variance, not a known bias — but the analysis must not claim reasoning was off
 ## 10. 2026-12-01 — The planned regression cannot be estimated
 
 **What went wrong.** `04_errors.py` as specified in `plan.md` has perfect separation:
-`code_explicite = non` gives 17 errors out of 17. The first run still produced
-coefficients (odds ratio 3.7e-13, p = 0.9996) and an AUC of 0.975, which look like results
-but are artefacts.
+`code_explicite = non` gives 17 errors out of 17. The kept run still produced coefficients
+(odds ratio **2.75e-21**, p = **0.9994**) and an AUC of 0.975, which look like results but
+are artefacts.
 
 **How it was found.** By reading the coefficient table instead of the summary: a p-value of
-0.9996 on a variable with a 100 % error rate is a signal of separation, not of no effect.
+0.9994 on a variable with a 100 % error rate is a signal of separation, not of no effect.
 The script now detects separation explicitly.
 
 **Why it happened.** The plan was written before seeing the data, which is correct
