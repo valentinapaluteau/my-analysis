@@ -1301,3 +1301,16 @@ Not submitted: `annexes/`, `journal.md`, `plan.md`, `codebook.md`, `src/`, `data
   edited with the user's approval, so the correction is proposed, not applied.
 - **Also**: the intro sentence "Entries 8–15 … the most informative" is now "8–18".
 - **Verification**: `14_verify.py` re-run after the edits (15/15); PDFs regenerated.
+
+## 2026-12-04 — `plan.md` corrected on reasoning (with the user's approval)
+
+- The "Thinking, confirmed reservation" bullet said reasoning was "**not** fully disabled,
+  only reduced". The fresh run shows it was present on **218 of 218** responses, so the
+  sentence was replaced, with the user's explicit approval, by: reasoning is **not**
+  disabled and was **not suppressed at all** in the second session; the `thinking_chars`
+  field was added only at the end of the first run, so that session cannot say how often the
+  model reasoned; the codes stayed identical on **212/212**, so the copy column is robust to
+  it, and no causal link to the 23 evidence-type differences is claimed.
+- The design decision at the top of the section ("**Thinking: disabled**", 2026-11-30) is
+  left as the decision that was taken; the reservation bullet is what records that it did
+  not hold. No other line of `plan.md` was touched, and no script was modified.

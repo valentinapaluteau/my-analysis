@@ -191,13 +191,17 @@ Constraints:
   truncated JSON) after 3 attempts, it is re-run **alone** with a higher `--num-predict`.
   The difference is logged in the JSONL (`parameters` field) and in `journal.md`; the text
   stays counted in the analysis. **No text is dropped.**
-- **Thinking, confirmed reservation**: `"think": false` is indeed sent, but the model still
-  produces reasoning. On the retry of row 160, Ollama returned **1022 characters** in the
+- **Thinking, confirmed reservation**: `"think": false` is indeed sent, but it does not
+  suppress reasoning. On the retry of row 160, Ollama returned **1022 characters** in the
   `thinking` field (`done_reason = stop`, `eval_count = 405`) although `think = false`. On
   the first 215 attempts, **1** generated 400 tokens with an empty answer. The
-  `thinking_chars` field has been logged since 2026-12-01. Consequence to state in the
-  write-up: reasoning is **not** fully disabled, only reduced; this adds variance, not a
-  known bias.
+  `thinking_chars` field was added only at the end of the first run, so that session cannot
+  say how often the model reasoned. The second (fresh) session, with the same digest, prompt
+  and parameters, logged reasoning on **218 of 218** model responses (138–1 626 characters,
+  median 436). Consequence to state in the write-up: reasoning is **not** disabled, and it
+  was **not suppressed at all** in the second session; the extracted codes were identical
+  anyway (**212/212**), so the copy column is robust to it, while a causal link to the 23
+  evidence-type differences is **not** established.
 - **Validation sequence** (decided on 2026-11-30):
   1. **3 texts** (rows 1–3) — done on 2026-11-30: 3/3 exact on the four columns, no
      parasitic reasoning, clean JSON. Details in `journal.md`.
