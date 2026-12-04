@@ -529,11 +529,15 @@ agent's code at all; it took one formula and confirmed the headline, but it does
 validate the parsing of the 212 extracted codes, only the arithmetic over the exported
 column.
 
-**Same question in a fresh session with the other recommended model (not done).**
-The brief asks for the same question re-run in a fresh session or with the other free
-model, with the differences explained. Planned with **GLM-5.3-Flash Free**, chosen for
-reliability rather than speed. This is a session output and is **not graded**; it does not
-block this analysis.
+**Same question in a fresh session (done, 2026-12-03).**
+The brief asks for the same question re-run in a fresh session **or** with the other free
+model, with the differences explained. The first option was chosen: a session that had not
+seen the first results re-extracted **all 212 texts** with the same model, digest, prompt
+and parameters, and its output is compared column by column in §3.1
+(`results/15_fresh_run.csv`, `src/15_fresh_run.py`). The other model (GLM-5.3-Flash Free)
+was not used: option A was chosen because it gives a like-for-like comparison on the same
+212 records, and the brief makes the two options alternatives. This is a session output and
+is **not graded**; it does not change the headline.
 
 **Independent re-implementation (done).** Checks 7, 8 and 12 were computed by separate
 code paths, not by the scoring script. This is weaker than a human recount, because the

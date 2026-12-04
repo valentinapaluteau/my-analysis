@@ -1314,3 +1314,14 @@ Not submitted: `annexes/`, `journal.md`, `plan.md`, `codebook.md`, `src/`, `data
 - The design decision at the top of the section ("**Thinking: disabled**", 2026-11-30) is
   left as the decision that was taken; the reservation bullet is what records that it did
   not hold. No other line of `plan.md` was touched, and no script was modified.
+
+## 2026-12-04 — Appendix A.3 said the fresh session was "not done"; it was done
+
+- The user's question exposed a stale paragraph in `analysis.md` Appendix A.3: "Same
+  question in a fresh session with the other recommended model (not done)". The fresh
+  session **was** done on 2026-12-03, with the **same** model and all 212 texts (option A,
+  §3.1); the brief asks for a fresh session **or** the other model, so GLM-5.3-Flash Free
+  was an alternative, not an additional requirement.
+- Paragraph replaced: it now points to §3.1 and `results/15_fresh_run.csv`, states that the
+  other model was not used and why (like-for-like comparison on 212 records), and keeps the
+  "not graded" status. **No model call**; `analysis.pdf` regenerated.
