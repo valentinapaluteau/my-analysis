@@ -1465,3 +1465,13 @@ the README carries the link. The push itself needs the user's GitHub credentials
 `GIT_TERMINAL_PROMPT=0` it fails on `could not read Username`, so the first push is run by
 the user in her own Terminal (token) or through GitHub Desktop. Nothing is sent to GitHub
 until then.
+
+**Repository published (2026-12-05).** The first push failed twice with `Invalid username or
+token`: GitHub no longer accepts an account password for git over HTTPS. After clearing the
+cached credential (`printf "protocol=https\nhost=github.com\n\n" | git credential-osxkeychain
+erase`) and using a Personal Access Token with the `repo` scope, the push succeeded:
+`26eeefa..3498980  main -> main`, branch `main` tracking `origin/main`.
+
+Verified on the public page and through the API: 98 files, `results/` (32 files) and `src/`
+(22 files) browsable, `data/raw/` and `data/derived/` present, no `.env` in the tree, README
+renders with the repository link. Local `main` and `origin/main` are identical.
