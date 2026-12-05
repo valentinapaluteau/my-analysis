@@ -1539,3 +1539,14 @@ header, so the earlier audit (about 45 claims) still applies and the same single
 
 **Repository.** `reflection_verification.pdf` and the two annexes updated; the analysis is
 unchanged pending a corrected export.
+
+**Analysis accepted (third export, 2026-12-05 19:20).** `BA-AI-Analysis.pdf` differs from the
+rejected export by exactly one line: §2.3 now reads "the model copies it: **170/172**, and the
+two misses…". The summary (170/172), the table (172 texts, 170 correct) and §2.3 now agree, and
+the following sentence about 170/170 in the stricter subgroup is correct as written. No other
+change, so the ~45-number audit still applies. Copied to `analysis.pdf` (8 pages, sha256
+`0d7620b4…`); the GitHub link added at the end of `analysis.md` so the source matches the PDF.
+`reflection_verification.pdf` unchanged (sha256 `08808bfa…`, 11 pages).
+
+Checks re-run on the final files: `14_verify.py` 15/15, `16_mistakes_check.py` 13/13, no model
+call, `data/raw/` untouched.
