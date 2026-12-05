@@ -2,6 +2,8 @@
 
 Individual AI Project — 20595 Business Analytics. Submitted 6 December 2026.
 
+Code, results and data: **https://github.com/valentinapaluteau/my-analysis**
+
 A local model (`gpt-oss:20b` via Ollama, digest `f38aa0c5…`, Ollama 0.40.19) reads the
 `solution` explanation text of 212 enzyme records and fills a four-column table: the 4-level
 EC code, the EC class, the enzyme name, and the type of evidence the text gives. The project

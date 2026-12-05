@@ -1457,3 +1457,11 @@ the submitted documents.
 **Access route.** The repository is to be published **public** on GitHub, so that the teacher
 can open `results/`, `src/` and `data/` from a single link. `.env` is git-ignored and
 untracked; the largest tracked file is 4 MB.
+
+**Repository created (2026-12-05).** Public repository at
+https://github.com/valentinapaluteau/my-analysis (confirmed through the GitHub API: `private
+= false`, `size = 0`, default branch `main`). The remote `origin` is set to the HTTPS URL and
+the README carries the link. The push itself needs the user's GitHub credentials: with
+`GIT_TERMINAL_PROMPT=0` it fails on `could not read Username`, so the first push is run by
+the user in her own Terminal (token) or through GitHub Desktop. Nothing is sent to GitHub
+until then.
