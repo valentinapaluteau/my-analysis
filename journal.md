@@ -1507,3 +1507,35 @@ introduction maps three of the four rubric items (what went wrong, how found, wh
 
 **Repository.** Unchanged at this point (`7e72d7f`, local = origin). The submitted PDFs will
 replace `analysis.pdf` and `reflection_verification.pdf` once the 170/172 sentence is fixed.
+
+## 2026-12-05 — The final reflection is in the repository; the analysis fix is not in the export
+
+**Outside access.** The user re-exported both documents from `~/Desktop` and declared them
+final. Both read (read-only). Logged per the standing rule.
+
+**Reflection — accepted.** `BA-AI-Reflexion.pdf` is byte-identical to the copy checked earlier
+(same sha256 `08808bfa…`, same 11 pages, 17:55): it carries the three-line introduction, the
+two framing rules at the start of Part 2 and the GitHub link. Copied to
+`reflection_verification.pdf`; `annexes/reflection_part1.pdf` (pages 1-7) and
+`annexes/verification_part.pdf` (pages 8-11) re-cut from it. Text layer intact.
+
+**Analysis — rejected, not copied.** The new export (`c98ec0b7…`, 19:03) differs from the
+previous one in **one line only**: the header. It changed from
+
+> Hand-in 1 of 2: the analysis (50 %). The reflection and verification are in the second document.
+
+to
+
+> This document is the analysis.
+
+and §2.3 still reads "the model copies it: **170/170**, and the two misses are…". The table
+one paragraph above says 172 texts with one code written, 170 correct, and the summary on page
+1 says 170/172. The contradiction is still there, so the file was not put in the repository;
+`analysis.pdf` stays as it was. The header change also drops the "50 %" and the pointer to the
+second document, which Document 2 still has in the form "hand-in 2 of 2".
+
+**Numbers re-checked on the new analysis:** identical to the previous export apart from the
+header, so the earlier audit (about 45 claims) still applies and the same single error remains.
+
+**Repository.** `reflection_verification.pdf` and the two annexes updated; the analysis is
+unchanged pending a corrected export.
