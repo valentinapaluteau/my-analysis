@@ -304,7 +304,7 @@ implementation, and the whole extraction is re-run in a fresh session.
 
 ---
 
-## 4. Limitations
+## 3. Limitations
 
 - **One annotator, not an expert, no second coder.** Names and evidence types are
   exploratory; no kappa can be computed.
@@ -325,7 +325,7 @@ implementation, and the whole extraction is re-run in a fresh session.
 
 ---
 
-## 5. Reproduction
+## 4. Reproduction
 
 ```
 data/raw/FunctionEC_212.json          dataset, read-only

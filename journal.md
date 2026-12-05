@@ -1414,3 +1414,46 @@ Not submitted: `annexes/`, `journal.md`, `plan.md`, `codebook.md`, `src/`, `data
   `data/raw/` untouched.
 - **Outside access.** `~/Downloads/Reflexion.pdf` copied to `annexes/reflection_part1.pdf`
   at the user's request for the merge; logged.
+
+## 2026-12-05 — Repository brought in line with the submitted PDFs, README written
+
+**Outside access.** The user attached her two final documents from `~/Desktop`; both were
+read (read-only) for the review and copied into the project at her request. Logged here per
+the standing rule. No other file outside the project was opened.
+
+- `BA-AI-Analysis (1).pdf` -> `analysis.pdf` (8 pages). The previous copy was 7 pages and
+  numbered its sections 4 and 5, leaving a gap after §2; the submitted version numbers them
+  3 and 4.
+- `BA-AI-Reflexion (1).pdf` -> `reflection_verification.pdf` (11 pages: 7 of reflection, 4 of
+  verification). The previous merged file was 9 pages, built from the earlier 6-page
+  reflection, and still carried **OR 3.7e-13, p = 0.9996** in entry 10. The submitted
+  document now gives the first-run values as the artefact and the final-run values
+  (2.7e-21, p = 0.9994) as the ones the analysis quotes, which matches `results/04_model.csv`.
+- **The text layer is intact.** All 11 pages of the submitted PDF return text through PDFKit
+  (2682 characters on page 1). The earlier loss of the text layer was a property of the old
+  file, not of the merge; the limitation noted on 2026-12-04 no longer applies.
+
+**`analysis.md` renumbered** §4 -> §3 (Limitations) and §5 -> §4 (Reproduction), so the
+markdown matches the submitted PDF. Checked that the prose is otherwise unchanged: every
+prose block of `analysis.md` matches the PDF text at 7-word-gram level (44 blocks; the three
+below 95 % are filenames split across a page break in the PDF). No content difference found.
+
+**`annexes/` re-cut from the submitted document.** `reflection_part1.pdf` = pages 1-7,
+`verification_part.pdf` = pages 8-11. Both keep their text layer.
+
+**`README.md`** written (it was empty, 0 bytes). It states the question, the headline, the two
+hand-ins and their axes, where `src/`/`results/`/`data/` are, the commands that reproduce
+every number without a model call, the environment, and what the numbers do not say.
+
+**Removed.** `14_headline_check_export.csv` at the repository root, byte-identical to
+`results/14_headline_check_export.csv` (sha256 a0bddd6c…), so a duplicate. And
+`annexes/email_teacher.md`, at the user's request: it still described the old hand-in split
+(analysis + verification in one file, `mistakes.md` as the other) and would have contradicted
+the submitted documents.
+
+**Checks.** `src/14_verify.py` 15/15; `src/16_mistakes_check.py` 13/13. No model call.
+`data/raw/` untouched.
+
+**Access route.** The repository is to be published **public** on GitHub, so that the teacher
+can open `results/`, `src/` and `data/` from a single link. `.env` is git-ignored and
+untracked; the largest tracked file is 4 MB.
