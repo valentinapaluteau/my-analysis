@@ -1550,3 +1550,10 @@ change, so the ~45-number audit still applies. Copied to `analysis.pdf` (8 pages
 
 Checks re-run on the final files: `14_verify.py` 15/15, `16_mistakes_check.py` 13/13, no model
 call, `data/raw/` untouched.
+
+## 2026-12-05 — Submitted
+
+The user submitted the two final documents (analysis and reflection + verification) through the
+course portal, with the repository link in the submission description, before the 6 December
+deadline. The repository at `e4f019c` holds the same bytes as the submitted PDFs: `analysis.pdf`
+sha256 `0d7620b4…`, `reflection_verification.pdf` sha256 `08808bfa…`. Nothing left open.
