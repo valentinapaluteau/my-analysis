@@ -1475,3 +1475,35 @@ erase`) and using a Personal Access Token with the `repo` scope, the push succee
 Verified on the public page and through the API: 98 files, `results/` (32 files) and `src/`
 (22 files) browsable, `data/raw/` and `data/derived/` present, no `.env` in the tree, README
 renders with the repository link. Local `main` and `origin/main` are identical.
+
+## 2026-12-05 — Final check of the two submitted PDFs
+
+**Outside access.** The user attached her two final exports from `~/Desktop`:
+`BA-AI-Analysis.pdf` (8 pages) and `BA-AI-Reflexion.pdf` (11 pages). Both read (read-only) for
+this check. Logged per the standing rule.
+
+**What changed since the previous export.** Only four edits: the analysis gained the GitHub
+link and one sentence changed; the reflection gained a three-line introduction at the top, the
+two framing rules at the start of Part 2, and the GitHub link at the end. Nothing else moved.
+
+**Number audit.** About 45 numeric claims re-checked against `results/` and `data/`: the
+headline, the class table, the three-way split, the multi-label and length splits, the exact
+tests, the reduced regression, the copy-vs-interpret table and its paired comparisons, the
+evidence-type confusion matrix, the ceiling check, the quintiles, the extraction summary, the
+6 text/label disagreements, the 123 aliases on 79 rows, the 13 multi-label records (9 of them
+in class 3), and the 216 attempts with 4 parse errors (row 55 empty, row 160 three times
+truncated). **All match**, except one.
+
+**One error found.** §2.3 of the analysis now reads "the model copies it: **170/170**, and the
+two misses are…". The table immediately above says 172 texts with one code written, 170
+correct, and the summary still says 170/172. The sentence is arithmetically impossible (170
+out of 170 cannot have two misses) and contradicts the table and the summary. The repository's
+`analysis.md` still has 170/172, so the error was introduced in the export. **Not corrected in
+the repository**; the two PDFs are left as they are until the user re-exports.
+
+**Two smaller points.** Document 2 never states the weights (30 % / 20 %) and its new
+introduction maps three of the four rubric items (what went wrong, how found, what it implies;
+"why" is only in the summary of patterns). Its Part 2 heading lost the "(20 %)" suffix.
+
+**Repository.** Unchanged at this point (`7e72d7f`, local = origin). The submitted PDFs will
+replace `analysis.pdf` and `reflection_verification.pdf` once the 170/172 sentence is fixed.
